@@ -1,0 +1,20 @@
+{
+  "market": "SSE trading only",
+  "version": "SSE-2026-announcement-2025-45",
+  "coverage_start": "2026-01-01",
+  "coverage_end": "2026-12-31",
+  "publication_date": "2025-12-22",
+  "verified_on": "2026-11-08",
+  "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+  "holiday_ranges": [
+    ["2026-01-01", "2026-01-03"],
+    ["2026-02-15", "2026-02-23"],
+    ["2026-04-04", "2026-04-06"],
+    ["2026-05-01", "2026-05-05"],
+    ["2026-06-19", "2026-06-21"],
+    ["2026-09-25", "2026-09-27"],
+    ["2026-10-01", "2026-10-07"]
+  ],
+  "weekend_closed": true,
+  "limitations": "Published annual schedule only. No clearing, client cash availability, exceptional closure or unverified 2027 calendar inferred. No automatic network refresh."
+}

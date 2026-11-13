@@ -1,0 +1,673 @@
+{
+  "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+  "cases": [
+    {
+      "id": "before-record",
+      "name": "登记日前出售并转出",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-06",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [],
+        "sales": [
+          {
+            "id": "sale-final",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "trade_date": {
+              "date": "2028-12-07",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "settlement_date": {
+              "date": "2028-12-07",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "ownership_transfer_date": {
+              "date": "2028-12-07",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "transfer_timing": "before_close",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "dirty_price_per_100": "98",
+            "price_source": "固定模拟全价，用于隔离登记时点影响",
+            "fee": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "on-record",
+      "name": "登记日截止前出售并转出",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-06",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [],
+        "sales": [
+          {
+            "id": "sale-final",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "trade_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "settlement_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "ownership_transfer_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "transfer_timing": "before_close",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "dirty_price_per_100": "98",
+            "price_source": "固定模拟全价，用于隔离登记时点影响",
+            "fee": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after-last-trade",
+      "name": "超过最后交易日提出出售",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-06",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [],
+        "sales": [
+          {
+            "id": "sale-final",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "trade_date": {
+              "date": "2028-12-09",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "settlement_date": {
+              "date": "2028-12-09",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "ownership_transfer_date": {
+              "date": "2028-12-09",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "transfer_timing": "before_close",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "dirty_price_per_100": "98",
+            "price_source": "固定模拟全价，用于隔离登记时点影响",
+            "fee": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after-close-transfer",
+      "name": "最后交易日成交，登记截止后才转出",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-06",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [],
+        "sales": [
+          {
+            "id": "sale-final",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "trade_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "settlement_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "ownership_transfer_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "transfer_timing": "after_close",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "dirty_price_per_100": "98",
+            "price_source": "固定模拟全价，用于隔离登记时点影响",
+            "fee": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-transfer-order",
+      "name": "最后交易日成交，登记变更先后未知",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-06",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                }
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [],
+        "sales": [
+          {
+            "id": "sale-final",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "trade_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "settlement_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "ownership_transfer_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "transfer_timing": "unknown",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+            },
+            "dirty_price_per_100": "98",
+            "price_source": "固定模拟全价，用于隔离登记时点影响",
+            "fee": "20.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "locked-on-time",
+      "name": "登记后持有，兑付日客户资金可用",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-09",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-11",
+                  "status": "scenario",
+                  "source": "模拟客户资金可用日"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [
+          {
+            "id": "need-final",
+            "date": "2028-12-11",
+            "amount": "100000.00"
+          }
+        ],
+        "sales": []
+      }
+    },
+    {
+      "id": "locked-late",
+      "name": "登记后持有，次日客户资金可用并补付",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-09",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": "2028-12-12",
+                  "status": "scenario",
+                  "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": "2028-12-12",
+                  "status": "scenario",
+                  "source": "模拟兑付与登记时点；2028年度日历及个券公告待补充"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [
+          {
+            "id": "need-final",
+            "date": "2028-12-11",
+            "amount": "100000.00"
+          }
+        ],
+        "sales": []
+      }
+    },
+    {
+      "id": "locked-unknown",
+      "name": "登记后持有，客户资金可用日未知",
+      "input": {
+        "schema_version": 3,
+        "currency": "CNY",
+        "as_of": "2028-12-09",
+        "analysis_through": "2028-12-12",
+        "initial_cash": "0.00",
+        "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "oldest_first",
+        "case_note": "普通公司债券到期前后的模拟对照。票息1.85%来自公开条款，其余持仓、价格、日期及资金安排为情景。",
+        "bonds": [
+          {
+            "id": "GK25DDH2-244356.SH",
+            "face_held": "100000.00",
+            "cashflows": [
+              {
+                "id": "coupon-2028",
+                "kind": "coupon",
+                "date": "2028-12-11",
+                "amount_per_100": "1.85",
+                "customer_available_date": {
+                  "date": null,
+                  "status": "unknown",
+                  "source": "客户资金可用日待账户记录确认"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              },
+              {
+                "id": "principal-2028",
+                "kind": "principal",
+                "date": "2028-12-11",
+                "amount_per_100": "100",
+                "customer_available_date": {
+                  "date": null,
+                  "status": "unknown",
+                  "source": "客户资金可用日待账户记录确认"
+                },
+                "record_date": {
+                  "date": "2028-12-08",
+                  "status": "scenario",
+                  "source": "未来权益的模拟登记日，待公告与日历补充"
+                },
+                "registered_face_snapshot": "100000.00",
+                "snapshot_source": "模拟12月8日收市登记持仓快照"
+              }
+            ],
+            "redemption_trading_rule": {
+              "kind": "sse_bullet_last_trade_on_record",
+              "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+            }
+          }
+        ],
+        "requirements": [
+          {
+            "id": "need-final",
+            "date": "2028-12-11",
+            "amount": "100000.00"
+          }
+        ],
+        "sales": []
+      }
+    }
+  ]
+}

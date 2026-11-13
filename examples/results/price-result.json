@@ -1,0 +1,30 @@
+{
+  "mode": "price",
+  "valuation_date": "2026-01-01",
+  "price_type": "theoretical PV of supplied cash flows; full-price interpretation requires complete matching settlement cash flows; not a quote",
+  "price_per_100": "96.53",
+  "total_value": "965.35",
+  "cashflows": [
+    {
+      "period": 1,
+      "cashflow_per_100": "5",
+      "present_value_per_100": "4.72"
+    },
+    {
+      "period": 2,
+      "cashflow_per_100": "5",
+      "present_value_per_100": "4.45"
+    },
+    {
+      "period": 3,
+      "cashflow_per_100": "5",
+      "present_value_per_100": "4.20"
+    },
+    {
+      "period": 4,
+      "cashflow_per_100": "105",
+      "present_value_per_100": "83.17"
+    }
+  ],
+  "assumptions": "Equal periods; nominal annual yield compounded at the stated frequency. User-supplied cash flows. Excludes credit, taxes, liquidity and trading costs."
+}

@@ -26,7 +26,14 @@ def compare(data):
             raise ValueError('scenario sales must be an array')
         inputs = copy.deepcopy(base)
         inputs['sales'] = sales
+        if scenario.get('settings'):
+            if base.get('schema_version') != 3 or set(scenario['settings']) - {'same_day_order', 'arrears_policy'}:
+                raise ValueError('only v3 same_day_order/arrears_policy settings can vary')
+            inputs.update(scenario['settings'])
         result = ledger(inputs)
+        if result.get('schema_version') == 3 or 'branches' in result:
+            results.append({'name': name, 'assumption': scenario.get('assumption', ''), 'result': result})
+            continue
         shortages = [r for r in result['rows'] if Decimal(r['uncovered_requirement']) > 0]
         results.append({
             'name': name, 'assumption': scenario.get('assumption', ''), 'sales': sales,
@@ -37,7 +44,8 @@ def compare(data):
     return {
         'mode': 'scenario_comparison', 'as_of': base['as_of'],
         'analysis_through': base['analysis_through'], 'scenarios': results,
-        'assumptions': 'Identical initial cash, holdings, supplied cashflows and needs. Sales are hypothetical and not confirmed trades. Same-day receipts precede obligations. Unmet obligations are not backfilled. No optimization or trade feasibility inferred.'
+        'assumptions': ('Identical holdings, cashflows, needs and initial cash. For v3, only sales and explicitly listed timing/arrears settings may differ; consult each result. '
+                        'Legacy inputs retain receipts-first and no-backfill with PAYMENT-DATE cutoff, not verified record-date rights. No optimization or trade feasibility inferred.')
     }
 
 

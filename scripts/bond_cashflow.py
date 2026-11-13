@@ -76,12 +76,12 @@ def price(data):
             "assumptions": "Equal periods; nominal annual yield compounded at the stated frequency. User-supplied cash flows. Excludes credit, taxes, liquidity and trading costs."}
 
 
-def ledger(data):
+def ledger_legacy(data):
     as_of = day(data["as_of"], "as_of")
     through = day(data["analysis_through"], "analysis_through")
     if through < as_of:
         raise ValueError("analysis_through must be on/after as_of")
-    cash = nonnegative(data["initial_cash"], "initial_cash")
+    cash = cash_cents(data["initial_cash"], "initial_cash")
     raw_bonds = data["bonds"]
     if not isinstance(raw_bonds, list) or not raw_bonds:
         raise ValueError("bonds: expected a nonempty array")
@@ -90,7 +90,7 @@ def ledger(data):
         key = item["id"]
         if not isinstance(key, str) or not key or key in bonds:
             raise ValueError("bond id must be a unique nonempty string")
-        holding = nonnegative(item["face_held"], f"{key}.face_held")
+        holding = cash_cents(item["face_held"], f"{key}.face_held")
         flows = []
         principal_flows = []
         all_flow_dates = []
@@ -120,7 +120,7 @@ def ledger(data):
         key = item["bond_id"]
         if key not in bonds:
             raise ValueError(f"unknown bond_id: {key}")
-        face = nonnegative(item["face"], "sale.face")
+        face = cash_cents(item["face"], "sale.face")
         trade = day(item["trade_date"], "sale.trade_date")
         settlement = day(item["settlement_date"], "sale.settlement_date")
         cutoff = day(item["entitlement_cutoff"], "sale.entitlement_cutoff")
@@ -132,8 +132,8 @@ def ledger(data):
         if trade >= maturity or settlement >= maturity or cutoff > maturity:
             raise ValueError(f"{key}: sale trade and settlement must precede principal payment; entitlement cutoff cannot follow maturity")
         dirty = nonnegative(item["dirty_price_per_100"], "sale.dirty_price_per_100")
-        fee = nonnegative(item["fee"], "sale.fee")
-        net = face * dirty / HUNDRED - fee
+        fee = cash_cents(item["fee"], "sale.fee")
+        net = Decimal(rendered(face * dirty / HUNDRED)) - fee
         if net < ZERO:
             raise ValueError("sale fee exceeds hypothetical proceeds")
         bonds[key]["sales"].append({"face": face, "cutoff": cutoff})
@@ -149,13 +149,13 @@ def ledger(data):
             surrendered = sum((sale["face"] for sale in bond["sales"]
                                if sale["cutoff"] <= flow_day), ZERO)
             eligible = bond["face"] - surrendered
-            event(flow_day)["flows"].append((key, kind, eligible * amount / HUNDRED))
+            event(flow_day)["flows"].append((key, kind, Decimal(rendered(eligible * amount / HUNDRED))))
 
     for item in data["requirements"]:
         due = day(item["date"], "requirement.date")
         if due < as_of or due > through:
             raise ValueError("requirement.date must be within the analysis horizon")
-        amount = nonnegative(item["amount"], "requirement.amount")
+        amount = cash_cents(item["amount"], "requirement.amount")
         event(due)["requirements"].append(amount)
 
     total_uncovered = ZERO
@@ -178,10 +178,31 @@ def ledger(data):
                      "uncovered_requirement": rendered(uncovered), "closing_cash": rendered(cash),
                      "cashflow_details": [{"bond_id": key, "kind": kind, "amount": rendered(amount)}
                                           for key, kind, amount in bucket["flows"]]})
-    return {"mode": "ledger", "as_of": data["as_of"], "analysis_through": data["analysis_through"], "rows": rows,
+    return {"mode": "ledger", "legacy_model": True,
+            "warning": "Legacy entitlement_cutoff uses PAYMENT DATE, not a verified record date. Use schema_version=3 for rights analysis. Cash now rounds per receipt to cents; subcent cash inputs rejected.",
+            "as_of": data["as_of"], "analysis_through": data["analysis_through"], "rows": rows,
             "total_uncovered_when_due": rendered(total_uncovered),
             "closing_cash": rendered(cash),
             "assumptions": "Same-day settlement and bond cash flows are available before same-day requirements. Shortfalls are recorded when due and are not backfilled. No borrowing, taxes, defaults or trade execution modeled."}
+
+
+def cash_cents(value, name):
+    result = nonnegative(value, name)
+    if result != Decimal(rendered(result)):
+        raise ValueError(f"{name}: cash inputs must be exact cents")
+    return result
+
+
+def ledger(data):
+    if data.get('schema_version') == 3:
+        folder = str(Path(__file__).resolve().parent)
+        if folder not in sys.path:
+            sys.path.insert(0, folder)
+        from entitlement_ledger import ledger_v3
+        return ledger_v3(data)
+    if 'schema_version' in data and data['schema_version'] != 1:
+        raise ValueError('unsupported schema_version')
+    return ledger_legacy(data)
 
 
 def main(argv):

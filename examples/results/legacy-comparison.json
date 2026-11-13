@@ -1,0 +1,245 @@
+{
+  "mode": "scenario_comparison",
+  "as_of": "2026-10-27",
+  "analysis_through": "2027-03-01",
+  "scenarios": [
+    {
+      "name": "hold",
+      "assumption": "No sale; simulated holding and requirements",
+      "sales": [],
+      "first_uncovered_date": "2027-02-26",
+      "total_uncovered_when_due": "3650.00",
+      "closing_cash": "0.00",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "opening_cash": "2500.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "1850.00",
+          "requirement": "0.00",
+          "paid_from_available_cash": "0.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "4350.00",
+          "cashflow_details": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "kind": "coupon",
+              "amount": "1850.00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "opening_cash": "4350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "3000.00",
+          "paid_from_available_cash": "3000.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "1350.00",
+          "cashflow_details": []
+        },
+        {
+          "date": "2027-02-26",
+          "opening_cash": "1350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "5000.00",
+          "paid_from_available_cash": "1350.00",
+          "uncovered_requirement": "3650.00",
+          "closing_cash": "0.00",
+          "cashflow_details": []
+        }
+      ]
+    },
+    {
+      "name": "sale-on-time",
+      "assumption": "Hypothetical dirty price 98 and fee 20",
+      "sales": [
+        {
+          "bond_id": "GK25DDH2-244356.SH",
+          "face": "5000",
+          "trade_date": "2027-02-25",
+          "settlement_date": "2027-02-26",
+          "entitlement_cutoff": "2027-02-25",
+          "dirty_price_per_100": "98",
+          "fee": "20"
+        }
+      ],
+      "first_uncovered_date": null,
+      "total_uncovered_when_due": "0.00",
+      "closing_cash": "1230.00",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "opening_cash": "2500.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "1850.00",
+          "requirement": "0.00",
+          "paid_from_available_cash": "0.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "4350.00",
+          "cashflow_details": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "kind": "coupon",
+              "amount": "1850.00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "opening_cash": "4350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "3000.00",
+          "paid_from_available_cash": "3000.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "1350.00",
+          "cashflow_details": []
+        },
+        {
+          "date": "2027-02-26",
+          "opening_cash": "1350.00",
+          "sale_proceeds": "4880.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "5000.00",
+          "paid_from_available_cash": "5000.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "1230.00",
+          "cashflow_details": []
+        }
+      ]
+    },
+    {
+      "name": "settlement-delayed",
+      "assumption": "Same hypothetical sale, settlement after requirement",
+      "sales": [
+        {
+          "bond_id": "GK25DDH2-244356.SH",
+          "face": "5000",
+          "trade_date": "2027-02-25",
+          "settlement_date": "2027-03-01",
+          "entitlement_cutoff": "2027-02-25",
+          "dirty_price_per_100": "98",
+          "fee": "20"
+        }
+      ],
+      "first_uncovered_date": "2027-02-26",
+      "total_uncovered_when_due": "3650.00",
+      "closing_cash": "4880.00",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "opening_cash": "2500.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "1850.00",
+          "requirement": "0.00",
+          "paid_from_available_cash": "0.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "4350.00",
+          "cashflow_details": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "kind": "coupon",
+              "amount": "1850.00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "opening_cash": "4350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "3000.00",
+          "paid_from_available_cash": "3000.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "1350.00",
+          "cashflow_details": []
+        },
+        {
+          "date": "2027-02-26",
+          "opening_cash": "1350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "5000.00",
+          "paid_from_available_cash": "1350.00",
+          "uncovered_requirement": "3650.00",
+          "closing_cash": "0.00",
+          "cashflow_details": []
+        },
+        {
+          "date": "2027-03-01",
+          "opening_cash": "0.00",
+          "sale_proceeds": "4880.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "0.00",
+          "paid_from_available_cash": "0.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "4880.00",
+          "cashflow_details": []
+        }
+      ]
+    },
+    {
+      "name": "price-stress",
+      "assumption": "Hypothetical dirty price 70 and fee 20, not a quote or forecast",
+      "sales": [
+        {
+          "bond_id": "GK25DDH2-244356.SH",
+          "face": "5000",
+          "trade_date": "2027-02-25",
+          "settlement_date": "2027-02-26",
+          "entitlement_cutoff": "2027-02-25",
+          "dirty_price_per_100": "70",
+          "fee": "20"
+        }
+      ],
+      "first_uncovered_date": "2027-02-26",
+      "total_uncovered_when_due": "170.00",
+      "closing_cash": "0.00",
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "opening_cash": "2500.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "1850.00",
+          "requirement": "0.00",
+          "paid_from_available_cash": "0.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "4350.00",
+          "cashflow_details": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "kind": "coupon",
+              "amount": "1850.00"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "opening_cash": "4350.00",
+          "sale_proceeds": "0.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "3000.00",
+          "paid_from_available_cash": "3000.00",
+          "uncovered_requirement": "0.00",
+          "closing_cash": "1350.00",
+          "cashflow_details": []
+        },
+        {
+          "date": "2027-02-26",
+          "opening_cash": "1350.00",
+          "sale_proceeds": "3480.00",
+          "contractual_cashflow": "0.00",
+          "requirement": "5000.00",
+          "paid_from_available_cash": "4830.00",
+          "uncovered_requirement": "170.00",
+          "closing_cash": "0.00",
+          "cashflow_details": []
+        }
+      ]
+    }
+  ],
+  "assumptions": "Identical holdings, cashflows, needs and initial cash. For v3, only sales and explicitly listed timing/arrears settings may differ; consult each result. Legacy inputs retain receipts-first and no-backfill with PAYMENT-DATE cutoff, not verified record-date rights. No optimization or trade feasibility inferred."
+}
