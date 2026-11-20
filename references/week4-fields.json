@@ -1,0 +1,350 @@
+{
+  "version": "0.3.1",
+  "fields": [
+    {
+      "path": "schema_version",
+      "class": "required",
+      "meaning": "现金账基础字段 schema_version",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "currency",
+      "class": "required",
+      "meaning": "现金账基础字段 currency",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "as_of",
+      "class": "required",
+      "meaning": "现金账基础字段 as_of",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "analysis_through",
+      "class": "required",
+      "meaning": "现金账基础字段 analysis_through",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "initial_cash",
+      "class": "required",
+      "meaning": "现金账基础字段 initial_cash",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "initial_cash_basis",
+      "class": "required",
+      "meaning": "现金账基础字段 initial_cash_basis",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "same_day_order",
+      "class": "required",
+      "meaning": "现金账基础字段 same_day_order",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "arrears_policy",
+      "class": "required",
+      "meaning": "现金账基础字段 arrears_policy",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "value"
+    },
+    {
+      "path": "bonds",
+      "class": "required",
+      "meaning": "现金账基础字段 bonds",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "array"
+    },
+    {
+      "path": "requirements",
+      "class": "required",
+      "meaning": "现金账基础字段 requirements",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "array"
+    },
+    {
+      "path": "sales",
+      "class": "required",
+      "meaning": "现金账基础字段 sales",
+      "obtain": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+      "type": "array"
+    },
+    {
+      "path": "bonds/*/id",
+      "class": "required",
+      "meaning": "债券与持仓 id",
+      "obtain": "个券公告与持仓资料；情景需标注",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/face_held",
+      "class": "required",
+      "meaning": "债券与持仓 face_held",
+      "obtain": "个券公告与持仓资料；情景需标注",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/cashflows",
+      "class": "required",
+      "meaning": "债券与持仓 cashflows",
+      "obtain": "个券公告与持仓资料；情景需标注",
+      "type": "array"
+    },
+    {
+      "path": "bonds/*/cashflows/*/id",
+      "class": "required",
+      "meaning": "本息现金流 id",
+      "obtain": "发行条款、登记与付款资料；未知资金日期用unknown对象",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/cashflows/*/kind",
+      "class": "required",
+      "meaning": "本息现金流 kind",
+      "obtain": "发行条款、登记与付款资料；未知资金日期用unknown对象",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/cashflows/*/date",
+      "class": "required",
+      "meaning": "本息现金流 date",
+      "obtain": "发行条款、登记与付款资料；未知资金日期用unknown对象",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/cashflows/*/amount_per_100",
+      "class": "required",
+      "meaning": "本息现金流 amount_per_100",
+      "obtain": "发行条款、登记与付款资料；未知资金日期用unknown对象",
+      "type": "value"
+    },
+    {
+      "path": "bonds/*/cashflows/*/customer_available_date",
+      "class": "required",
+      "meaning": "本息现金流 customer_available_date",
+      "obtain": "发行条款、登记与付款资料；未知资金日期用unknown对象",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/id",
+      "class": "required",
+      "meaning": "出售参数 id",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/bond_id",
+      "class": "required",
+      "meaning": "出售参数 bond_id",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/face",
+      "class": "required",
+      "meaning": "出售参数 face",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/trade_date",
+      "class": "required",
+      "meaning": "出售参数 trade_date",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/settlement_date",
+      "class": "required",
+      "meaning": "出售参数 settlement_date",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/customer_available_date",
+      "class": "required",
+      "meaning": "出售参数 customer_available_date",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/ownership_transfer_date",
+      "class": "required",
+      "meaning": "出售参数 ownership_transfer_date",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/transfer_timing",
+      "class": "required",
+      "meaning": "出售参数 transfer_timing",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/dirty_price_per_100",
+      "class": "required",
+      "meaning": "出售参数 dirty_price_per_100",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/fee",
+      "class": "required",
+      "meaning": "出售参数 fee",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "sales/*/price_source",
+      "class": "required",
+      "meaning": "出售参数 price_source",
+      "obtain": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+      "type": "value"
+    },
+    {
+      "path": "requirements/*/id",
+      "class": "required",
+      "meaning": "资金需求 id",
+      "obtain": "真实付款约定或模拟支出清单",
+      "type": "value"
+    },
+    {
+      "path": "requirements/*/date",
+      "class": "required",
+      "meaning": "资金需求 date",
+      "obtain": "真实付款约定或模拟支出清单",
+      "type": "value"
+    },
+    {
+      "path": "requirements/*/amount",
+      "class": "required",
+      "meaning": "资金需求 amount",
+      "obtain": "真实付款约定或模拟支出清单",
+      "type": "value"
+    },
+    {
+      "path": "information/acquisition",
+      "class": "optional",
+      "meaning": "买入日期和含费用实际成本",
+      "obtain": "券商成交/交割记录；不填时仍可计算未来现金覆盖"
+    },
+    {
+      "path": "cashflows/record_date_or_rule",
+      "class": "conditional",
+      "meaning": "登记日期或有来源的推导规则",
+      "obtain": "沿用第三周逐期登记校验，早于观察日登记需要历史快照"
+    },
+    {
+      "path": "information/sale_evidence",
+      "class": "conditional",
+      "meaning": "有出售时逐sale id提供价格类型、口径、用途及来源",
+      "obtain": "成交回报、报价记录、Wind字段或明确情景说明"
+    },
+    {
+      "path": "information/information_cutoff",
+      "class": "conditional",
+      "meaning": "非模拟价格的信息截止时刻",
+      "obtain": "记录分析者当时能取得资料的截止时间，含时区"
+    },
+    {
+      "path": "sale_evidence/quote_terms",
+      "class": "conditional",
+      "meaning": "报价有效期、bid方向、覆盖面值和交易对手",
+      "obtain": "交易平台或对手方提供的完整报价"
+    },
+    {
+      "path": "sale_evidence/sale_permission",
+      "class": "conditional",
+      "meaning": "allowed/prohibited/unknown与资料来源",
+      "obtain": "券商账户资格、冻结质押及交易路径核验；未知不推断允许"
+    },
+    {
+      "path": "historical_return",
+      "class": "forbidden_inference",
+      "meaning": "不得以现金结余或票息率推断投资收益",
+      "obtain": "完整持有期现金流、买入成本与税费分摊"
+    },
+    {
+      "path": "executable_price",
+      "class": "forbidden_inference",
+      "meaning": "不得将历史收盘价或估值自动改为可成交报价",
+      "obtain": "当前对应数量的买方报价及有效条件"
+    },
+    {
+      "path": "actual_coverage",
+      "class": "forbidden_inference",
+      "meaning": "不得从条件情景覆盖推断实际成交与到账",
+      "obtain": "成交、交收与客户付款账户可用资料"
+    },
+    {
+      "path": "information/evidence_registry",
+      "class": "conditional",
+      "meaning": "资料编号、原字段与输入的对应关系",
+      "obtain": "按新研究示例整理原文件位置、原值、单位及取得时间"
+    },
+    {
+      "path": "sale_evidence/quote_binding",
+      "class": "conditional",
+      "meaning": "券码、价格、市场、结算方式及日期",
+      "obtain": "同一笔报价单与拟出售安排逐项核对"
+    },
+    {
+      "path": "sale_evidence/counterfactual_assumption",
+      "class": "conditional",
+      "meaning": "禁止出售情况下假设解除的具体限制",
+      "obtain": "明确本次比较条件，保留原禁止状态"
+    },
+    {
+      "path": "sale_evidence/sale_permission/checks",
+      "class": "optional",
+      "meaning": "资格、持仓限制与交易路径分项",
+      "obtain": "账户或券商资料；与汇总状态核对"
+    },
+    {
+      "path": "sale_evidence/execution_binding",
+      "class": "conditional",
+      "meaning": "客户卖出方向、市场、结算方式及结算日",
+      "obtain": "同一笔成交回报与出售输入逐项核对；side采用客户视角sell"
+    },
+    {
+      "path": "evidence_registry/scope",
+      "class": "optional",
+      "meaning": "资料适用的债券、市场和账户",
+      "obtain": "提供scope.bond_id、market、account_id；仅填已确认范围"
+    },
+    {
+      "path": "evidence_registry/effective_dates",
+      "class": "optional",
+      "meaning": "资料生效日和失效日",
+      "obtain": "effective_from与effective_to采用YYYY-MM-DD，包含边界日期"
+    },
+    {
+      "path": "evidence_registry/supersedes",
+      "class": "optional",
+      "meaning": "更正版对应的原资料编号",
+      "obtain": "同一字段、单位、类型和scope，填写更正生效日"
+    },
+    {
+      "path": "sale_evidence/market_observation",
+      "class": "optional",
+      "meaning": "数据日期、最近成交日、笔数、面值与填充方式",
+      "obtain": "保留原字段；未知值为null，不以缺失代替零成交"
+    },
+    {
+      "path": "evidence_registry/bindings/target_unit",
+      "class": "conditional",
+      "meaning": "倍数换算后的单位",
+      "obtain": "采用scale时同时填写factor和target_unit"
+    }
+  ]
+}

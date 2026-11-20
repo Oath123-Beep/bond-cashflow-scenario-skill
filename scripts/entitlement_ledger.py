@@ -76,7 +76,7 @@ def unique(value, ids, name):
     return value
 
 
-def ledger_v3(data):
+def ledger_v3(data, *, include_sale_proceeds=True):
     if data.get('schema_version') != 3:
         raise ValueError('new ledger requires schema_version=3')
     order = data.get('same_day_order')
@@ -85,7 +85,7 @@ def ledger_v3(data):
         for branch in ('receipts_first', 'requirements_first'):
             sub = deepcopy(data)
             sub['same_day_order'] = branch
-            branches[branch] = ledger_v3(sub)
+            branches[branch] = ledger_v3(sub, include_sale_proceeds=include_sale_proceeds)
         return {'mode': 'ledger_v3_conditional', 'status': 'conditional_branches',
                 'reason': 'same-day ordering unknown; two consistent daily scenarios, not probabilities',
                 'branches': branches}
@@ -223,6 +223,15 @@ def ledger_v3(data):
             unknowns.append(f'{sid}: last trading date awaits principal registration date')
         market_check(trade, f'{sid}.trade_date', s['trade_date']['status'])
         market_check(transfer, f'{sid}.ownership_transfer_date', s['ownership_transfer_date']['status'])
+        if not include_sale_proceeds:
+            b['sales'].append({'id': sid, 'face': sold, 'trade': trade,
+                               'transfer': transfer, 'timing': timing})
+            sales_audit.append({'id': sid, 'bond_id': s['bond_id'], 'face': out(sold),
+                                'net_proceeds': None, 'pricing_status': 'not_in_this_view'})
+            pending.append({'id': sid, 'kind': 'sale', 'amount': None,
+                            'reason': 'sale_proceeds_excluded_from_contractual_view'})
+            unknowns.append(f'{sid}: sale proceeds are outside this contractual cash view')
+            continue
         if 'clean_price_per_100' in s or 'accrued_interest_per_100' in s:
             raise ValueError('provide dirty_price_per_100 only; do not add accrued interest twice')
         dirty = number(s['dirty_price_per_100'], f'{sid}.dirty_price')

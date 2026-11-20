@@ -1,0 +1,159 @@
+{
+  "review_version": 1,
+  "ledger_input": {
+    "schema_version": 3,
+    "currency": "CNY",
+    "as_of": "2026-10-27",
+    "analysis_through": "2026-12-15",
+    "initial_cash": "2500.00",
+    "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+    "same_day_order": "receipts_first",
+    "arrears_policy": "none",
+    "case_note": "公开条款与模拟持仓、支出、价格及资金日期；观察日2026-10-27，2027及2028日历待补充。",
+    "bonds": [
+      {
+        "id": "GK25DDH2-244356.SH",
+        "face_held": "100000.00",
+        "cashflows": [
+          {
+            "id": "coupon-2026",
+            "kind": "coupon",
+            "date": "2026-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_rule": "previous_trading_day",
+            "record_rule_source": "发行公告PDF第5页第十三项；付息日的前一个交易日登记"
+          },
+          {
+            "id": "coupon-2027",
+            "kind": "coupon",
+            "date": "2027-12-13",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "coupon-2028",
+            "kind": "coupon",
+            "date": "2028-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "principal-2028",
+            "kind": "principal",
+            "date": "2028-12-11",
+            "amount_per_100": "100",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          }
+        ],
+        "redemption_trading_rule": {
+          "kind": "sse_bullet_last_trade_on_record",
+          "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "need-1",
+        "date": "2026-12-15",
+        "amount": "5000.00"
+      }
+    ],
+    "sales": [
+      {
+        "id": "sale-1",
+        "bond_id": "GK25DDH2-244356.SH",
+        "face": "5000.00",
+        "trade_date": {
+          "date": "2026-12-11",
+          "status": "verified",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2026-12-14",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2026-12-14",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2026-12-11",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close",
+        "dirty_price_per_100": "98",
+        "fee": "20.00",
+        "price_source": "模拟全价，已含应计利息",
+        "market": "SSE",
+        "settlement_method": "synthetic_bilateral",
+        "account_id": "synthetic-account-A"
+      }
+    ]
+  },
+  "information": {
+    "information_cutoff": "2026-12-11T10:00:00+08:00",
+    "sale_evidence": {
+      "sale-1": {
+        "kind": "executed_trade",
+        "use": "record_input",
+        "basis": "dirty_per_100",
+        "currency": "CNY",
+        "source": "软件检查用合成报价，非市场真实报价",
+        "assumption": "保持出售面值5000元、全价98元与费用20元，专门比较资料缺失的影响",
+        "sale_permission": {
+          "status": "unknown"
+        },
+        "observed_at": "2026-12-11T09:30:00+08:00",
+        "obtained_at": "2026-12-11T09:31:00+08:00",
+        "valid_until": "2026-12-11T11:00:00+08:00",
+        "intended_trade_at": "2026-12-11T10:00:00+08:00",
+        "side": "sell",
+        "quoted_face": "5000.00",
+        "counterparty": "模拟对手方",
+        "bond_id": "GK25DDH2-244356.SH",
+        "price_per_100": "98",
+        "market": "SSE",
+        "settlement_method": "synthetic_bilateral",
+        "settlement_date": "2026-12-14",
+        "trade_confirmation_id": "SYNTHETIC-1",
+        "trade_date": "2026-12-11",
+        "face": "5000.00"
+      }
+    }
+  }
+}

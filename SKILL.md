@@ -1,45 +1,44 @@
 ---
 name: bond-cashflow-scenario
-description: 根据公开债券条款与持仓情景，分析部分出售后的票息和本金归属、客户资金可用时间及分期缺口，适用于中文金融课程研究。
+description: 整理固定利率债券条款、报价和资金需求，核对资料对应关系，分析部分出售后的本息权益与分期现金缺口；适用于课程研究和条件情景比较。
 ---
 
-# 固定利率债券组合的分期资金缺口与压力情景分析
+# 固定利率债券分期现金分析
 
-第三周增补版 v0.2.1。根据项目说明书的十周计划，扩展部分出售权益，并实现自动日历、独立客户资金可用日、同日顺序和自动补付。
+第四周完善版v0.3.2。先核对资料，再计算现金流，最后说明哪些信息会改变结论。范围为人民币、固定票息、一次还本、无新增买入和按约兑付的持仓模型。
 
-## 使用范围
+## 分析入口
 
-采用人民币、固定票息、一次还本和无新增买入的持仓模型。GK25DDH2案例使用公开条款与模拟持仓；其发行对象为专业机构投资者。分析采用按约兑付假设，融资、税务和违约留待扩展。
+参照[完整输入](examples/week4-reviewed-input.json)填写ledger_input和information，运行：
 
-## 工作流程
+```sh
+python scripts/input_review.py INPUT.json
+```
 
-1. 确认观察日、分析期限、期初现金和持仓。将公开条款、用户资料与情景假设分别标注来源和日期；后取得的Wind数据作为后续观察。
-2. 阅读[方法说明](references/week3-method.md)与[证据索引](references/week3-evidence.md)。逐期整理付款日、登记日、登记持仓变更和客户资金可用日。登记早于观察日时，提供历史登记持仓快照。
-3. 新分析使用`schema_version=3`，参照[完整输入](examples/week3-single-sale.json)。每笔资料保留id、来源和状态；未知日期填null与unknown，模拟日期标scenario。
-4. 运行`python scripts/bond_cashflow.py ledger INPUT.json`。核对票息权益、剩余本金、出售回款与持仓。权益未知时列示范围，现金账暂不计入该笔回款。
-5. 用2026上交所本地日历检查交易日、推导前一交易日或辅助顺延。超出覆盖期返回unknown。交收与客户资金日期分别提供，支出日期按原付款约定保留。
-6. 设置`same_day_order`为receipts_first、requirements_first或unknown；unknown输出两套日级分支。设置`arrears_policy`为none或oldest_first，后者按最早到期优先补付，同日按id排序。
-7. 出售收入按每百元全价、面值和费用计算，全价已含应计利息。现金、面值、费用和支出输入到分；每笔换算结果用Decimal舍入后入账。
-8. 运行`python scripts/compare_scenarios.py INPUT.json`比较方案，保持持仓、期初现金、合同现金流与需求一致，调整sales及显式列出的同日或补付政策。
-9. 报告依次列出主要结果、输入依据、权益明细和现金账，分别解释历史到期缺口、期末未付与补付。输出含incomplete或indeterminate时，说明仍缺哪些资料及其影响。
-10. 运行`python scripts/verify_week3.py`复现示例与检查，读取examples/results中的记录。
+先读[第四周方法](references/week4-method.md)。登记、资金可用日和补付规则见[第三周方法](references/week3-method.md)。新方案统一经过资料核查入口，旧ledger及compare_scenarios命令用于历史复现和底层计算。
 
-## 本金登记的处理
+## 整理资料
 
-对适用上交所普通公司债券到期安排的案例，显式填写`redemption_trading_rule`及来源。程序以兑付登记日检查最后交易日，超过该日期返回`after_last_trading_date`。登记截止后才转出持仓，返回`principal_transfer_review_required`，提示核对交收与权益转付安排。
+1. 明确研究问题、观察日、分析期限、期初持仓、现金及支出。未来现金覆盖从期初条件出发，持有期收益另需成本和期间收支。
+2. 分别记录每期登记日、持仓变更、交收日和客户资金可用日。未知日期填写null及unknown，模拟日期填写scenario；历史登记权益附持仓快照。
+3. 价格采用人民币每百元全价，记录kind、use和来源。历史价格作为情景输入时保留原类型；净价先与同日应计利息核对。
+4. 报价按报价方bid方向核对数量和有效时点；成交回报按客户视角sell核对方向、券码、价格、数量、交易日、市场、结算方式和结算日。日期冲突按回报原件核对，客户资金可用日独立提供。
+5. 来源索引保存原字段、原值、单位、位置和真实取得时间，以source_ref关联售价。已知适用范围填写scope，生效期间填写effective_from及effective_to；更正记录用supersedes关联旧资料。后取得资料列为后续观察。
+6. 出售状态使用allowed、prohibited或unknown，资格、持仓限制与交易路径可分项填写。比较解除限制后的结果时，说明counterfactual_assumption。
+7. 有行情质量记录时填写market_observation，保留数据日期、最近成交日、成交笔数与填充方式。成交笔数未知填null；零成交仍保留原价格字段。
 
-登记后持有的本金按历史登记快照计算，客户资金可用日决定入账。运行`python scripts/compare_redemption.py examples/week3-redemption-cases.json`复现八个情景。详见[本金登记对照](references/week3-redemption.md)。
+## 解释结果
 
-## 旧输入与后续工作
+先写主要现金结果，再用conclusion_table说明依据与待补项。表中的source_ids指向source_review中的资料；只有文字来源的输入保留相应标识。
 
-旧JSON保留legacy接口，按付款日截止模型复现早期案例。迁移至新模型时补全登记日期、资金可用日与证据状态。
+- ledger_result给出完整方案，分别说明到期缺口、期末未付与后续补付。
+- partial_result单列期初现金和本息，保留出售面值及登记影响；完整覆盖待核对回款。期初资源或持仓依据存在冲突时，先处理这些冲突。
+- price_evidence逐笔显示报价或回报对应情况、出售条件及行情质量。结果属于给定条件下的分析，实际交易和客户到账以相应记录核对。
+- source_review保留资料元数据、原值对应和换算结果。原始Wind表及账户凭证保留本地，公开示例采用公开条款和合成交易参数。
+- information_priorities按问题排列补充顺序；分析付款能力时优先核对回款金额、权益和客户资金可用日。
 
-第4至10周继续按[ROADMAP](ROADMAP.md)推进数据缺失处理、压力情景、交易约束和QuantLib对照。当前现金流由用户整理输入，行情和账户资料由外部提供。
+## 核对与后续安排
 
-## 文档入口
+运行`python scripts/verify_week4.py`复现[验证记录](VALIDATION.md)。本版144项检查、53个资料情景和10组命令行通过，原六组示例保持一致。
 
-- [README](README.md)：运行命令和结果。
-- [VALIDATION](VALIDATION.md)：检查项目与验证记录。
-- [第二周研究](references/week2-rules-and-dates.md)：交易、交收与资金可用规则。
-- [条款档案](references/bond-case-gk25ddh2.md)：债券条款与出处。
-- [旧接口说明](references/method-and-data.md)：price和legacy输入。
+[GK25DDH2条款档案](references/bond-case-gk25ddh2.md)记录专业机构投资者范围。2027年以后交易日历及个券资金日期按取得的公告补充。[十周计划](ROADMAP.md)以Word为准，第五周继续研究利率变化与出售折价。

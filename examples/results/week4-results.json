@@ -1,0 +1,5329 @@
+[
+  {
+    "id": "missing_cost",
+    "note": "缺买入成本，保留未来现金覆盖",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cost_supplied",
+    "note": "补充模拟成本，不把现金结余写成收益",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本已记录；尚需持有期对账；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "provided_not_reconciled",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_price",
+    "note": "出售价格缺失，不填0或删掉出售",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "missing_required",
+          "path": "/ledger_input/sales/0/dirty_price_per_100",
+          "message": "出售参数 dirty_price_per_100缺失",
+          "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "partial",
+        "scope": "opening_cash_and_contractual_receipts",
+        "funding_by_due_date": [
+          {
+            "date": "2026-12-15",
+            "opening_cash_plus_contractual_receipts": "4350.00",
+            "cumulative_requirements": "5000.00",
+            "resource_difference": "-650.00"
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "excluded_sales": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "net_proceeds": null,
+            "pricing_status": "not_in_this_view"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": null,
+            "reason": "sale_proceeds_excluded_from_contractual_view"
+          }
+        ],
+        "full_coverage": "undetermined",
+        "basis": "沿用输入的登记与持仓变更条件；此视图单列期初现金和本息，出售回款待核查。"
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/ledger_input/sales/0/dirty_price_per_100",
+          "effect": "补齐后重算完整方案",
+          "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/dirty_price_per_100",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "contractual_resources",
+          "status": "partial",
+          "text": "本息视图列出期初现金与合同本息，出售回款另待核对。",
+          "depends_on": [
+            "/ledger_input/initial_cash",
+            "/ledger_input/bonds",
+            "/ledger_input/requirements",
+            "/ledger_input/sales"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/dirty_price_per_100",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/dirty_price_per_100",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_fee",
+    "note": "费用缺失，不默认为0",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "missing_required",
+          "path": "/ledger_input/sales/0/fee",
+          "message": "出售参数 fee缺失",
+          "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "partial",
+        "scope": "opening_cash_and_contractual_receipts",
+        "funding_by_due_date": [
+          {
+            "date": "2026-12-15",
+            "opening_cash_plus_contractual_receipts": "4350.00",
+            "cumulative_requirements": "5000.00",
+            "resource_difference": "-650.00"
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "excluded_sales": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "net_proceeds": null,
+            "pricing_status": "not_in_this_view"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": null,
+            "reason": "sale_proceeds_excluded_from_contractual_view"
+          }
+        ],
+        "full_coverage": "undetermined",
+        "basis": "沿用输入的登记与持仓变更条件；此视图单列期初现金和本息，出售回款待核查。"
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/ledger_input/sales/0/fee",
+          "effect": "补齐后重算完整方案",
+          "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/fee",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "contractual_resources",
+          "status": "partial",
+          "text": "本息视图列出期初现金与合同本息，出售回款另待核对。",
+          "depends_on": [
+            "/ledger_input/initial_cash",
+            "/ledger_input/bonds",
+            "/ledger_input/requirements",
+            "/ledger_input/sales"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/fee",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/sales/0/fee",
+              "action": "成交资料、费用表或显式情景；不以缺失费用代替零费用"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "history_background",
+    "note": "合成历史价格只用于背景",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "price_not_authorized_for_calculation",
+          "path": "/information/sale_evidence/sale-1",
+          "message": "行情背景尚未指定为计算输入",
+          "action": "提供报价，或显式选择scenario_input并说明假设",
+          "blocks_calculation": true
+        },
+        {
+          "code": "not_a_trade_record",
+          "path": "/information/sale_evidence/sale-1",
+          "message": "该价格类型不构成成交记录",
+          "action": "仅作为显式情景输入",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "historical_close",
+          "use": "background",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "partial",
+        "scope": "opening_cash_and_contractual_receipts",
+        "funding_by_due_date": [
+          {
+            "date": "2026-12-15",
+            "opening_cash_plus_contractual_receipts": "4350.00",
+            "cumulative_requirements": "5000.00",
+            "resource_difference": "-650.00"
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "excluded_sales": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "net_proceeds": null,
+            "pricing_status": "not_in_this_view"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": null,
+            "reason": "sale_proceeds_excluded_from_contractual_view"
+          }
+        ],
+        "full_coverage": "undetermined",
+        "basis": "沿用输入的登记与持仓变更条件；此视图单列期初现金和本息，出售回款待核查。"
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/information/sale_evidence/sale-1",
+          "effect": "补齐后重算完整方案",
+          "action": "提供报价，或显式选择scenario_input并说明假设"
+        },
+        {
+          "priority": 1,
+          "field": "/information/sale_evidence/sale-1",
+          "effect": "补齐后重算完整方案",
+          "action": "仅作为显式情景输入"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "提供报价，或显式选择scenario_input并说明假设"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "仅作为显式情景输入"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "contractual_resources",
+          "status": "partial",
+          "text": "本息视图列出期初现金与合同本息，出售回款另待核对。",
+          "depends_on": [
+            "/ledger_input/initial_cash",
+            "/ledger_input/bonds",
+            "/ledger_input/requirements",
+            "/ledger_input/sales"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": []
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "提供报价，或显式选择scenario_input并说明假设"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "仅作为显式情景输入"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "history_explicit_scenario",
+    "note": "同一合成历史价格明确选为假设，类型仍保留historical_close",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "historical_close",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "future_information",
+    "note": "晚于10月27日的信息不能用于当时的信息集",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "outside_information_set",
+          "path": "/information/sale_evidence/sale-1",
+          "message": "数据不属于信息截止时点内的可用信息",
+          "action": "调整研究信息时点或另列后续观察",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "historical_close",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "partial",
+        "scope": "opening_cash_and_contractual_receipts",
+        "funding_by_due_date": [
+          {
+            "date": "2026-12-15",
+            "opening_cash_plus_contractual_receipts": "4350.00",
+            "cumulative_requirements": "5000.00",
+            "resource_difference": "-650.00"
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "excluded_sales": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "net_proceeds": null,
+            "pricing_status": "not_in_this_view"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": null,
+            "reason": "sale_proceeds_excluded_from_contractual_view"
+          }
+        ],
+        "full_coverage": "undetermined",
+        "basis": "沿用输入的登记与持仓变更条件；此视图单列期初现金和本息，出售回款待核查。"
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/information/sale_evidence/sale-1",
+          "effect": "补齐后重算完整方案",
+          "action": "调整研究信息时点或另列后续观察"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "调整研究信息时点或另列后续观察"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "contractual_resources",
+          "status": "partial",
+          "text": "本息视图列出期初现金与合同本息，出售回款另待核对。",
+          "depends_on": [
+            "/ledger_input/initial_cash",
+            "/ledger_input/bonds",
+            "/ledger_input/requirements",
+            "/ledger_input/sales"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": []
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "调整研究信息时点或另列后续观察"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "clean_basis",
+    "note": "净价不能直接填入全价入口",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "price_basis_unconfirmed",
+          "path": "/information/sale_evidence/sale-1",
+          "message": "需确认人民币每百元全价",
+          "action": "净价与应计需同日同口径核对后另给全价；本层不自动转换",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "partial",
+        "scope": "opening_cash_and_contractual_receipts",
+        "funding_by_due_date": [
+          {
+            "date": "2026-12-15",
+            "opening_cash_plus_contractual_receipts": "4350.00",
+            "cumulative_requirements": "5000.00",
+            "resource_difference": "-650.00"
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "excluded_sales": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "net_proceeds": null,
+            "pricing_status": "not_in_this_view"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": null,
+            "reason": "sale_proceeds_excluded_from_contractual_view"
+          }
+        ],
+        "full_coverage": "undetermined",
+        "basis": "沿用输入的登记与持仓变更条件；此视图单列期初现金和本息，出售回款待核查。"
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/information/sale_evidence/sale-1",
+          "effect": "补齐后重算完整方案",
+          "action": "净价与应计需同日同口径核对后另给全价；本层不自动转换"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "净价与应计需同日同口径核对后另给全价；本层不自动转换"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "contractual_resources",
+          "status": "partial",
+          "text": "本息视图列出期初现金与合同本息，出售回款另待核对。",
+          "depends_on": [
+            "/ledger_input/initial_cash",
+            "/ledger_input/bonds",
+            "/ledger_input/requirements",
+            "/ledger_input/sales"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": []
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "净价与应计需同日同口径核对后另给全价；本层不自动转换"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "unknown_cash_date",
+    "note": "可用日未知，沿用第三周待到账处理",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "incomplete",
+        "coverage_status": "indeterminate",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": "2026-12-15",
+        "total_uncovered_when_due": "650.00",
+        "closing_cash": "0.00",
+        "outstanding_arrears": "650.00",
+        "total_receipts": "1850.00",
+        "total_paid": "4350.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "4350.00",
+            "paid_late": "0.00",
+            "total_paid": "4350.00",
+            "uncovered_requirement": "650.00",
+            "closing_cash": "0.00",
+            "outstanding_arrears": "650.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "4350.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "4350.00",
+            "paid_late": "0.00",
+            "outstanding": "650.00",
+            "shortfall_when_due": "650.00",
+            "fully_paid_date": null,
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": true,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": null,
+              "status": "unknown",
+              "source": "尚未取得客户账户到账资料"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [
+          {
+            "id": "sale-1",
+            "kind": "sale",
+            "amount": "4880.00",
+            "reason": "availability_unknown"
+          }
+        ],
+        "unknowns": [
+          "sale-1: customer cash available date unknown; proceeds not credited"
+        ],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/ledger_input/sales/0/customer_available_date",
+          "effect": "直接决定出售回款能否用于到期支出",
+          "action": "核对付款账户的客户资金可用日"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "indeterminate",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "indeterminate",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            },
+            {
+              "field": "/ledger_input/sales/0/customer_available_date",
+              "action": "取得付款账户的客户资金可用日期"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prohibited_sale",
+    "note": "已知不可出售，条件结果标为反事实比较",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "counterfactual",
+      "execution_status": "prohibited",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_prohibited",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "输入资料表明当前不可出售",
+          "action": "现金结果仅作假设解除限制后的反事实比较",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "prohibited"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "现金结果仅作假设解除限制后的反事实比较"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "counterfactual",
+        "execution_status": "prohibited",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "现金结果仅作假设解除限制后的反事实比较"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "prohibited",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "现金结果仅作假设解除限制后的反事实比较"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "quote_terms_consistent",
+    "note": "合成报价条款相符，仍不等于成交",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-12-11T10:00:00+08:00",
+      "issues": [
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "executable_quote",
+          "use": "scenario_input",
+          "quote_check": "terms_consistent",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "validity_basis": "intended_trade_at_in_Asia_Shanghai",
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "quote_expired",
+    "note": "合成报价超过有效期，保留明确情景",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-12-11T10:00:00+08:00",
+      "issues": [
+        {
+          "code": "quote_terms_not_met",
+          "path": "/information/sale_evidence/sale-1",
+          "message": "报价有效期、买方方向、面值或对应时点不完整/不匹配",
+          "action": "取得对应卖出数量的买入报价并核对有效时间；情景输入仍可比较",
+          "blocks_calculation": false
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "executable_quote",
+          "use": "scenario_input",
+          "quote_check": "terms_mismatch",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "validity_basis": "intended_trade_at_in_Asia_Shanghai",
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "covered_in_scenario",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": null,
+        "total_uncovered_when_due": "0.00",
+        "closing_cash": "4230.00",
+        "outstanding_arrears": "0.00",
+        "total_receipts": "6730.00",
+        "total_paid": "5000.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-14",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "4880.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "9230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "sale-1",
+                "kind": "sale",
+                "amount": "4880.00",
+                "bond_id": "GK25DDH2-244356.SH"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "9230.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "total_paid": "5000.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4230.00",
+            "outstanding_arrears": "0.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "5000.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "5000.00",
+            "paid_late": "0.00",
+            "outstanding": "0.00",
+            "shortfall_when_due": "0.00",
+            "fully_paid_date": "2026-12-15",
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": false,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "1757.50",
+            "amount_min": "1757.50",
+            "amount_max": "1757.50",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "95000.00",
+            "eligible_face_min": "95000.00",
+            "eligible_face_max": "95000.00",
+            "amount": "95000.00",
+            "amount_min": "95000.00",
+            "amount_max": "95000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "5000.00",
+            "remaining_committed_face": "95000.00",
+            "registered_face_at_horizon_close": "95000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [
+          {
+            "id": "sale-1",
+            "bond_id": "GK25DDH2-244356.SH",
+            "face": "5000.00",
+            "gross_proceeds": "4900.00",
+            "fee": "20.00",
+            "net_proceeds": "4880.00",
+            "dirty_price_per_100": "98",
+            "price_source": "模拟全价，已含应计利息",
+            "trade_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "settlement_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "customer_available_date": {
+              "date": "2026-12-14",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "ownership_transfer_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟交易、登记或资金日期"
+            },
+            "transfer_timing": "before_close"
+          }
+        ],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.trade_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "sale-1.ownership_transfer_date",
+            "input_status": "scenario",
+            "date": "2026-12-11",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1",
+          "effect": "补充结论的适用条件",
+          "action": "取得对应卖出数量的买入报价并核对有效时间；情景输入仍可比较"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "covered_in_scenario",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "covered_in_scenario",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "取得对应卖出数量的买入报价并核对有效时间；情景输入仍可比较"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1",
+              "action": "取得对应卖出数量的买入报价并核对有效时间；情景输入仍可比较"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "no_sales",
+    "note": "不出售时无需出售报价，但仍需原现金流",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "computed_conditionally",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [],
+      "acquisition_status": "not_provided",
+      "ledger_result": {
+        "mode": "ledger_v3",
+        "schema_version": 3,
+        "version": "0.2.1",
+        "status": "conditional_calculation",
+        "coverage_status": "shortfall",
+        "as_of": "2026-10-27",
+        "analysis_through": "2026-12-15",
+        "same_day_order": "receipts_first",
+        "arrears_policy": "none",
+        "first_uncovered_date": "2026-12-15",
+        "total_uncovered_when_due": "650.00",
+        "closing_cash": "0.00",
+        "outstanding_arrears": "650.00",
+        "total_receipts": "1850.00",
+        "total_paid": "4350.00",
+        "rows": [
+          {
+            "date": "2026-12-11",
+            "opening_cash": "2500.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "1850.00",
+            "requirement": "0.00",
+            "paid_on_time": "0.00",
+            "paid_late": "0.00",
+            "total_paid": "0.00",
+            "uncovered_requirement": "0.00",
+            "closing_cash": "4350.00",
+            "outstanding_arrears": "0.00",
+            "payments": [],
+            "receipt_details": [
+              {
+                "id": "coupon-2026",
+                "bond_id": "GK25DDH2-244356.SH",
+                "kind": "coupon",
+                "amount": "1850.00"
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "opening_cash": "4350.00",
+            "sale_proceeds": "0.00",
+            "contractual_cashflow": "0.00",
+            "requirement": "5000.00",
+            "paid_on_time": "4350.00",
+            "paid_late": "0.00",
+            "total_paid": "4350.00",
+            "uncovered_requirement": "650.00",
+            "closing_cash": "0.00",
+            "outstanding_arrears": "650.00",
+            "payments": [
+              {
+                "requirement_id": "need-1",
+                "amount": "4350.00",
+                "timing": "on_time"
+              }
+            ],
+            "receipt_details": []
+          }
+        ],
+        "obligations": [
+          {
+            "id": "need-1",
+            "due_date": "2026-12-15",
+            "amount": "5000.00",
+            "paid_on_time": "4350.00",
+            "paid_late": "0.00",
+            "outstanding": "650.00",
+            "shortfall_when_due": "650.00",
+            "fully_paid_date": null,
+            "shortfall_duration_calendar_days": 0,
+            "duration_censored_at_horizon": true,
+            "same_day_late_payment": false
+          }
+        ],
+        "entitlements": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2026",
+            "kind": "coupon",
+            "payment_date": "2026-12-11",
+            "record_date": {
+              "date": "2026-12-10",
+              "status": "derived",
+              "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+              "reason": "derived from supplied rule and annual trading calendar"
+            },
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": true
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2027",
+            "kind": "coupon",
+            "payment_date": "2027-12-13",
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "coupon-2028",
+            "kind": "coupon",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "1850.00",
+            "amount_min": "1850.00",
+            "amount_max": "1850.00",
+            "within_payment_horizon": false
+          },
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "cashflow_id": "principal-2028",
+            "kind": "principal",
+            "payment_date": "2028-12-11",
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "status": "conditional_resolved",
+            "eligible_face": "100000.00",
+            "eligible_face_min": "100000.00",
+            "eligible_face_max": "100000.00",
+            "amount": "100000.00",
+            "amount_min": "100000.00",
+            "amount_max": "100000.00",
+            "within_payment_horizon": false
+          }
+        ],
+        "holdings": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "initial_face": "100000.00",
+            "sold_face": "0.00",
+            "remaining_committed_face": "100000.00",
+            "registered_face_at_horizon_close": "100000.00",
+            "note": "face before contractual redemption; not a cash receipt or market value"
+          }
+        ],
+        "sale_details": [],
+        "pending_receipts": [],
+        "unknowns": [],
+        "calendar_audit": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2026.record_date",
+            "input_status": "derived",
+            "date": "2026-12-10",
+            "state": "scheduled_open",
+            "reason": "annual schedule; temporary changes not modeled",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "redemption_windows": [
+          {
+            "bond_id": "GK25DDH2-244356.SH",
+            "rule": "sse_bullet_last_trade_on_record",
+            "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。",
+            "last_trading_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            },
+            "redemption_date": "2028-12-11"
+          }
+        ],
+        "calendar_gaps": [
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2027.record_date",
+            "input_status": "scenario",
+            "date": "2027-12-10",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/coupon-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          },
+          {
+            "field": "GK25DDH2-244356.SH/principal-2028.record_date",
+            "input_status": "scenario",
+            "date": "2028-12-08",
+            "state": "unknown",
+            "reason": "outside verified annual calendar coverage",
+            "calendar_version": "SSE-2026-announcement-2025-45",
+            "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml"
+          }
+        ],
+        "reconciliation": {
+          "cash": true,
+          "obligations": true
+        },
+        "assumptions": "按约兑付、无融资；逐笔金额四舍五入到分，全价含应计利息。未知回款暂不入账，覆盖状态列为待确定。同日顺序采用给定日级情景；交收日与客户资金可用日分别输入。"
+      },
+      "partial_result": null,
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "shortfall",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "shortfall",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": []
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": []
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_initial_cash",
+    "note": "期初现金缺失，不能默认零",
+    "result": {
+      "version": "0.3.2",
+      "mode": "evidence_review",
+      "calculation_status": "blocked",
+      "analysis_nature": "conditional_scenario",
+      "execution_status": "unconfirmed",
+      "information_cutoff": "2026-10-27T16:00:00+08:00",
+      "issues": [
+        {
+          "code": "missing_required",
+          "path": "/ledger_input/initial_cash",
+          "message": "现金账基础字段 initial_cash缺失",
+          "action": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+          "blocks_calculation": true
+        },
+        {
+          "code": "sale_permission_unknown",
+          "path": "/information/sale_evidence/sale-1/sale_permission",
+          "message": "账户出售条件尚未核对",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径",
+          "blocks_calculation": false
+        },
+        {
+          "code": "return_scope",
+          "path": "/information/acquisition",
+          "message": "买入成本未提供；未来现金覆盖与投资收益分别判断",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径",
+          "blocks_calculation": false
+        }
+      ],
+      "price_evidence": [
+        {
+          "sale_id": "sale-1",
+          "kind": "scenario",
+          "use": "scenario_input",
+          "quote_check": "not_applicable",
+          "market_quality": {
+            "status": "not_provided"
+          },
+          "sale_permission": "unknown"
+        }
+      ],
+      "acquisition_status": "not_provided",
+      "ledger_result": null,
+      "partial_result": {
+        "status": "unavailable",
+        "full_coverage": "undetermined",
+        "reason": "期初现金、持仓、权益或需求资料需先核对。",
+        "input_issues": [
+          {
+            "code": "missing_required",
+            "path": "/ledger_input/initial_cash",
+            "message": "现金账基础字段 initial_cash缺失",
+            "action": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表",
+            "blocks_calculation": true
+          }
+        ]
+      },
+      "source_review": {
+        "status": "source_text_only",
+        "records": [],
+        "binding_paths": {}
+      },
+      "information_priorities": [
+        {
+          "priority": 1,
+          "field": "/ledger_input/initial_cash",
+          "effect": "补齐后重算完整方案",
+          "action": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表"
+        },
+        {
+          "priority": 3,
+          "field": "/information/sale_evidence/sale-1/sale_permission",
+          "effect": "补充结论的适用条件",
+          "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+        },
+        {
+          "priority": 4,
+          "field": "/information/acquisition",
+          "effect": "决定持有期收益是否可计算；给定期初条件下不改变未来现金",
+          "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+        }
+      ],
+      "conclusions": {
+        "cashflow": "unavailable",
+        "analysis_nature": "conditional_scenario",
+        "execution_status": "unconfirmed",
+        "actual_execution": "not_established_by_this_review",
+        "holding_period_return": "not_calculated",
+        "guaranteed_coverage": false
+      },
+      "basis": "核对用户提供资料的一致性；价格标签与来源保留，现金账沿用第三周引擎。",
+      "conclusion_table": [
+        {
+          "conclusion": "future_cash_coverage",
+          "status": "unavailable",
+          "text": "按期付款结果取决于金额、登记权益和客户资金可用日。",
+          "depends_on": [
+            "/ledger_input",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/ledger_input/initial_cash",
+              "action": "持仓账、现金余额、需求清单及显式政策；没有交易或需求时填空列表"
+            },
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "sale_record",
+          "status": "unconfirmed",
+          "text": "成交与出售条件逐笔核对；客户资金可用日单独记录。",
+          "depends_on": [
+            "/ledger_input/sales",
+            "/information/sale_evidence"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/sale_evidence/sale-1/sale_permission",
+              "action": "核对投资者资格、交易方式、冻结/质押和结算路径"
+            }
+          ]
+        },
+        {
+          "conclusion": "holding_period_return",
+          "status": "not_calculated",
+          "text": "持有期收益需另行核对买入成本和期间现金流。",
+          "depends_on": [
+            "/information/acquisition"
+          ],
+          "source_ids": [],
+          "evidence_coverage": "input_and_source_text",
+          "open_items": [
+            {
+              "field": "/information/acquisition",
+              "action": "计算持有期收益另需买入日期、成本分摊、历次分红及费用、卖出/期末估值和税费口径"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

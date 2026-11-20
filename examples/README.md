@@ -28,3 +28,19 @@ price.json将现金流换算为每百元面值的5、5、5、105元。脚本结�
 cash-plan.json使用模拟债券和支出建立现金账。real-bond-scenario.json采用GK25DDH2公开条款，模拟持仓100,000元、期初现金2,500元，假设2026-12-11收到票息1,850元。第一笔支出3,000元后余1,350元，2027-03-01第二笔支出5,000元，缺口3,650元。
 
 scenario-comparison.json比较持有、及时出售、延迟到账和价格压力。旧文件走legacy接口，新登记权益案例使用schema_version=3。完整字段见[方法说明](../references/week3-method.md)。
+
+
+## 第四周资料核查
+
+`week4-input.json`为新入口示例，`week4-cases.json`为14个受控信息情景。使用第三周单笔出售参数，另设12月15日支出5,000元；及时到账结余4,230元，资金可用日未知时已知现金缺口650元。该付款清单与原两笔支出例不同，原例数值保持。
+
+新增历史价格、报价和成交回报为合成检查资料；用户Wind原表不打包。运行`python scripts/input_review.py examples/week4-input.json`，完整复现使用`python scripts/verify_week4.py`。
+
+
+## 第四周完善版
+
+新研究从week4-reviewed-input.json开始，包含来源索引。week4-real-evidence.json串联前期公开条款与Wind核查，记录后取得的信息。week4-enhanced-cases.json提供21个补充情景，结果见results/week4-enhanced-results.json。旧14情景保留，报价例补齐了本版新增的关联字段。
+
+## 第四周v0.3.2
+
+`week4-final-cases.json`保存18个回报、来源和行情质量情景，`week4-record-input.json`提供完整合成成交回报。新增结果位于`results/week4-final-results.json`。两者均经第四周入口核查，原示例的金融参数保留。

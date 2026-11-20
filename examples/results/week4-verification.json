@@ -1,0 +1,132 @@
+{
+  "version": "0.3.2",
+  "verification_date": "2026-11-20",
+  "python": "3.12.14",
+  "tests": 144,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": 14,
+  "enhanced_cases": 21,
+  "final_cases": 18,
+  "total_cases": 53,
+  "cli_runs": [
+    {
+      "arguments": [
+        "scripts/compare_scenarios.py",
+        "examples/scenario-comparison.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/compare_scenarios.py",
+        "examples/week3-timing-comparison.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/compare_scenarios.py",
+        "examples/week3-entitlement-comparison.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/bond_cashflow.py",
+        "ledger",
+        "examples/week3-single-sale.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/bond_cashflow.py",
+        "price",
+        "examples/price.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/compare_redemption.py",
+        "examples/week3-redemption-cases.json"
+      ],
+      "exit_code": 0,
+      "unchanged": true
+    },
+    {
+      "arguments": [
+        "scripts/input_review.py",
+        "examples/week4-input.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "scripts/input_review.py",
+        "examples/week4-reviewed-input.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "scripts/input_review.py",
+        "examples/week4-real-evidence.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "scripts/input_review.py",
+        "examples/week4-record-input.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "input_sha256": {
+    "examples/cash-plan.json": "7a7c2446aa825a697be44dca17b5eb88b0e75574c82a67253322e543ed11c5d7",
+    "examples/price.json": "00109f6af872fe212e0a51700e4385088249c284845a13c4c09b9fd50db08827",
+    "examples/quantlib-benchmark-result.json": "a851d56d04e578763e12a2c7e76fce42c5cb9d26ebdff18ddbde247ef6380b29",
+    "examples/real-bond-scenario.json": "3f6f9b38475afa2f13e2a6e3df1840903e072d57b49b6146a631197b9c0651ec",
+    "examples/scenario-comparison.json": "1124309ede7999f8ebb6ee3ba0f0b224ae60ee734de4d3aa9f21075bcb64703c",
+    "examples/week3-base.json": "142f074bddcb25cb4c80687496a167decd7b1723becd5fbb9846a263bc3c006b",
+    "examples/week3-entitlement-comparison.json": "f1ee8929ef4ddcae3ad7e368cf9428e0a03fa6ab7349be5bd2b77f8fa5f8d3a4",
+    "examples/week3-redemption-cases.json": "1752716d785cf239d68f3d208327e0e6a59aa903def45ed04507755419ffbc6d",
+    "examples/week3-single-sale.json": "05f2e657ce75582f2c4af7b76142f73add447fb480cc78f9d1332e598238cc88",
+    "examples/week3-timing-comparison.json": "b863c11bc54c78e6a247d838425e0c3ca803e00f658d1c14ab8f4e16e2ebe761",
+    "examples/week4-cases.json": "a0b3fd46ed2164a29e0c6f7a45c6d10bb1ad8a6550cb23d9f7a313b53f63d861",
+    "examples/week4-enhanced-cases.json": "7c7692e71e9194db9067921cf9027802e470e9412cdc33328b0f1e1a89010a7d",
+    "examples/week4-final-cases.json": "2aee8b93d96ff81b9e8d4020e26c54e23b763fc7ab7005c0e30be432115cf4cc",
+    "examples/week4-input.json": "b6918a316ff0f6380f986076b2f2b4e69ee07acf2626c567d35010ec56565d70",
+    "examples/week4-real-evidence.json": "70ec0cb88efbf4492c32942b5510ed245ea275ec9fc5f4de0e383e0bf839871f",
+    "examples/week4-record-input.json": "d5f6c17eb30ea63ecca9b2263603b2d296c64c1ba1e8f31a43e989fa1767adef",
+    "examples/week4-reviewed-input.json": "7801a37991dcaed70a4fc51ca8c07fabdbe4cdcd1e8bf4a7cbeabe66216cf3d6",
+    "references/sse-calendar-2026.json": "8e8028aefa84f5ec6708fde8139ff06305371c1aa6513753789361c296227e8c",
+    "references/week4-fields.json": "cba6ceb159be0a2af63025d2fd6d086f4038956816b8f8b11d3eedb2b08cb419",
+    "scripts/bond_cashflow.py": "de74575f42b51c1db1b721a919b9cc55cc5fe30f3298e5faefd42c91380164e3",
+    "scripts/compare_redemption.py": "a896c697275947ebbecd3c6ceb966ed7566cb094f67a71093107303ec0bfe81f",
+    "scripts/compare_scenarios.py": "8913e10c77bb3efed2f25c421ed720a6f480b0a56a0a7213ebf4dbc4a6adf9ce",
+    "scripts/entitlement_ledger.py": "264c9404869a2afbf0f4f5e1eaea9554f38ad6ad17a72c513f5b3554301a5aeb",
+    "scripts/evidence_extensions.py": "de47342d63ac888cc6872f4828cd514e6bd7566aebb023a733d65bf5bbcc2bc1",
+    "scripts/evidence_tools.py": "d50adf3353f9ed92d0c1192ce354dda9d4c47320d91ebd690905a380331b1252",
+    "scripts/input_review.py": "295122091929b25da4b5a044670ec4267ce36767073782f67f6b1485e4e239cf",
+    "scripts/market_calendar.py": "a2fb27eb5d218b1a599868baafa58fa80dffd997532bf332c6f8b0e79d0b4939",
+    "scripts/quantlib_benchmark.py": "451833b2cc7c007de4571477949173324699909b08fdb33b4701da67beb32279",
+    "scripts/verify_week3.py": "3841f8dfd07f4d70d14f98a70c9bc77ef67724c57223a90135969629e46a8f59",
+    "scripts/verify_week4.py": "9e0bf89eb354237a919d44c6fe0a51962bef6ad3fe3901c739251be371e74ff7",
+    "tests/test_cashflow.py": "ce19074dc9f632b83ebe31c89bdf6584a695c4c4abb72bebbfb9089d97d13baf",
+    "tests/test_scenarios.py": "743d23c9486ea92d2466cfdc99aa5a662c4af3d134bdab8ed80b0b5cc1fa1aeb",
+    "tests/test_week3.py": "56bb6e912c6a34a581fad54a9158c87b0d04a5d0c7380398f7a0fde6268f87b1",
+    "tests/test_week4.py": "43c4c4c728406b2fb59e0c11e360ddf16edc901e32792973105ba7b8e886a5bc",
+    "tests/test_week4_final.py": "103b9e8029019c1ce93e754de2ff0f4cac1a21ebe59cb1ee8ac40bda7facf25c",
+    "tests/test_week4_refinements.py": "2f1674270cfb5a1ea444561bb926faaa7d35d95c312a48fb15fe5fae7cb13a92"
+  },
+  "quantlib": "第一周历史结果保留；本周不新增真实券对照。"
+}

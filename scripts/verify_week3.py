@@ -15,7 +15,8 @@ def run():
     output = ROOT / 'examples' / 'results'
     output.mkdir(exist_ok=True)
     log = io.StringIO()
-    suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'))
+    suite = unittest.TestSuite(unittest.defaultTestLoader.discover(str(ROOT / 'tests'), pattern=name)
+                               for name in ('test_cashflow.py','test_scenarios.py','test_week3.py'))
     result = unittest.TextTestRunner(stream=log, verbosity=2).run(suite)
     (output / 'week3-tests.txt').write_text(log.getvalue(), encoding='utf-8')
     if not result.wasSuccessful():

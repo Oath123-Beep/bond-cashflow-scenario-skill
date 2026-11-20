@@ -42,7 +42,7 @@ GK25DDH2发行公告第十七项规定，兑付登记日为兑付日前一个交
 | 出售 | trade_date / settlement_date | 交易与交收日期分开；本版要求交易日期明确，后者可未知 |
 | 出售 | ownership_transfer_date / transfer_timing | 登记持仓变更日期和相对于当日登记截止的先后关系 |
 | 出售 | customer_available_date | 该字段触发出售现金入账，与交收日分别填写 |
-| 出售 | dirty_price_per_100 / price_source / fee | 每百元全价、价格依据或模拟声明、费用；禁止再加应计利息 |
+| 出售 | dirty_price_per_100 / price_source / fee | 每百元全价、价格依据或模拟声明、费用；全价已包含应计利息 |
 | 支出 | id / date / amount | 唯一编号、原始需求日、金额，不按交易日历自动顺延 |
 
 日期对象示例：`{"date":"2027-03-01","status":"scenario","source":"模拟客户资金可用日"}`。

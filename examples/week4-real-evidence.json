@@ -1,0 +1,201 @@
+{
+  "review_version": 1,
+  "ledger_input": {
+    "schema_version": 3,
+    "currency": "CNY",
+    "as_of": "2026-10-27",
+    "analysis_through": "2026-12-15",
+    "initial_cash": "2500.00",
+    "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+    "same_day_order": "receipts_first",
+    "arrears_policy": "none",
+    "case_note": "公开条款与模拟持仓、支出、价格及资金日期；观察日2026-10-27，2027及2028日历待补充。",
+    "bonds": [
+      {
+        "id": "GK25DDH2-244356.SH",
+        "face_held": "100000.00",
+        "cashflows": [
+          {
+            "id": "coupon-2026",
+            "kind": "coupon",
+            "date": "2026-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_rule": "previous_trading_day",
+            "record_rule_source": "发行公告PDF第5页第十三项；付息日的前一个交易日登记"
+          },
+          {
+            "id": "coupon-2027",
+            "kind": "coupon",
+            "date": "2027-12-13",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "coupon-2028",
+            "kind": "coupon",
+            "date": "2028-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "principal-2028",
+            "kind": "principal",
+            "date": "2028-12-11",
+            "amount_per_100": "100",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          }
+        ],
+        "redemption_trading_rule": {
+          "kind": "sse_bullet_last_trade_on_record",
+          "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "need-1",
+        "date": "2026-12-15",
+        "amount": "5000.00"
+      }
+    ],
+    "sales": [
+      {
+        "id": "sale-1",
+        "bond_id": "GK25DDH2-244356.SH",
+        "face": "5000.00",
+        "trade_date": {
+          "date": "2026-12-11",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2026-12-14",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2026-12-14",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2026-12-11",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close",
+        "dirty_price_per_100": "98",
+        "fee": "20.00",
+        "price_source": "模拟全价，已含应计利息"
+      }
+    ]
+  },
+  "information": {
+    "information_cutoff": "2026-10-27T16:00:00+08:00",
+    "sale_evidence": {
+      "sale-1": {
+        "kind": "scenario",
+        "use": "scenario_input",
+        "basis": "dirty_per_100",
+        "currency": "CNY",
+        "source": "前三周模拟每百元全价98元",
+        "assumption": "保持出售面值5000元、全价98元与费用20元，专门比较资料缺失的影响",
+        "sale_permission": {
+          "status": "unknown"
+        },
+        "source_ref": "price-sale-1"
+      }
+    },
+    "evidence_registry": [
+      {
+        "id": "price-sale-1",
+        "publisher": "项目情景案例",
+        "locator": "examples/week4-enhanced-cases.json",
+        "field": "每百元全价",
+        "raw_value": "98",
+        "unit": "CNY/100_face",
+        "type": "scenario",
+        "bindings": [
+          {
+            "path": "/ledger_input/sales/0/dirty_price_per_100",
+            "method": "identity"
+          }
+        ]
+      },
+      {
+        "id": "public-coupon",
+        "publisher": "发行人公开披露",
+        "locator": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243450_20260430_JCVN.pdf 第14页；沿用第三周核验",
+        "field": "GK25DDH2票面利率对应每百元年度票息",
+        "raw_value": "1.85",
+        "unit": "CNY/100_face/year",
+        "type": "public_document",
+        "obtained_date": "2026-11-12",
+        "verification": "inherited_week3_record",
+        "bindings": []
+      },
+      {
+        "id": "wind-zero-trades",
+        "publisher": "用户提供的Wind导出；沿用第二周核查",
+        "locator": "references/week2-rules-and-dates.md 第64至75行；原表244356(2).xlsx",
+        "field": "2026-10-19至2026-10-30各日成交笔数",
+        "raw_value": 0,
+        "unit": "笔",
+        "type": "inherited_record",
+        "observed_interval": [
+          "2026-10-19",
+          "2026-10-30"
+        ],
+        "obtained_date": "2026-11-04",
+        "verification": "inherited_week2_record",
+        "sha256": "1e805cbfef5fbd464c39d00dfb38edc56ac8beedbc0edb763bdadad1c7b44842",
+        "bindings": []
+      },
+      {
+        "id": "wind-last-trade",
+        "publisher": "用户提供的Wind导出；沿用第二周核查",
+        "locator": "references/week2-rules-and-dates.md 第70行",
+        "field": "最近交易日期",
+        "raw_value": "2026-05-21",
+        "unit": "date",
+        "type": "inherited_record",
+        "obtained_date": "2026-11-04",
+        "bindings": []
+      }
+    ],
+    "question": "future_cash_coverage",
+    "case_scope": "历史资料仅作后续观察；持仓、本息及出售计算沿用10月27日模拟情景，不将11月才取得的资料写回当日信息集。"
+  }
+}
