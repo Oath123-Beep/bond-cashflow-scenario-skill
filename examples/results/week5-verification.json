@@ -1,0 +1,22 @@
+{
+  "version": "0.4.0",
+  "tests": 155,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "historical_cases": 53,
+  "historical_cli": 10,
+  "week5_cli": 1,
+  "historical_complete_outputs": 6,
+  "stress_combinations": 20,
+  "additional_comparisons": [
+    "延迟到账",
+    "原70元压力价",
+    "事后公开曲线"
+  ],
+  "checks": [
+    "历史53个资料结果逐项一致",
+    "第五周完整输出一致",
+    "独立现值算式及边界回款复核"
+  ]
+}

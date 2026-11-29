@@ -1,5 +1,9 @@
 # 示例说明
 
+## 第五周
+
+[week5-input.json](week5-input.json)包含两笔支出、单笔出售、模拟收益率及中债历史节点。[完整结果](results/week5-results.json)列出20组利率与折价组合，另列低价出售、延迟到账和历史国债曲线三个对照。[核验摘要](results/week5-verification.json)给出复算项目。
+
 ## 第三周输入与输出
 
 | 文件 | 用途 |
@@ -34,7 +38,7 @@ scenario-comparison.json比较持有、及时出售、延迟到账和价格压�
 
 `week4-input.json`为新入口示例，`week4-cases.json`为14个受控信息情景。使用第三周单笔出售参数，另设12月15日支出5,000元；及时到账结余4,230元，资金可用日未知时已知现金缺口650元。该付款清单与原两笔支出例不同，原例数值保持。
 
-新增历史价格、报价和成交回报为合成检查资料；用户Wind原表不打包。运行`python scripts/input_review.py examples/week4-input.json`，完整复现使用`python scripts/verify_week4.py`。
+此处用合成价格、报价和成交回报检查字段，Wind原表保存在本地。运行`python scripts/input_review.py examples/week4-input.json`，完整复现使用`python scripts/verify_week4.py`。
 
 
 ## 第四周完善版
