@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def timestamp(value):
     return stamp(value)
 
-def review(payload):
+def review(payload, *, order_time=None):
     issues, prices = [], []
     counterfactual = False
     def issue(code, path, message, action, blocks=False):
@@ -110,14 +110,20 @@ def review(payload):
         if kind == 'executable_quote':
             row['quote_check'] = 'incomplete'
             row['validity_basis'] = 'intended_trade_at_in_Asia_Shanghai'
+            if order_time is not None:
+                row['validity_basis'] = 'order.submitted_at'
+                row['checked_at'] = order_time.isoformat()
             try:
                 observed = timestamp(e['observed_at']); expires = timestamp(e['valid_until'])
-                intent = timestamp(e['intended_trade_at'])
+                intent = order_time if order_time is not None else timestamp(e['intended_trade_at'])
                 quantity = Decimal(str(e['quoted_face']))
-                valid = (observed <= intent <= expires and quantity.is_finite() and
+                available_in_time = order_time is None or timestamp(e['obtained_at']) <= intent
+                valid = (available_in_time and observed <= intent <= expires and quantity.is_finite() and
                          quantity >= Decimal(str(sale['face'])) and e['side'] == 'bid' and
                          text_present(e['counterparty']) and intent.astimezone(CHINA_TZ).date().isoformat() == sale['trade_date']['date'])
                 row['quote_check'] = 'terms_consistent' if valid else 'terms_mismatch'
+                if order_time is not None and intent > expires:
+                    row['quote_check'] = 'expired_at_submission'
             except (KeyError, TypeError, ValueError, InvalidOperation): pass
             bindings=(('bond_id',sale.get('bond_id')),('price_per_100',sale.get('dirty_price_per_100')),
                       ('market',sale.get('market')),('settlement_method',sale.get('settlement_method')),
@@ -261,7 +267,13 @@ def main(argv):
     if len(argv) != 1:
         print('Usage: python input_review.py INPUT.json',file=sys.stderr); return 2
     try:
-        result = review(json.loads(Path(argv[0]).read_text(encoding='utf-8-sig')))
+        payload = json.loads(Path(argv[0]).read_text(encoding='utf-8-sig'))
+        if isinstance(payload,dict) and 'order_version' in payload:
+            from order_review import analyze
+            result = analyze(payload)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        result = review(payload)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f'Input error: {exc}',file=sys.stderr); return 1
     print(json.dumps(result, ensure_ascii=False,indent=2))

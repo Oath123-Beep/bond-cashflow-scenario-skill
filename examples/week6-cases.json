@@ -1,0 +1,600 @@
+[
+  {
+    "label": "协商出售3000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "3000",
+      "review_input/ledger_input/sales/0/face": "3000"
+    },
+    "expected": {
+      "quantity_check": "符合",
+      "cash/due_gap": "730.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+    }
+  },
+  {
+    "label": "协商出售4000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000"
+    },
+    "expected": {
+      "quantity_check": "符合",
+      "cash/due_gap": "0.00",
+      "cash/due_closing_cash": "250.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "96000.00"
+    }
+  },
+  {
+    "label": "协商出售4500元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4500",
+      "review_input/ledger_input/sales/0/face": "4500"
+    },
+    "expected": {
+      "quantity_check": "不符合",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "协商出售5000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "5000",
+      "review_input/ledger_input/sales/0/face": "5000"
+    },
+    "expected": {
+      "quantity_check": "符合",
+      "cash/due_gap": "0.00",
+      "cash/due_closing_cash": "1230.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "95000.00"
+    }
+  },
+  {
+    "label": "匹配申报5000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "匹配"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "点击申报5000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "点击"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "询价申报5000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "询价"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "竞买申报5000元",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "竞买"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "尾数一次卖清",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "匹配",
+      "review_input/ledger_input/bonds/0/face_held": "5000",
+      "order/inventory/available_face": "5000",
+      "order/requested_face": "5000",
+      "review_input/ledger_input/sales/0/face": "5000"
+    },
+    "expected": {
+      "quantity_check": "符合尾数一次卖出条件",
+      "cash/holdings/0/sold_face": "5000.00"
+    }
+  },
+  {
+    "label": "尾数拆卖",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "匹配",
+      "review_input/ledger_input/bonds/0/face_held": "5000",
+      "order/inventory/available_face": "5000",
+      "order/requested_face": "3000",
+      "review_input/ledger_input/sales/0/face": "3000"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/holdings/0/sold_face": "0.00"
+    }
+  },
+  {
+    "label": "可售不足",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory/available_face": "3000"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "新挂单占用",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory/at": "2027-02-25T09:50:00+08:00",
+      "order/inventory/available_face": "6000",
+      "order/inventory/new_reservations": "2000"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "available_face": "4000.00"
+    }
+  },
+  {
+    "label": "快照已扣占用",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory/available_face": "5000"
+    },
+    "expected": {
+      "available_face": "5000.00",
+      "order_check": "数量及账户条件通过"
+    }
+  },
+  {
+    "label": "账户未提供快照",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory": null
+    },
+    "expected": {
+      "order_check": "待核",
+      "result_basis": "条件待核",
+      "without_this_sale/due_gap": "3650.00"
+    }
+  },
+  {
+    "label": "账户快照错券",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory/bond_id": "其他券"
+    },
+    "expected": {
+      "order_check": "待核",
+      "available_face": null
+    }
+  },
+  {
+    "label": "对手未成交",
+    "input": "week6-order.json",
+    "changes": {
+      "order/execution": "unfilled"
+    },
+    "expected": {
+      "result_basis": "本单无回款",
+      "cash/due_gap": "3650.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "计划5000只成交3000",
+    "input": "week6-order.json",
+    "changes": {
+      "review_input/ledger_input/sales/0/face": "3000"
+    },
+    "expected": {
+      "requested_face": "5000.00",
+      "cash/due_gap": "730.00",
+      "cash/due_closing_cash": "0.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+    }
+  },
+  {
+    "label": "权限待核",
+    "input": "week6-order.json",
+    "changes": {
+      "review_input/information/sale_evidence/sale-1/sale_permission": {
+        "status": "unknown"
+      }
+    },
+    "expected": {
+      "result_basis": "条件待核",
+      "cash/due_closing_cash": "1230.00",
+      "without_this_sale/due_gap": "3650.00"
+    }
+  },
+  {
+    "label": "总费用270",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "order/fees/total": "270",
+      "review_input/ledger_input/sales/0/fee": "270"
+    },
+    "expected": {
+      "cash/due_gap": "0.00"
+    }
+  },
+  {
+    "label": "总费用270.01",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "order/fees/total": "270.01",
+      "review_input/ledger_input/sales/0/fee": "270.01"
+    },
+    "expected": {
+      "cash/due_gap": "0.01"
+    }
+  },
+  {
+    "label": "按成交额收佣金并设最低额",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "order/fees": {
+        "mode": "components",
+        "rate_bp": "10",
+        "minimum": "5",
+        "fixed": "2",
+        "base": "gross",
+        "kind": "scenario",
+        "source": "每笔最低5元另付2元模拟费用"
+      },
+      "review_input/ledger_input/sales/0/fee": "7"
+    },
+    "expected": {
+      "fee": "7.00",
+      "cash/due_closing_cash": "263.00"
+    }
+  },
+  {
+    "label": "费用待核",
+    "input": "week6-order.json",
+    "changes": {
+      "order/fees": {
+        "mode": "unknown"
+      },
+      "review_input/ledger_input/sales/0/fee": null
+    },
+    "expected": {
+      "cash": null,
+      "fee": null,
+      "result_basis": "条件待核"
+    }
+  },
+  {
+    "label": "4千元款项迟到",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "review_input/ledger_input/sales/0/customer_available_date/date": "2027-03-01"
+    },
+    "expected": {
+      "cash/due_gap": "3650.00",
+      "cash/sale_credited_by_deadline": "0.00",
+      "cash/closing_cash": "3900.00",
+      "cash/outstanding": "3650.00"
+    }
+  },
+  {
+    "label": "仅知同日到账",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "review_input/ledger_input/same_day_order": "unknown"
+    },
+    "expected": {
+      "cash/receipts_first/due_gap": "0.00",
+      "cash/requirements_first/due_gap": "3650.00",
+      "cash/requirements_first/sale_credited_by_deadline": "0.00"
+    }
+  },
+  {
+    "label": "可用日期未知",
+    "input": "week6-order.json",
+    "changes": {
+      "review_input/ledger_input/sales/0/customer_available_date": {
+        "date": null,
+        "status": "unknown",
+        "source": "资金流水待核"
+      }
+    },
+    "expected": {
+      "result_basis": "条件待核",
+      "cash/due_gap": "3650.00",
+      "cash/coverage": "indeterminate"
+    }
+  },
+  {
+    "label": "按时净价与应计换算",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "order/clean_quote": {
+        "bond_id": "GK25DDH2-244356.SH",
+        "settlement_date": "2027-02-26",
+        "source": "每百元模拟净价和当日应计",
+        "clean": "97.40",
+        "accrued": "0.60"
+      },
+      "review_input/ledger_input/sales/0/dirty_price_per_100": null
+    },
+    "expected": {
+      "cash/due_closing_cash": "250.00",
+      "gross_if_filled": "3920.00"
+    }
+  },
+  {
+    "label": "4千元面值承接第五周压力",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "review_input/ledger_input/sales/0/dirty_price_per_100": "92.296047348",
+      "review_input/information/evidence_registry/0/raw_value": "92.296047348",
+      "review_input/information/evidence_registry/0/locator": "examples/results/week5-results.json，升50bp再折价5%"
+    },
+    "expected": {
+      "cash/due_closing_cash": "21.84",
+      "cash/sales/0/net_proceeds": "3671.84"
+    }
+  },
+  {
+    "label": "合成回报核对",
+    "input": "week6-record.json",
+    "changes": {},
+    "expected": {
+      "result_basis": "按回报与给定资金日期复算",
+      "cash/sales/0/net_proceeds": "4880.00"
+    }
+  },
+  {
+    "label": "合成回报与申报冲突",
+    "input": "week6-record.json",
+    "changes": {
+      "order/route": "点击"
+    },
+    "expected": {
+      "result_basis": "回报待对账",
+      "cash": null,
+      "record_input/trade_confirmation_id": "SYNTHETIC-1"
+    }
+  },
+  {
+    "label": "四千元费用未定",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "order/fees": {
+        "mode": "unknown"
+      },
+      "review_input/ledger_input/sales/0/fee": null
+    },
+    "expected": {
+      "fee": null,
+      "cash": null,
+      "max_fee_for_same_day_coverage": "270.00"
+    }
+  },
+  {
+    "label": "整手匹配",
+    "input": "week6-order.json",
+    "changes": {
+      "order/route": "匹配",
+      "order/requested_face": "100000",
+      "review_input/ledger_input/sales/0/face": "100000"
+    },
+    "expected": {
+      "quantity_check": "符合",
+      "cash/holdings/0/registered_face_at_horizon_close": "0.00"
+    }
+  },
+  {
+    "label": "余额快照取得过晚",
+    "input": "week6-order.json",
+    "changes": {
+      "order/inventory/kind": "account_record"
+    },
+    "expected": {
+      "order_check": "待核",
+      "available_face": null
+    }
+  },
+  {
+    "label": "原指令超过总持仓",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "101000",
+      "review_input/ledger_input/sales/0/face": "101000"
+    },
+    "expected": {
+      "order_check": "拒绝",
+      "cash/due_gap": "3650.00",
+      "cash/holdings/0/sold_face": "0.00"
+    }
+  },
+  {
+    "label": "零成交原单4000",
+    "input": "week6-zero.json",
+    "changes": {},
+    "expected": {
+      "requested_face": "4000.00",
+      "input_fill_face": "0.00",
+      "filled_face": "0.00",
+      "fee": "0.00",
+      "cash/sale_credited_by_deadline": "0.00",
+      "cash/due_gap": "3650.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+    }
+  },
+  {
+    "label": "四千原单只成交三千",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "3000"
+    },
+    "expected": {
+      "requested_face": "4000.00",
+      "cash/sales/0/net_proceeds": "2920.00",
+      "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+    }
+  },
+  {
+    "label": "报价在申报时有效",
+    "input": "week6-quote.json",
+    "changes": {
+      "order/submitted_at": "2027-02-25T09:50:00+08:00",
+      "order/inventory/at": "2027-02-25T09:50:00+08:00"
+    },
+    "expected": {
+      "price_evidence/0/quote_check": "terms_consistent",
+      "price_evidence/0/checked_at": "2027-02-25T09:50:00+08:00",
+      "without_this_sale/due_gap": "3650.00",
+      "cash/due_closing_cash": "250.00",
+      "scenario_cash_at_input_price": null
+    }
+  },
+  {
+    "label": "报价截止时申报",
+    "input": "week6-quote.json",
+    "changes": {
+      "order/submitted_at": "2027-02-25T09:55:00+08:00",
+      "order/inventory/at": "2027-02-25T09:55:00+08:00"
+    },
+    "expected": {
+      "price_evidence/0/quote_check": "terms_consistent",
+      "price_evidence/0/checked_at": "2027-02-25T09:55:00+08:00",
+      "without_this_sale/due_gap": "3650.00",
+      "cash/due_closing_cash": "250.00",
+      "scenario_cash_at_input_price": null
+    }
+  },
+  {
+    "label": "申报前报价已过期",
+    "input": "week6-quote.json",
+    "changes": {
+      "order/submitted_at": "2027-02-25T10:00:00+08:00",
+      "order/inventory/at": "2027-02-25T10:00:00+08:00"
+    },
+    "expected": {
+      "price_evidence/0/quote_check": "expired_at_submission",
+      "price_evidence/0/checked_at": "2027-02-25T10:00:00+08:00",
+      "without_this_sale/due_gap": "3650.00",
+      "cash": null,
+      "max_fee_for_same_day_coverage": null,
+      "scenario_cash_at_input_price/due_closing_cash": "250.00",
+      "result_basis": "条件待核"
+    }
+  },
+  {
+    "label": "申报时尚未取得报价",
+    "input": "week6-quote.json",
+    "changes": {
+      "order/submitted_at": "2027-02-25T09:30:00+08:00",
+      "order/inventory/at": "2027-02-25T09:30:00+08:00"
+    },
+    "expected": {
+      "price_evidence/0/quote_check": "terms_mismatch",
+      "price_evidence/0/checked_at": "2027-02-25T09:30:00+08:00",
+      "without_this_sale/due_gap": "3650.00",
+      "cash": null,
+      "max_fee_for_same_day_coverage": null,
+      "scenario_cash_at_input_price/due_closing_cash": "250.00",
+      "result_basis": "条件待核"
+    }
+  },
+  {
+    "label": "票息三月到账",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000",
+      "review_input/ledger_input/bonds/0/cashflows/0/customer_available_date/date": "2027-03-01"
+    },
+    "expected": {
+      "cash/payment_history/0/uncovered_requirement": "500.00",
+      "cash/due_gap": "1100.00",
+      "cash/outstanding": "1600.00",
+      "cash/closing_cash": "1850.00",
+      "cash/sale_credited_by_deadline": "3900.00"
+    }
+  },
+  {
+    "label": "四千面值后续本息",
+    "input": "week6-order.json",
+    "changes": {
+      "order/requested_face": "4000",
+      "review_input/ledger_input/sales/0/face": "4000"
+    },
+    "expected": {
+      "cash/entitlements/1/amount": "1776.00",
+      "cash/entitlements/3/amount": "96000.00",
+      "cash/sale_credited_by_deadline": "3900.00"
+    }
+  },
+  {
+    "label": "五千面值后续本息",
+    "input": "week6-order.json",
+    "changes": {},
+    "expected": {
+      "cash/entitlements/1/amount": "1757.50",
+      "cash/entitlements/3/amount": "95000.00",
+      "cash/sale_credited_by_deadline": "4880.00"
+    }
+  },
+  {
+    "label": "五千面值承接相同压力",
+    "input": "week6-order.json",
+    "changes": {
+      "review_input/ledger_input/sales/0/dirty_price_per_100": "92.296047348",
+      "review_input/information/evidence_registry/0/raw_value": "92.296047348",
+      "review_input/information/evidence_registry/0/locator": "第五周结果：上移50基点后折价5%"
+    },
+    "expected": {
+      "cash/due_closing_cash": "944.80"
+    }
+  }
+]

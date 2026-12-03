@@ -1,0 +1,430 @@
+{
+  "version": "0.5.1",
+  "legacy": {
+    "version": "0.4.0",
+    "tests": 155,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "historical_cases": 53,
+    "historical_cli": 10,
+    "week5_cli": 1,
+    "historical_complete_outputs": 6,
+    "stress_combinations": 20,
+    "additional_comparisons": [
+      "延迟到账",
+      "原70元压力价",
+      "事后公开曲线"
+    ],
+    "checks": [
+      "历史53个资料结果逐项一致",
+      "第五周完整输出一致",
+      "独立现值算式及边界回款复核"
+    ]
+  },
+  "order_cases": 43,
+  "invalid_inputs": 8,
+  "week6_cli_runs": 8,
+  "cases": [
+    {
+      "case": "协商出售3000元",
+      "checked": {
+        "quantity_check": "符合",
+        "cash/due_gap": "730.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "协商出售4000元",
+      "checked": {
+        "quantity_check": "符合",
+        "cash/due_gap": "0.00",
+        "cash/due_closing_cash": "250.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "96000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "协商出售4500元",
+      "checked": {
+        "quantity_check": "不符合",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "协商出售5000元",
+      "checked": {
+        "quantity_check": "符合",
+        "cash/due_gap": "0.00",
+        "cash/due_closing_cash": "1230.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "95000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "匹配申报5000元",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "点击申报5000元",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "询价申报5000元",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "竞买申报5000元",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "尾数一次卖清",
+      "checked": {
+        "quantity_check": "符合尾数一次卖出条件",
+        "cash/holdings/0/sold_face": "5000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "尾数拆卖",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/holdings/0/sold_face": "0.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "可售不足",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "新挂单占用",
+      "checked": {
+        "order_check": "拒绝",
+        "available_face": "4000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "快照已扣占用",
+      "checked": {
+        "available_face": "5000.00",
+        "order_check": "数量及账户条件通过"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "账户未提供快照",
+      "checked": {
+        "order_check": "待核",
+        "result_basis": "条件待核",
+        "without_this_sale/due_gap": "3650.00"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "账户快照错券",
+      "checked": {
+        "order_check": "待核",
+        "available_face": null
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "对手未成交",
+      "checked": {
+        "result_basis": "本单无回款",
+        "cash/due_gap": "3650.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "计划5000只成交3000",
+      "checked": {
+        "requested_face": "5000.00",
+        "cash/due_gap": "730.00",
+        "cash/due_closing_cash": "0.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "权限待核",
+      "checked": {
+        "result_basis": "条件待核",
+        "cash/due_closing_cash": "1230.00",
+        "without_this_sale/due_gap": "3650.00"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "总费用270",
+      "checked": {
+        "cash/due_gap": "0.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "总费用270.01",
+      "checked": {
+        "cash/due_gap": "0.01"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "按成交额收佣金并设最低额",
+      "checked": {
+        "fee": "7.00",
+        "cash/due_closing_cash": "263.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "费用待核",
+      "checked": {
+        "cash": null,
+        "fee": null,
+        "result_basis": "条件待核"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "4千元款项迟到",
+      "checked": {
+        "cash/due_gap": "3650.00",
+        "cash/sale_credited_by_deadline": "0.00",
+        "cash/closing_cash": "3900.00",
+        "cash/outstanding": "3650.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "仅知同日到账",
+      "checked": {
+        "cash/receipts_first/due_gap": "0.00",
+        "cash/requirements_first/due_gap": "3650.00",
+        "cash/requirements_first/sale_credited_by_deadline": "0.00"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "可用日期未知",
+      "checked": {
+        "result_basis": "条件待核",
+        "cash/due_gap": "3650.00",
+        "cash/coverage": "indeterminate"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "按时净价与应计换算",
+      "checked": {
+        "cash/due_closing_cash": "250.00",
+        "gross_if_filled": "3920.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "4千元面值承接第五周压力",
+      "checked": {
+        "cash/due_closing_cash": "21.84",
+        "cash/sales/0/net_proceeds": "3671.84"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "合成回报核对",
+      "checked": {
+        "result_basis": "按回报与给定资金日期复算",
+        "cash/sales/0/net_proceeds": "4880.00"
+      },
+      "result_basis": "按回报与给定资金日期复算"
+    },
+    {
+      "case": "合成回报与申报冲突",
+      "checked": {
+        "result_basis": "回报待对账",
+        "cash": null,
+        "record_input/trade_confirmation_id": "SYNTHETIC-1"
+      },
+      "result_basis": "回报待对账"
+    },
+    {
+      "case": "四千元费用未定",
+      "checked": {
+        "fee": null,
+        "cash": null,
+        "max_fee_for_same_day_coverage": "270.00"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "整手匹配",
+      "checked": {
+        "quantity_check": "符合",
+        "cash/holdings/0/registered_face_at_horizon_close": "0.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "余额快照取得过晚",
+      "checked": {
+        "order_check": "待核",
+        "available_face": null
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "原指令超过总持仓",
+      "checked": {
+        "order_check": "拒绝",
+        "cash/due_gap": "3650.00",
+        "cash/holdings/0/sold_face": "0.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "零成交原单4000",
+      "checked": {
+        "requested_face": "4000.00",
+        "input_fill_face": "0.00",
+        "filled_face": "0.00",
+        "fee": "0.00",
+        "cash/sale_credited_by_deadline": "0.00",
+        "cash/due_gap": "3650.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "100000.00"
+      },
+      "result_basis": "本单无回款"
+    },
+    {
+      "case": "四千原单只成交三千",
+      "checked": {
+        "requested_face": "4000.00",
+        "cash/sales/0/net_proceeds": "2920.00",
+        "cash/holdings/0/registered_face_at_horizon_close": "97000.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "报价在申报时有效",
+      "checked": {
+        "price_evidence/0/quote_check": "terms_consistent",
+        "price_evidence/0/checked_at": "2027-02-25T09:50:00+08:00",
+        "without_this_sale/due_gap": "3650.00",
+        "cash/due_closing_cash": "250.00",
+        "scenario_cash_at_input_price": null
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "报价截止时申报",
+      "checked": {
+        "price_evidence/0/quote_check": "terms_consistent",
+        "price_evidence/0/checked_at": "2027-02-25T09:55:00+08:00",
+        "without_this_sale/due_gap": "3650.00",
+        "cash/due_closing_cash": "250.00",
+        "scenario_cash_at_input_price": null
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "申报前报价已过期",
+      "checked": {
+        "price_evidence/0/quote_check": "expired_at_submission",
+        "price_evidence/0/checked_at": "2027-02-25T10:00:00+08:00",
+        "without_this_sale/due_gap": "3650.00",
+        "cash": null,
+        "max_fee_for_same_day_coverage": null,
+        "scenario_cash_at_input_price/due_closing_cash": "250.00",
+        "result_basis": "条件待核"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "申报时尚未取得报价",
+      "checked": {
+        "price_evidence/0/quote_check": "terms_mismatch",
+        "price_evidence/0/checked_at": "2027-02-25T09:30:00+08:00",
+        "without_this_sale/due_gap": "3650.00",
+        "cash": null,
+        "max_fee_for_same_day_coverage": null,
+        "scenario_cash_at_input_price/due_closing_cash": "250.00",
+        "result_basis": "条件待核"
+      },
+      "result_basis": "条件待核"
+    },
+    {
+      "case": "票息三月到账",
+      "checked": {
+        "cash/payment_history/0/uncovered_requirement": "500.00",
+        "cash/due_gap": "1100.00",
+        "cash/outstanding": "1600.00",
+        "cash/closing_cash": "1850.00",
+        "cash/sale_credited_by_deadline": "3900.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "四千面值后续本息",
+      "checked": {
+        "cash/entitlements/1/amount": "1776.00",
+        "cash/entitlements/3/amount": "96000.00",
+        "cash/sale_credited_by_deadline": "3900.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "五千面值后续本息",
+      "checked": {
+        "cash/entitlements/1/amount": "1757.50",
+        "cash/entitlements/3/amount": "95000.00",
+        "cash/sale_credited_by_deadline": "4880.00"
+      },
+      "result_basis": "按给定条件测算"
+    },
+    {
+      "case": "五千面值承接相同压力",
+      "checked": {
+        "cash/due_closing_cash": "944.80"
+      },
+      "result_basis": "按给定条件测算"
+    }
+  ]
+}

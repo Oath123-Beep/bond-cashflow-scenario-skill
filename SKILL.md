@@ -1,11 +1,25 @@
 ---
 name: bond-cashflow-scenario
-description: 整理固定利率债券条款、报价和资金需求，核对资料来源，分析部分出售后的本息权益、利率平移和额外折价对分期付款的影响；适用于课程研究和条件情景比较。
+description: 整理固定利率债券条款、报价和资金需求，核对资料来源，分析部分出售后的本息权益、申报面额、可售余额、卖券费用、利率平移和折价对分期付款的影响；适用于课程研究和条件情景比较。
 ---
 
 # 固定利率债券分期现金分析
 
-第五周 v0.4.0，2026年11月28日复核。按登记持仓计算应收本息，再按客户资金可用日逐笔核对支出。案例采用人民币固定票息债券，假定按约付息、到期一次还本，期间没有新增买入。
+第六周 v0.5.1，2026年12月3日终校。按登记持仓算本息，按客户资金可用日核对每笔支出。案例采用人民币固定票息债券，假定按约付息、到期一次还本，期间没有新增买入。
+
+## 一笔出售能否支持付款
+
+1. 用户给出指定出售方案时，先确定付款日、账户、券码、申报方式与面额。读取[订单示例](examples/week6-order.json)和[数量与费用口径](references/week6-order.md)。本周规则用于上交所GK25DDH2。记录申报时的账户可售余额及快照后的新增占用。
+2. 将拟申报面值填入 `order.requested_face`，成交或假设成交面值填入 `review_input.ledger_input.sales[0].face`。有回报时同步核对原始数量、账户、方向及交收日。未成交填 `execution=unfilled`、成交面值填0；分析假设交易选 `scenario`。对方只接部分数量时保留原申报量。
+3. 在项目根目录运行 `python scripts/input_review.py INPUT.json`，其中 `order_version` 为1。从 `quantity_check`、`available_face` 和 `pending_checks` 查申报数量、可售余额及待核事项，另列费用依据。原单不合规时沿用无出售账本，另拟数量时单列情景。
+4. 对付款人报告付款日前可用净款、到期缺口、期末未付及登记面值。区分指令通过、成交证据和资金到账。若仅知同日收付，列出两种先后顺序；若费用未知，采用报告中给出的同日费用上限及其假设。
+5. 引用模拟结果时给出全价、费用、可用日及模拟账户条件。历史回报有冲突时复核原回报；用 `without_this_sale` 查看同一持仓在不出售时的付款情况。
+
+### 报价过期和票息晚到账
+
+按 `order.submitted_at` 核对买方报价是否已经取得且仍然有效。报价已过期，列出重新询价事项及无出售缺口；若用户要比较原价，把 `scenario_cash_at_input_price` 标为假设按原价成交。分别标明申报状态、成交量和付款前可用净款。
+
+票息跨过支出日时，按 `cash.payment_history` 逐日列当日新增缺口和累计未付。多卖一档时，同时列当天增加的净款、按下一登记日持仓计算的票息及到期本金。[六周案例对照](references/week6-review.md)
 
 ## 利率和折价压力
 
@@ -37,7 +51,7 @@ python scripts/input_review.py INPUT.json
 
 ## 解释结果
 
-先写主要现金结果，再用conclusion_table说明依据与待补项。表中的source_ids指向source_review中的资料；只有文字来源的输入保留相应标识。
+先列付款日、可用金额和缺口，再从 conclusion_table 查依据与缺少的资料。表中的source_ids指向source_review中的资料；只有文字来源的输入保留相应标识。
 
 - ledger_result给出完整方案，分别说明到期缺口、期末未付与后续补付。
 - partial_result单列期初现金和本息，保留出售面值及登记影响；完整覆盖待核对回款。期初资源或持仓依据存在冲突时，先处理这些冲突。
@@ -47,4 +61,4 @@ python scripts/input_review.py INPUT.json
 
 ## 复核
 
-运行 `python scripts/verify_week5.py`。155项检查、前期53个资料情景和本周20种利率与折价组合已复算。见[验证记录](VALIDATION.md)。[条款档案](references/bond-case-gk25ddh2.md)列示GK25DDH2的适用投资者。[十周计划](ROADMAP.md)中的第六周继续处理可售数量、交易单位和费用。
+运行 `python scripts/verify_week6.py`。具名反例可用 `python scripts/verify_week6.py --case "协商出售4500元"`。分别查阅[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。

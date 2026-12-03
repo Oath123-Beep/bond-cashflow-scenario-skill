@@ -1,0 +1,387 @@
+{
+  "version": "0.5.1",
+  "rule_checked_on": "2026-12-01",
+  "rule_url": "https://www.sse.com.cn/lawandrules/guide2025/zqznlc/c/c_20260821_10829597.shtml",
+  "fee_rule_url": "https://www.sse.com.cn/lawandrules/sselawsrules2025/charge/c/c_20261122_10838643.shtml",
+  "rule_use": "按已查规则推演",
+  "input_cutoff": "2027-02-25T10:00:00+08:00",
+  "order": {
+    "account": "示例机构A",
+    "submitted_at": "2027-02-25T10:00:00+08:00",
+    "route": "协商",
+    "requested_face": "4000",
+    "execution": "scenario",
+    "inventory": {
+      "account": "示例机构A",
+      "bond_id": "GK25DDH2-244356.SH",
+      "at": "2027-02-25T10:00:00+08:00",
+      "kind": "scenario",
+      "source": "模拟账户可售快照，已扣冻结和在途挂单",
+      "available_face": "100000"
+    },
+    "fees": {
+      "mode": "total",
+      "total": "20.00",
+      "kind": "scenario",
+      "source": "第五周单笔模拟总费用"
+    }
+  },
+  "sale_id": "sale-1",
+  "requested_face": "4000.00",
+  "input_fill_face": "4000.00",
+  "available_face": "100000.00",
+  "filled_face": null,
+  "inventory_source": "模拟账户可售快照，已扣冻结和在途挂单",
+  "quantity_check": "符合",
+  "order_check": "待核",
+  "blocking": [],
+  "pending_checks": [
+    "申报时报价已过期，请重新询价"
+  ],
+  "fee": "20.00",
+  "gross_if_filled": "3920.00",
+  "max_fee_for_same_day_coverage": null,
+  "available_date": {
+    "date": "2027-02-26",
+    "status": "scenario",
+    "source": "模拟交易、登记或资金日期"
+  },
+  "result_basis": "条件待核",
+  "cash": null,
+  "without_this_sale": {
+    "coverage": "shortfall",
+    "due_paid": "1350.00",
+    "due_gap": "3650.00",
+    "due_closing_cash": "0.00",
+    "sale_credited_by_deadline": "0.00",
+    "sale_cash_on_day": "0.00",
+    "closing_cash": "0.00",
+    "outstanding": "3650.00",
+    "holdings": [
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "initial_face": "100000.00",
+        "sold_face": "0.00",
+        "remaining_committed_face": "100000.00",
+        "registered_face_at_horizon_close": "100000.00",
+        "note": "face before contractual redemption; not a cash receipt or market value"
+      }
+    ],
+    "payment_history": [
+      {
+        "date": "2026-12-11",
+        "requirement": "0.00",
+        "uncovered_requirement": "0.00",
+        "outstanding_arrears": "0.00",
+        "closing_cash": "4350.00"
+      },
+      {
+        "date": "2026-12-15",
+        "requirement": "3000.00",
+        "uncovered_requirement": "0.00",
+        "outstanding_arrears": "0.00",
+        "closing_cash": "1350.00"
+      },
+      {
+        "date": "2027-02-26",
+        "requirement": "5000.00",
+        "uncovered_requirement": "3650.00",
+        "outstanding_arrears": "3650.00",
+        "closing_cash": "0.00"
+      }
+    ],
+    "entitlements": [
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2026",
+        "kind": "coupon",
+        "payment_date": "2026-12-11",
+        "record_date": {
+          "date": "2026-12-10",
+          "status": "derived",
+          "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+          "reason": "derived from supplied rule and annual trading calendar"
+        },
+        "customer_available_date": {
+          "date": "2026-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "100000.00",
+        "eligible_face_min": "100000.00",
+        "eligible_face_max": "100000.00",
+        "amount": "1850.00",
+        "amount_min": "1850.00",
+        "amount_max": "1850.00",
+        "within_payment_horizon": true
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2027",
+        "kind": "coupon",
+        "payment_date": "2027-12-13",
+        "record_date": {
+          "date": "2027-12-10",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2027-12-13",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "100000.00",
+        "eligible_face_min": "100000.00",
+        "eligible_face_max": "100000.00",
+        "amount": "1850.00",
+        "amount_min": "1850.00",
+        "amount_max": "1850.00",
+        "within_payment_horizon": false
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2028",
+        "kind": "coupon",
+        "payment_date": "2028-12-11",
+        "record_date": {
+          "date": "2028-12-08",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2028-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "100000.00",
+        "eligible_face_min": "100000.00",
+        "eligible_face_max": "100000.00",
+        "amount": "1850.00",
+        "amount_min": "1850.00",
+        "amount_max": "1850.00",
+        "within_payment_horizon": false
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "principal-2028",
+        "kind": "principal",
+        "payment_date": "2028-12-11",
+        "record_date": {
+          "date": "2028-12-08",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2028-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "100000.00",
+        "eligible_face_min": "100000.00",
+        "eligible_face_max": "100000.00",
+        "amount": "100000.00",
+        "amount_min": "100000.00",
+        "amount_max": "100000.00",
+        "within_payment_horizon": false
+      }
+    ],
+    "sales": [],
+    "pending": []
+  },
+  "scenario_cash_at_input_price": {
+    "coverage": "covered_in_scenario",
+    "due_paid": "5000.00",
+    "due_gap": "0.00",
+    "due_closing_cash": "250.00",
+    "sale_credited_by_deadline": "3900.00",
+    "sale_cash_on_day": "3900.00",
+    "closing_cash": "250.00",
+    "outstanding": "0.00",
+    "holdings": [
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "initial_face": "100000.00",
+        "sold_face": "4000.00",
+        "remaining_committed_face": "96000.00",
+        "registered_face_at_horizon_close": "96000.00",
+        "note": "face before contractual redemption; not a cash receipt or market value"
+      }
+    ],
+    "payment_history": [
+      {
+        "date": "2026-12-11",
+        "requirement": "0.00",
+        "uncovered_requirement": "0.00",
+        "outstanding_arrears": "0.00",
+        "closing_cash": "4350.00"
+      },
+      {
+        "date": "2026-12-15",
+        "requirement": "3000.00",
+        "uncovered_requirement": "0.00",
+        "outstanding_arrears": "0.00",
+        "closing_cash": "1350.00"
+      },
+      {
+        "date": "2027-02-26",
+        "requirement": "5000.00",
+        "uncovered_requirement": "0.00",
+        "outstanding_arrears": "0.00",
+        "closing_cash": "250.00"
+      }
+    ],
+    "entitlements": [
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2026",
+        "kind": "coupon",
+        "payment_date": "2026-12-11",
+        "record_date": {
+          "date": "2026-12-10",
+          "status": "derived",
+          "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+          "reason": "derived from supplied rule and annual trading calendar"
+        },
+        "customer_available_date": {
+          "date": "2026-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "100000.00",
+        "eligible_face_min": "100000.00",
+        "eligible_face_max": "100000.00",
+        "amount": "1850.00",
+        "amount_min": "1850.00",
+        "amount_max": "1850.00",
+        "within_payment_horizon": true
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2027",
+        "kind": "coupon",
+        "payment_date": "2027-12-13",
+        "record_date": {
+          "date": "2027-12-10",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2027-12-13",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "96000.00",
+        "eligible_face_min": "96000.00",
+        "eligible_face_max": "96000.00",
+        "amount": "1776.00",
+        "amount_min": "1776.00",
+        "amount_max": "1776.00",
+        "within_payment_horizon": false
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "coupon-2028",
+        "kind": "coupon",
+        "payment_date": "2028-12-11",
+        "record_date": {
+          "date": "2028-12-08",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2028-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "96000.00",
+        "eligible_face_min": "96000.00",
+        "eligible_face_max": "96000.00",
+        "amount": "1776.00",
+        "amount_min": "1776.00",
+        "amount_max": "1776.00",
+        "within_payment_horizon": false
+      },
+      {
+        "bond_id": "GK25DDH2-244356.SH",
+        "cashflow_id": "principal-2028",
+        "kind": "principal",
+        "payment_date": "2028-12-11",
+        "record_date": {
+          "date": "2028-12-08",
+          "status": "scenario",
+          "source": "未来权益的模拟登记日，待公告与日历补充"
+        },
+        "customer_available_date": {
+          "date": "2028-12-11",
+          "status": "scenario",
+          "source": "模拟客户资金可用日"
+        },
+        "status": "conditional_resolved",
+        "eligible_face": "96000.00",
+        "eligible_face_min": "96000.00",
+        "eligible_face_max": "96000.00",
+        "amount": "96000.00",
+        "amount_min": "96000.00",
+        "amount_max": "96000.00",
+        "within_payment_horizon": false
+      }
+    ],
+    "sales": [
+      {
+        "id": "sale-1",
+        "bond_id": "GK25DDH2-244356.SH",
+        "face": "4000.00",
+        "gross_proceeds": "3920.00",
+        "fee": "20.00",
+        "net_proceeds": "3900.00",
+        "dirty_price_per_100": "98",
+        "price_source": "模拟全价，已含应计利息",
+        "trade_date": {
+          "date": "2027-02-25",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close"
+      }
+    ],
+    "pending": []
+  },
+  "rights_without_sale_proceeds": null,
+  "price_evidence": [
+    {
+      "sale_id": "sale-1",
+      "kind": "executable_quote",
+      "use": "scenario_input",
+      "quote_check": "expired_at_submission",
+      "market_quality": {
+        "status": "not_provided"
+      },
+      "validity_basis": "order.submitted_at",
+      "checked_at": "2027-02-25T10:00:00+08:00",
+      "sale_permission": "allowed"
+    }
+  ],
+  "record_input": null
+}

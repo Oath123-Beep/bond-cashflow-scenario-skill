@@ -1,5 +1,13 @@
 # 示例说明
 
+## 第六周
+
+[基础订单](week6-order.json)接续第五周两笔支出。输入中明确列出模拟账户、申报量、成交量、费用和可用日。[回报复盘](week6-record.json)使用合成成交记录练习核对。两者使用不同的付款清单。
+
+[43组情景](week6-cases.json)逐项列出相对基础输入的变化及预期输出。输入 `python scripts/verify_week6.py --case "四千元费用未定"`，可查每笔费用待核时的覆盖边界。
+
+[零成交原单](week6-zero.json)及[申报时已过期的合成报价](week6-quote.json)可以直接运行。运行情景“票息三月到账”，可查12月15日与次年2月26日各少付多少，以及3月1日尚欠多少。
+
 ## 第五周
 
 [week5-input.json](week5-input.json)包含两笔支出、单笔出售、模拟收益率及中债历史节点。[完整结果](results/week5-results.json)列出20组利率与折价组合，另列低价出售、延迟到账和历史国债曲线三个对照。[核验摘要](results/week5-verification.json)给出复算项目。
