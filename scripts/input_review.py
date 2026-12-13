@@ -268,6 +268,10 @@ def main(argv):
         print('Usage: python input_review.py INPUT.json',file=sys.stderr); return 2
     try:
         payload = json.loads(Path(argv[0]).read_text(encoding='utf-8-sig'))
+        if isinstance(payload,dict) and 'boundary' in payload and 'order_input' in payload:
+            from yield_boundary import analyze as analyze_boundary
+            print(json.dumps(analyze_boundary(payload),ensure_ascii=False,indent=2))
+            return 0
         if isinstance(payload,dict) and 'order_version' in payload:
             from order_review import analyze
             result = analyze(payload)

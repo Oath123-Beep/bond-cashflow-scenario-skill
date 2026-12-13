@@ -1,0 +1,36 @@
+{
+  "bond_id": "GK25DDH2-244356.SH",
+  "cashflow_id": "coupon-2026",
+  "as_reviewed_on": "2026-12-08",
+  "original_observation": "2026-10-27",
+  "contract": {
+    "scheduled_payment": "2026-12-11",
+    "record_rule": "previous_trading_day",
+    "source": "发行公告，PDF第5页，（十三）至（十四）",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_898I.pdf#page=5",
+    "document_date": "2025-12-08",
+    "project_first_checked": "2026-10-27",
+    "reviewed_on": "2026-12-08"
+  },
+  "coupon_per_100": {
+    "value": "1.85",
+    "source": "发行人2025年度公司债券报告，个券信息表",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243450_20260430_JCVN.pdf#page=14",
+    "document_date": "2026-04-30",
+    "project_first_checked": "2026-11-08",
+    "reviewed_on": "2026-12-08"
+  },
+  "record_from_calendar": {"date": "2026-12-10", "status": "derived", "calendar": "references/sse-calendar-2026.json"},
+  "period_notice": {
+    "status": "待取得当期公告", "notice_id": null, "url": null, "published_on": null,
+    "obtained_on": null, "announced_record_date": null, "announced_payment_date": null
+  },
+  "customer_receipt": {
+    "status": "待取得付款账户凭证", "account_ref": null, "source_ref": null, "obtained_on": null,
+    "available_date": null, "available_time": null, "currency": "CNY", "net_amount": null
+  },
+  "scenario": {
+    "face_on_record_date": "100000.00", "coupon_amount": "1850.00", "assumed_customer_available_date": "2026-12-11",
+    "account": "示例机构A", "basis": "原课程案例"
+  }
+}

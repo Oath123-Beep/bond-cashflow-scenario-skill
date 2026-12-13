@@ -1,0 +1,121 @@
+{
+  "quantlib_version": "1.44",
+  "settlement": "2027-02-26",
+  "convention": "ACT/365F，年复利",
+  "anchor_price_per_100": 98,
+  "base_yield_pct": 2,
+  "face": 4000,
+  "needed_net": 3650,
+  "buyer_cashflows": [
+    [
+      "2027-12-13",
+      "1.85"
+    ],
+    [
+      "2028-12-11",
+      "101.85"
+    ]
+  ],
+  "base_pv_per_100": "100.1206436552",
+  "results": [
+    {
+      "case": "四千元基准",
+      "fee": 20,
+      "haircut_pct": 0,
+      "last_covered": {
+        "quantlib": {
+          "yield_pct": "5.861938",
+          "dirty_price_per_100": "91.7498751327",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        },
+        "skill": {
+          "yield_pct": "5.861938",
+          "dirty_price_per_100": "91.74987513274011860716525222",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        }
+      },
+      "first_short": {
+        "quantlib": {
+          "yield_pct": "5.861939",
+          "dirty_price_per_100": "91.7498735961",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        },
+        "skill": {
+          "yield_pct": "5.861939",
+          "dirty_price_per_100": "91.74987359611869556272556478",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        }
+      }
+    },
+    {
+      "case": "四千元另折价5%",
+      "fee": 20,
+      "haircut_pct": 5,
+      "last_covered": {
+        "quantlib": {
+          "yield_pct": "2.843596",
+          "dirty_price_per_100": "91.7498753295",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        },
+        "skill": {
+          "yield_pct": "2.843596",
+          "dirty_price_per_100": "91.74987532945682695422874330",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        }
+      },
+      "first_short": {
+        "quantlib": {
+          "yield_pct": "2.843597",
+          "dirty_price_per_100": "91.7498737473",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        },
+        "skill": {
+          "yield_pct": "2.843597",
+          "dirty_price_per_100": "91.74987374726886563357998713",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        }
+      }
+    },
+    {
+      "case": "费额提高",
+      "fee": 40,
+      "haircut_pct": 0,
+      "last_covered": {
+        "quantlib": {
+          "yield_pct": "5.537934",
+          "dirty_price_per_100": "92.2498754828",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        },
+        "skill": {
+          "yield_pct": "5.537934",
+          "dirty_price_per_100": "92.24987548284809327825418263",
+          "net": "3650.00",
+          "due_gap": "0.00"
+        }
+      },
+      "first_short": {
+        "quantlib": {
+          "yield_pct": "5.537935",
+          "dirty_price_per_100": "92.2498739331",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        },
+        "skill": {
+          "yield_pct": "5.537935",
+          "dirty_price_per_100": "92.24987393306027720003318671",
+          "net": "3649.99",
+          "due_gap": "0.01"
+        }
+      }
+    }
+  ]
+}

@@ -1,11 +1,17 @@
 ---
 name: bond-cashflow-scenario
-description: 整理固定利率债券条款、报价和资金需求，核对资料来源，分析部分出售后的本息权益、申报面额、可售余额、卖券费用、利率平移和折价对分期付款的影响；适用于课程研究和条件情景比较。
+description: 根据固定利率债券条款、持仓和支出，核对部分出售后的本息权益和资金缺口。适用于比较成交面额、费用、到账日、利率与折价，或反推一笔支出能按时付清的模型收益率边界。
 ---
 
 # 固定利率债券分期现金分析
 
-第六周 v0.5.1，2026年12月3日终校。按登记持仓算本息，按客户资金可用日核对每笔支出。案例采用人民币固定票息债券，假定按约付息、到期一次还本，期间没有新增买入。
+第七周 v0.6.0，2026年12月6日。按登记持仓算本息，按客户资金可用日核对每笔支出。案例采用人民币固定票息债券，假定按约付息、到期一次还本。
+
+## 指定付款日的临界收益率
+
+读取[完整订单与收益率区间](examples/week7-boundary.json)，运行 `python scripts/yield_boundary.py examples/week7-boundary.json`。将用户指定的年收益率上下限、固定折价填入 `boundary`。核对假设成交面值、固定总费用、基准全价来源、付款日及客户可用日。[计算口径与字段](references/week7-boundary.md)
+
+先报付款日和区间，再报始终足够、始终不足、存在边界或输入不足。出现边界时并列最后能付清和首次出现缺口的两个收益率、净款与缺口。顺序未知时读取两个分支；条件影响结论时说明需要哪项账户资料。交易规模不合规时注明被拒的指令及无出售缺口。分析结果采用模型年收益率。
 
 ## 一笔出售能否支持付款
 
@@ -61,4 +67,4 @@ python scripts/input_review.py INPUT.json
 
 ## 复核
 
-运行 `python scripts/verify_week6.py`。具名反例可用 `python scripts/verify_week6.py --case "协商出售4500元"`。分别查阅[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。
+用 `python scripts/verify_week7.py` 复核收益率边界，用 `python scripts/verify_week6.py` 复算前六周。分别查阅[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。

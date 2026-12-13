@@ -1,5 +1,11 @@
 # 示例说明
 
+## 第七周
+
+[付款优先级示例](week7-payment-priority.json)中，4,350元用于两笔合计5,000元的支出。查[本期票息资料](week7-coupon-evidence.json)可区分合同日、推算登记日与实际到账。三组边界的[QuantLib对照](results/week7-quantlib.json)同时列出净款和到期缺口。
+
+[临界收益率输入](week7-boundary.json)固定一笔4,000元面值的模拟出售，搜索区间为0%至8%。[基准输出](results/week7-boundary-result.json)列出售价、净款及按期支付额；[情景核验](results/week7-verification.json)列出其他成交量、折价、费用及到账顺序的结果。
+
 ## 第六周
 
 [基础订单](week6-order.json)接续第五周两笔支出。输入中明确列出模拟账户、申报量、成交量、费用和可用日。[回报复盘](week6-record.json)使用合成成交记录练习核对。两者使用不同的付款清单。

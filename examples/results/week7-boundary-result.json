@@ -1,0 +1,122 @@
+{
+  "order_check": "数量及账户条件通过",
+  "status": "存在边界",
+  "payment": {
+    "payment_date": "2027-02-26",
+    "due_amount": "5000.00",
+    "cash_before_sale": "1350.00",
+    "gap_before_sale": "3650.00",
+    "unresolved_cashflows": [],
+    "required_net": "3650.00",
+    "minimum_dirty_quote_per_100": "91.75"
+  },
+  "rise_from_base_bp": "386.193800",
+  "last_covered": {
+    "yield_pct": "5.861938",
+    "dirty_price_per_100": "91.74987513274011860716525222",
+    "gross": "3670.00",
+    "net": "3650.00",
+    "sale_available_by_due": "3650.00",
+    "due_amount": "5000.00",
+    "paid_on_time": "5000.00",
+    "due_gap": "0.00",
+    "day_end_cash": "0.00"
+  },
+  "first_short": {
+    "yield_pct": "5.861939",
+    "dirty_price_per_100": "91.74987359611869556272556478",
+    "gross": "3669.99",
+    "net": "3649.99",
+    "sale_available_by_due": "3649.99",
+    "due_amount": "5000.00",
+    "paid_on_time": "4999.99",
+    "due_gap": "0.01",
+    "day_end_cash": "0.00"
+  },
+  "pending_fields": [],
+  "lower": {
+    "yield_pct": "0.000000",
+    "dirty_price_per_100": "101.5035424163160644754942992",
+    "gross": "4060.14",
+    "net": "4040.14",
+    "sale_available_by_due": "4040.14",
+    "due_amount": "5000.00",
+    "paid_on_time": "5000.00",
+    "due_gap": "0.00",
+    "day_end_cash": "390.14"
+  },
+  "upper": {
+    "yield_pct": "8.000000",
+    "dirty_price_per_100": "88.55452827993880860519280084",
+    "gross": "3542.18",
+    "net": "3522.18",
+    "sale_available_by_due": "3522.18",
+    "due_amount": "5000.00",
+    "paid_on_time": "4872.18",
+    "due_gap": "127.82",
+    "day_end_cash": "0.00"
+  },
+  "resolution_pct": "0.000001",
+  "buyer_flows": [
+    {
+      "id": "coupon-2027",
+      "date": "2027-12-13",
+      "days": 290,
+      "amount_per_100": "1.85"
+    },
+    {
+      "id": "coupon-2028",
+      "date": "2028-12-11",
+      "days": 654,
+      "amount_per_100": "1.85"
+    },
+    {
+      "id": "principal-2028",
+      "date": "2028-12-11",
+      "days": 654,
+      "amount_per_100": "100"
+    }
+  ],
+  "price_checks": [
+    {
+      "dirty_price_per_100": "91.74",
+      "gross": "3669.60",
+      "net": "3649.60",
+      "sale_available_by_due": "3649.60",
+      "due_amount": "5000.00",
+      "paid_on_time": "4999.60",
+      "due_gap": "0.40",
+      "day_end_cash": "0.00"
+    },
+    {
+      "dirty_price_per_100": "91.75",
+      "gross": "3670.00",
+      "net": "3650.00",
+      "sale_available_by_due": "3650.00",
+      "due_amount": "5000.00",
+      "paid_on_time": "5000.00",
+      "due_gap": "0.00",
+      "day_end_cash": "0.00"
+    }
+  ],
+  "assumptions": {
+    "payment_date": "2027-02-26",
+    "bond_id": "GK25DDH2-244356.SH",
+    "requested_face": "4000",
+    "modeled_fill_face": "4000",
+    "available_date": {
+      "date": "2027-02-26",
+      "status": "scenario",
+      "source": "模拟交易、登记或资金日期"
+    },
+    "same_day_order": "receipts_first",
+    "fee": "20.00",
+    "anchor_dirty": "98",
+    "base_yield_pct": "2.000",
+    "haircut_pct": "0",
+    "lower_yield_pct": "0.000000",
+    "upper_yield_pct": "8.000000",
+    "quote_basis": "模拟全价，元/百元面值",
+    "yield_basis": "模型年收益率，年复利，ACT/365F"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "bond_id": "GK25DDH2-244356.SH",
+  "cashflow_id": "coupon-2026",
+  "as_reviewed_on": "2026-12-13",
+  "original_observation": "2026-10-27",
+  "contract": {
+    "scheduled_payment": "2026-12-11",
+    "record_rule": "previous_trading_day",
+    "source": "发行公告，PDF第5页，（十三）至（十四）",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_898I.pdf#page=5",
+    "document_date": "2025-12-08",
+    "project_first_checked": "2026-10-27",
+    "reviewed_on": "2026-12-13"
+  },
+  "coupon_per_100": {
+    "value": "1.85",
+    "source": "发行人2025年度公司债券报告，个券信息表",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243450_20260430_JCVN.pdf#page=14",
+    "document_date": "2026-04-30",
+    "project_first_checked": "2026-11-08",
+    "reviewed_on": "2026-12-13"
+  },
+  "record_from_calendar": {
+    "date": "2026-12-10",
+    "status": "derived",
+    "calendar": "references/sse-calendar-2026.json"
+  },
+  "period_notice": {
+    "status": "待取得当期公告",
+    "notice_id": null,
+    "url": null,
+    "published_on": null,
+    "obtained_on": null,
+    "announced_record_date": null,
+    "announced_payment_date": null,
+    "checked_on": "2026-12-13",
+    "disclosure_lookup": "https://bond.sse.com.cn/disclosure/announ/cb/"
+  },
+  "customer_receipt": {
+    "status": "待取得付款账户凭证",
+    "account_ref": null,
+    "source_ref": null,
+    "obtained_on": null,
+    "available_date": null,
+    "available_time": null,
+    "currency": "CNY",
+    "net_amount": null
+  },
+  "scenario": {
+    "face_on_record_date": "100000.00",
+    "coupon_amount": "1850.00",
+    "assumed_customer_available_date": "2026-12-11",
+    "account": "示例机构A",
+    "basis": "原课程案例"
+  },
+  "corroborating_source": {
+    "document": "华泰联合证券《国能大渡河流域水电开发有限公司公司债券受托管理事务报告（2025年度）》",
+    "published_on": "2026-06-25",
+    "url": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-06-25/244356_20260625_59I1.pdf#page=16",
+    "reviewed_on": "2026-12-13",
+    "scope": "第七章，PDF第16页。核对合同付息安排。报告覆盖2025年度。"
+  },
+  "calendar_2027": {
+    "government_schedule": "https://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/content/202611/content_7085101.htm",
+    "sse_notice_list": "https://www.sse.com.cn/disclosure/dealinstruc/closed/list/",
+    "sse_annual_notice_verified": false,
+    "checked_on": "2026-12-13",
+    "use_in_model": "2027年案例日期继续按情景处理。"
+  }
+}
