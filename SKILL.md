@@ -1,17 +1,33 @@
 ---
 name: bond-cashflow-scenario
-description: 根据固定利率债券条款、持仓和支出，核对部分出售后的本息权益和资金缺口。适用于比较成交面额、费用、到账日、利率与折价，或反推一笔支出能按时付清的模型收益率边界。
+description: 按固定利率债券条款、登记持仓和付款清单分析资金缺口。可比较两至三只债券的两种指定出售方案，核对本息归属、按期付款和补付，或反推单笔出售的最低全价与临界收益率。
 ---
 
 # 固定利率债券分期现金分析
 
-第七周 v0.6.0，2026年12月6日。按登记持仓算本息，按客户资金可用日核对每笔支出。案例采用人民币固定票息债券，假定按约付息、到期一次还本。
+第八周补充版 v0.8.0，2026 年 12 月 16 日。按登记面值计算本息，按客户资金可用日安排付款。示例采用人民币固定票息债券，到期一次还本。
 
-## 指定付款日的临界收益率
+## 第八周补充：多期到账与同券核对
 
-读取[完整订单与收益率区间](examples/week7-boundary.json)，运行 `python scripts/yield_boundary.py examples/week7-boundary.json`。将用户指定的年收益率上下限、固定折价填入 `boundary`。核对假设成交面值、固定总费用、基准全价来源、付款日及客户可用日。[计算口径与字段](references/week7-boundary.md)
+多期 ALM 保留同一四笔付款，通过 `python -X utf8 scripts/portfolio_alm.py` 查八种情景的截止前可用金额、首个缺口、补付及期末欠款。[总览](examples/results/alm-overview.csv) · [付款对照](examples/results/alm-deadlines.csv) · [本息权益](examples/results/alm-rights.csv)。
 
-先报付款日和区间，再报始终足够、始终不足、存在边界或输入不足。出现边界时并列最后能付清和首次出现缺口的两个收益率、净款与缺口。顺序未知时读取两个分支；条件影响结论时说明需要哪项账户资料。交易规模不合规时注明被拒的指令及无出售缺口。分析结果采用模型年收益率。
+用 `python -X utf8 scripts/quantlib_real_bond.py` 核对 244356.SH 的真实合同条款及给定交收时间。分别计算应计、净价、全价、反算收益率和修正久期。[单券对照](examples/results/quantlib-compare.csv) · [口径、来源和运行方法](references/week8-9-continuation.md)。两种计算均用 2% 模拟收益率，不把登记推导当成当期公告。
+
+## 组合中卖哪只债，下一笔付款会受什么影响
+
+问“某日最多能付多少”时，先运行 `python -X utf8 scripts/payment_brief.py examples/week8-portfolio.json`，用实际输入文件替换示例。逐日核对 payment_limits 的 through_date_limit、all_deadlines_limit 和 binding_date。前者只保证截至当日准时，后者还需照顾后续付款。其他支出固定，各日上限不能叠加；已有早期缺口或未知权益时不要宣称全程可行。[付款上限与复核](references/week8-review.md)
+
+以[两券示例](examples/week8-portfolio.json)为起点。共用持仓、现金、报价、同日顺序及付款清单，在 `plans` 里分别填写要卖的券和面值。两只券分开出售时逐笔扣费。运行 `python scripts/input_review.py examples/week8-portfolio.json`。第三只券及分笔示例见[三券案例](examples/week8-three-bonds.json)。
+
+先报首次不能按时付清的日期、金额和最少需补充的期初现金。说明是哪笔卖券净款或哪只券的票息造成差额，再列补付时间、期末未付和分券本金。若同日顺序待定，列出两条路径。资料缺失时报告已入账结果和待核字段。注意已补清的历史缺口，以及已登记但暂时不能支用的本息。[字段、资料来源和可复算对照](references/week8-portfolio.md)
+
+## 指定付款日能否付清
+
+读取[订单和付款清单](examples/week7-boundary.json)，运行 `python scripts/yield_boundary.py examples/week7-boundary.json`。先报付款日、应付金额、付款前已有资金和还差多少。需要出售时，先给最低净回款及每百元最低全价，再给起始模型收益率、能承受的变动及边界两侧的缺口。[计算口径](references/week7-boundary.md)
+
+指令被拒或未成交时，写明订单状态和按原持仓计算的缺口。到账日或费用待查时，先用已经确定的资源判断付款。附加价格单独核查。同日有多笔支出，可用 `requirements[].priority` 指定支付次序，1最先付；顺序待定时先报告总缺口。[同日两笔支出](examples/week7-payment-priority.json)
+
+当期付息公告用于核对登记与付息，客户资金流水用于核对可用日。取得新资料后，保留原观察日的案例，另存核验版本。[12月8日记录](references/week7-coupon.md) · [12月13日资料复核与两组付款结果](references/week7-coupon-20261213.md)
 
 ## 一笔出售能否支持付款
 
@@ -67,4 +83,4 @@ python scripts/input_review.py INPUT.json
 
 ## 复核
 
-用 `python scripts/verify_week7.py` 复核收益率边界，用 `python scripts/verify_week6.py` 复算前六周。分别查阅[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。
+用 `python scripts/verify_week8.py` 核对组合现金账、分券权益和付款边界。用 `python scripts/verify_week7.py` 复核收益率边界，用 `python scripts/verify_week6.py` 复算前六周。详见[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。

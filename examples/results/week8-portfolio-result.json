@@ -1,0 +1,1106 @@
+{
+  "version": "0.7.1",
+  "mode": "portfolio_comparison",
+  "as_of": "2026-10-27",
+  "analysis_through": "2027-12-15",
+  "account": "示例机构A",
+  "currency": "CNY",
+  "arrears_policy": "oldest_first",
+  "assumption": "同一账户，两种协商出售方案均假设足额成交。各券只卖一笔，费用逐笔扣除。",
+  "plan_order": [
+    "甲·卖二期",
+    "乙·卖一期"
+  ],
+  "order_basis": {
+    "GK25DDH2-244356.SH": {
+      "available_face": "100000",
+      "inventory_source": "模拟交易时点可售面额，已扣冻结和挂单占用",
+      "fee_source": "假设每笔成交费用20元"
+    },
+    "GK25DDH1-243450.SH": {
+      "available_face": "50000",
+      "inventory_source": "模拟交易时点可售面额，已扣冻结和挂单占用",
+      "fee_source": "假设每笔成交费用20元"
+    }
+  },
+  "timing": {
+    "receipts_first": {
+      "status": "scenario",
+      "plans": {
+        "甲·卖二期": {
+          "coverage": "covered_in_scenario",
+          "payment_days": [
+            {
+              "date": "2026-12-15",
+              "requirement": "3000.00",
+              "paid_on_time": "3000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1350.00",
+              "outstanding_arrears": "0.00"
+            },
+            {
+              "date": "2027-02-26",
+              "requirement": "5000.00",
+              "paid_on_time": "5000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "250.00",
+              "outstanding_arrears": "0.00"
+            },
+            {
+              "date": "2027-08-02",
+              "requirement": "1150.00",
+              "paid_on_time": "1150.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "40.00",
+              "outstanding_arrears": "0.00"
+            },
+            {
+              "date": "2027-12-15",
+              "requirement": "1800.00",
+              "paid_on_time": "1800.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "16.00",
+              "outstanding_arrears": "0.00"
+            }
+          ],
+          "minimum_extra_opening_cash": "0.00",
+          "payment_limits": [
+            {
+              "date": "2026-12-15",
+              "scheduled_total": "3000.00",
+              "through_date_limit": "4350.00",
+              "all_deadlines_limit": "3016.00",
+              "binding_date": "2027-12-15",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-02-26",
+              "scheduled_total": "5000.00",
+              "through_date_limit": "5250.00",
+              "all_deadlines_limit": "5016.00",
+              "binding_date": "2027-12-15",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-08-02",
+              "scheduled_total": "1150.00",
+              "through_date_limit": "1190.00",
+              "all_deadlines_limit": "1166.00",
+              "binding_date": "2027-12-15",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-12-15",
+              "scheduled_total": "1800.00",
+              "through_date_limit": "1816.00",
+              "all_deadlines_limit": "1816.00",
+              "binding_date": "2027-12-15",
+              "status": "feasible"
+            }
+          ],
+          "first_gap_on_booked_cash": null,
+          "total_gap_when_due": "0.00",
+          "outstanding_at_end": "0.00",
+          "closing_cash": "16.00",
+          "positions": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "sold_face": "4000.00",
+              "face_after_sales_before_redemption": "96000.00",
+              "principal_date": "2028-12-11",
+              "principal_entitlement": "96000.00",
+              "unmatured_face_at_end": "96000.00"
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "sold_face": "0.00",
+              "face_after_sales_before_redemption": "50000.00",
+              "principal_date": "2028-07-31",
+              "principal_entitlement": "50000.00",
+              "unmatured_face_at_end": "50000.00"
+            }
+          ],
+          "entitlements": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2026",
+              "kind": "coupon",
+              "payment_date": "2026-12-11",
+              "record_date": {
+                "date": "2026-12-10",
+                "status": "derived",
+                "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+                "reason": "derived from supplied rule and annual trading calendar"
+              },
+              "customer_available_date": {
+                "date": "2026-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "100000.00",
+              "eligible_face_min": "100000.00",
+              "eligible_face_max": "100000.00",
+              "amount": "1850.00",
+              "amount_min": "1850.00",
+              "amount_max": "1850.00",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2027",
+              "kind": "coupon",
+              "payment_date": "2027-12-13",
+              "record_date": {
+                "date": "2027-12-10",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2027-12-13",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "96000.00",
+              "eligible_face_min": "96000.00",
+              "eligible_face_max": "96000.00",
+              "amount": "1776.00",
+              "amount_min": "1776.00",
+              "amount_max": "1776.00",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2028",
+              "kind": "coupon",
+              "payment_date": "2028-12-11",
+              "record_date": {
+                "date": "2028-12-08",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2028-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "96000.00",
+              "eligible_face_min": "96000.00",
+              "eligible_face_max": "96000.00",
+              "amount": "1776.00",
+              "amount_min": "1776.00",
+              "amount_max": "1776.00",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "principal-2028",
+              "kind": "principal",
+              "payment_date": "2028-12-11",
+              "record_date": {
+                "date": "2028-12-08",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2028-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "96000.00",
+              "eligible_face_min": "96000.00",
+              "eligible_face_max": "96000.00",
+              "amount": "96000.00",
+              "amount_min": "96000.00",
+              "amount_max": "96000.00",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "coupon-2027",
+              "kind": "coupon",
+              "payment_date": "2027-07-30",
+              "record_date": {
+                "date": "2027-07-29",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2027-07-30",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "50000.00",
+              "eligible_face_min": "50000.00",
+              "eligible_face_max": "50000.00",
+              "amount": "940.00",
+              "amount_min": "940.00",
+              "amount_max": "940.00",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "coupon-2028",
+              "kind": "coupon",
+              "payment_date": "2028-07-31",
+              "record_date": {
+                "date": "2028-07-28",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2028-07-31",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "50000.00",
+              "eligible_face_min": "50000.00",
+              "eligible_face_max": "50000.00",
+              "amount": "940.00",
+              "amount_min": "940.00",
+              "amount_max": "940.00",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "principal-2028",
+              "kind": "principal",
+              "payment_date": "2028-07-31",
+              "record_date": {
+                "date": "2028-07-28",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2028-07-31",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "50000.00",
+              "eligible_face_min": "50000.00",
+              "eligible_face_max": "50000.00",
+              "amount": "50000.00",
+              "amount_min": "50000.00",
+              "amount_max": "50000.00",
+              "within_payment_horizon": false
+            }
+          ],
+          "orders": [
+            {
+              "id": "sale-GK25DDH2-244356.SH",
+              "bond_id": "GK25DDH2-244356.SH",
+              "face": "4000.00",
+              "gross_proceeds": "3920.00",
+              "fee": "20.00",
+              "net_proceeds": "3900.00",
+              "dirty_price_per_100": "98.00",
+              "price_source": "同一模拟交易时点的含息全价，元/百元面值",
+              "trade_date": {
+                "date": "2027-02-25",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "settlement_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "customer_available_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "ownership_transfer_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "transfer_timing": "before_close"
+            }
+          ],
+          "obligations": [
+            {
+              "id": "need-1",
+              "due_date": "2026-12-15",
+              "amount": "3000.00",
+              "paid_on_time": "3000.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2026-12-15",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-2",
+              "due_date": "2027-02-26",
+              "amount": "5000.00",
+              "paid_on_time": "5000.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2027-02-26",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-3",
+              "due_date": "2027-08-02",
+              "amount": "1150.00",
+              "paid_on_time": "1150.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2027-08-02",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-4",
+              "due_date": "2027-12-15",
+              "amount": "1800.00",
+              "paid_on_time": "1800.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2027-12-15",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            }
+          ],
+          "cash_ledger": [
+            {
+              "date": "2026-12-11",
+              "opening_cash": "2500.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "1850.00",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "0.00",
+              "total_paid": "0.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "4350.00",
+              "outstanding_arrears": "0.00",
+              "payments": [],
+              "receipt_details": [
+                {
+                  "id": "coupon-2026",
+                  "bond_id": "GK25DDH2-244356.SH",
+                  "kind": "coupon",
+                  "amount": "1850.00"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-15",
+              "opening_cash": "4350.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "3000.00",
+              "paid_on_time": "3000.00",
+              "paid_late": "0.00",
+              "total_paid": "3000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1350.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-1",
+                  "amount": "3000.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            },
+            {
+              "date": "2027-02-26",
+              "opening_cash": "1350.00",
+              "sale_proceeds": "3900.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "5000.00",
+              "paid_on_time": "5000.00",
+              "paid_late": "0.00",
+              "total_paid": "5000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "250.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-2",
+                  "amount": "5000.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": [
+                {
+                  "id": "sale-GK25DDH2-244356.SH",
+                  "kind": "sale",
+                  "amount": "3900.00",
+                  "bond_id": "GK25DDH2-244356.SH"
+                }
+              ]
+            },
+            {
+              "date": "2027-07-30",
+              "opening_cash": "250.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "940.00",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "0.00",
+              "total_paid": "0.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1190.00",
+              "outstanding_arrears": "0.00",
+              "payments": [],
+              "receipt_details": [
+                {
+                  "id": "coupon-2027",
+                  "bond_id": "GK25DDH1-243450.SH",
+                  "kind": "coupon",
+                  "amount": "940.00"
+                }
+              ]
+            },
+            {
+              "date": "2027-08-02",
+              "opening_cash": "1190.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "1150.00",
+              "paid_on_time": "1150.00",
+              "paid_late": "0.00",
+              "total_paid": "1150.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "40.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-3",
+                  "amount": "1150.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            },
+            {
+              "date": "2027-12-13",
+              "opening_cash": "40.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "1776.00",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "0.00",
+              "total_paid": "0.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1816.00",
+              "outstanding_arrears": "0.00",
+              "payments": [],
+              "receipt_details": [
+                {
+                  "id": "coupon-2027",
+                  "bond_id": "GK25DDH2-244356.SH",
+                  "kind": "coupon",
+                  "amount": "1776.00"
+                }
+              ]
+            },
+            {
+              "date": "2027-12-15",
+              "opening_cash": "1816.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "1800.00",
+              "paid_on_time": "1800.00",
+              "paid_late": "0.00",
+              "total_paid": "1800.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "16.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-4",
+                  "amount": "1800.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            }
+          ],
+          "unresolved": [],
+          "pending": [],
+          "calendar_unverified": [
+            "2027-02-25",
+            "2027-02-26",
+            "2027-07-29",
+            "2027-12-10",
+            "2028-07-28",
+            "2028-12-08"
+          ]
+        },
+        "乙·卖一期": {
+          "coverage": "shortfall",
+          "payment_days": [
+            {
+              "date": "2026-12-15",
+              "requirement": "3000.00",
+              "paid_on_time": "3000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1350.00",
+              "outstanding_arrears": "0.00"
+            },
+            {
+              "date": "2027-02-26",
+              "requirement": "5000.00",
+              "paid_on_time": "5000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "270.00",
+              "outstanding_arrears": "0.00"
+            },
+            {
+              "date": "2027-08-02",
+              "requirement": "1150.00",
+              "paid_on_time": "1134.80",
+              "uncovered_requirement": "15.20",
+              "closing_cash": "0.00",
+              "outstanding_arrears": "15.20"
+            },
+            {
+              "date": "2027-12-15",
+              "requirement": "1800.00",
+              "paid_on_time": "1800.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "34.80",
+              "outstanding_arrears": "0.00"
+            }
+          ],
+          "minimum_extra_opening_cash": "15.20",
+          "payment_limits": [
+            {
+              "date": "2026-12-15",
+              "scheduled_total": "3000.00",
+              "through_date_limit": "4350.00",
+              "all_deadlines_limit": "2984.80",
+              "binding_date": "2027-08-02",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-02-26",
+              "scheduled_total": "5000.00",
+              "through_date_limit": "5270.00",
+              "all_deadlines_limit": "4984.80",
+              "binding_date": "2027-08-02",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-08-02",
+              "scheduled_total": "1150.00",
+              "through_date_limit": "1134.80",
+              "all_deadlines_limit": "1134.80",
+              "binding_date": "2027-08-02",
+              "status": "feasible"
+            },
+            {
+              "date": "2027-12-15",
+              "scheduled_total": "1800.00",
+              "through_date_limit": null,
+              "all_deadlines_limit": null,
+              "binding_date": "2027-08-02",
+              "status": "prior_shortfall"
+            }
+          ],
+          "first_gap_on_booked_cash": "2027-08-02",
+          "total_gap_when_due": "15.20",
+          "outstanding_at_end": "0.00",
+          "closing_cash": "34.80",
+          "positions": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "sold_face": "0.00",
+              "face_after_sales_before_redemption": "100000.00",
+              "principal_date": "2028-12-11",
+              "principal_entitlement": "100000.00",
+              "unmatured_face_at_end": "100000.00"
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "sold_face": "4000.00",
+              "face_after_sales_before_redemption": "46000.00",
+              "principal_date": "2028-07-31",
+              "principal_entitlement": "46000.00",
+              "unmatured_face_at_end": "46000.00"
+            }
+          ],
+          "entitlements": [
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2026",
+              "kind": "coupon",
+              "payment_date": "2026-12-11",
+              "record_date": {
+                "date": "2026-12-10",
+                "status": "derived",
+                "source": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml",
+                "reason": "derived from supplied rule and annual trading calendar"
+              },
+              "customer_available_date": {
+                "date": "2026-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "100000.00",
+              "eligible_face_min": "100000.00",
+              "eligible_face_max": "100000.00",
+              "amount": "1850.00",
+              "amount_min": "1850.00",
+              "amount_max": "1850.00",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2027",
+              "kind": "coupon",
+              "payment_date": "2027-12-13",
+              "record_date": {
+                "date": "2027-12-10",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2027-12-13",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "100000.00",
+              "eligible_face_min": "100000.00",
+              "eligible_face_max": "100000.00",
+              "amount": "1850.00",
+              "amount_min": "1850.00",
+              "amount_max": "1850.00",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "coupon-2028",
+              "kind": "coupon",
+              "payment_date": "2028-12-11",
+              "record_date": {
+                "date": "2028-12-08",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2028-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "100000.00",
+              "eligible_face_min": "100000.00",
+              "eligible_face_max": "100000.00",
+              "amount": "1850.00",
+              "amount_min": "1850.00",
+              "amount_max": "1850.00",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH2-244356.SH",
+              "cashflow_id": "principal-2028",
+              "kind": "principal",
+              "payment_date": "2028-12-11",
+              "record_date": {
+                "date": "2028-12-08",
+                "status": "scenario",
+                "source": "未来权益的模拟登记日，待公告与日历补充"
+              },
+              "customer_available_date": {
+                "date": "2028-12-11",
+                "status": "scenario",
+                "source": "模拟客户资金可用日"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "100000.00",
+              "eligible_face_min": "100000.00",
+              "eligible_face_max": "100000.00",
+              "amount": "100000.00",
+              "amount_min": "100000.00",
+              "amount_max": "100000.00",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "coupon-2027",
+              "kind": "coupon",
+              "payment_date": "2027-07-30",
+              "record_date": {
+                "date": "2027-07-29",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2027-07-30",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "46000.00",
+              "eligible_face_min": "46000.00",
+              "eligible_face_max": "46000.00",
+              "amount": "864.80",
+              "amount_min": "864.80",
+              "amount_max": "864.80",
+              "within_payment_horizon": true
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "coupon-2028",
+              "kind": "coupon",
+              "payment_date": "2028-07-31",
+              "record_date": {
+                "date": "2028-07-28",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2028-07-31",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "46000.00",
+              "eligible_face_min": "46000.00",
+              "eligible_face_max": "46000.00",
+              "amount": "864.80",
+              "amount_min": "864.80",
+              "amount_max": "864.80",
+              "within_payment_horizon": false
+            },
+            {
+              "bond_id": "GK25DDH1-243450.SH",
+              "cashflow_id": "principal-2028",
+              "kind": "principal",
+              "payment_date": "2028-07-31",
+              "record_date": {
+                "date": "2028-07-28",
+                "status": "scenario",
+                "source": "按前一交易日规则设定的模拟登记日"
+              },
+              "customer_available_date": {
+                "date": "2028-07-31",
+                "status": "scenario",
+                "source": "假设顺延后的支付日全额可用"
+              },
+              "status": "conditional_resolved",
+              "eligible_face": "46000.00",
+              "eligible_face_min": "46000.00",
+              "eligible_face_max": "46000.00",
+              "amount": "46000.00",
+              "amount_min": "46000.00",
+              "amount_max": "46000.00",
+              "within_payment_horizon": false
+            }
+          ],
+          "orders": [
+            {
+              "id": "sale-GK25DDH1-243450.SH",
+              "bond_id": "GK25DDH1-243450.SH",
+              "face": "4000.00",
+              "gross_proceeds": "3940.00",
+              "fee": "20.00",
+              "net_proceeds": "3920.00",
+              "dirty_price_per_100": "98.50",
+              "price_source": "同一模拟交易时点的含息全价，元/百元面值",
+              "trade_date": {
+                "date": "2027-02-25",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "settlement_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "customer_available_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "ownership_transfer_date": {
+                "date": "2027-02-26",
+                "status": "scenario",
+                "source": "模拟交易、登记或资金日期"
+              },
+              "transfer_timing": "before_close"
+            }
+          ],
+          "obligations": [
+            {
+              "id": "need-1",
+              "due_date": "2026-12-15",
+              "amount": "3000.00",
+              "paid_on_time": "3000.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2026-12-15",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-2",
+              "due_date": "2027-02-26",
+              "amount": "5000.00",
+              "paid_on_time": "5000.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2027-02-26",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-3",
+              "due_date": "2027-08-02",
+              "amount": "1150.00",
+              "paid_on_time": "1134.80",
+              "paid_late": "15.20",
+              "outstanding": "0.00",
+              "shortfall_when_due": "15.20",
+              "fully_paid_date": "2027-12-13",
+              "shortfall_duration_calendar_days": 133,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            },
+            {
+              "id": "need-4",
+              "due_date": "2027-12-15",
+              "amount": "1800.00",
+              "paid_on_time": "1800.00",
+              "paid_late": "0.00",
+              "outstanding": "0.00",
+              "shortfall_when_due": "0.00",
+              "fully_paid_date": "2027-12-15",
+              "shortfall_duration_calendar_days": 0,
+              "duration_censored_at_horizon": false,
+              "same_day_late_payment": false
+            }
+          ],
+          "cash_ledger": [
+            {
+              "date": "2026-12-11",
+              "opening_cash": "2500.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "1850.00",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "0.00",
+              "total_paid": "0.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "4350.00",
+              "outstanding_arrears": "0.00",
+              "payments": [],
+              "receipt_details": [
+                {
+                  "id": "coupon-2026",
+                  "bond_id": "GK25DDH2-244356.SH",
+                  "kind": "coupon",
+                  "amount": "1850.00"
+                }
+              ]
+            },
+            {
+              "date": "2026-12-15",
+              "opening_cash": "4350.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "3000.00",
+              "paid_on_time": "3000.00",
+              "paid_late": "0.00",
+              "total_paid": "3000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1350.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-1",
+                  "amount": "3000.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            },
+            {
+              "date": "2027-02-26",
+              "opening_cash": "1350.00",
+              "sale_proceeds": "3920.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "5000.00",
+              "paid_on_time": "5000.00",
+              "paid_late": "0.00",
+              "total_paid": "5000.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "270.00",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-2",
+                  "amount": "5000.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": [
+                {
+                  "id": "sale-GK25DDH1-243450.SH",
+                  "kind": "sale",
+                  "amount": "3920.00",
+                  "bond_id": "GK25DDH1-243450.SH"
+                }
+              ]
+            },
+            {
+              "date": "2027-07-30",
+              "opening_cash": "270.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "864.80",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "0.00",
+              "total_paid": "0.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1134.80",
+              "outstanding_arrears": "0.00",
+              "payments": [],
+              "receipt_details": [
+                {
+                  "id": "coupon-2027",
+                  "bond_id": "GK25DDH1-243450.SH",
+                  "kind": "coupon",
+                  "amount": "864.80"
+                }
+              ]
+            },
+            {
+              "date": "2027-08-02",
+              "opening_cash": "1134.80",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "1150.00",
+              "paid_on_time": "1134.80",
+              "paid_late": "0.00",
+              "total_paid": "1134.80",
+              "uncovered_requirement": "15.20",
+              "closing_cash": "0.00",
+              "outstanding_arrears": "15.20",
+              "payments": [
+                {
+                  "requirement_id": "need-3",
+                  "amount": "1134.80",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            },
+            {
+              "date": "2027-12-13",
+              "opening_cash": "0.00",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "1850.00",
+              "requirement": "0.00",
+              "paid_on_time": "0.00",
+              "paid_late": "15.20",
+              "total_paid": "15.20",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "1834.80",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-3",
+                  "amount": "15.20",
+                  "timing": "late"
+                }
+              ],
+              "receipt_details": [
+                {
+                  "id": "coupon-2027",
+                  "bond_id": "GK25DDH2-244356.SH",
+                  "kind": "coupon",
+                  "amount": "1850.00"
+                }
+              ]
+            },
+            {
+              "date": "2027-12-15",
+              "opening_cash": "1834.80",
+              "sale_proceeds": "0.00",
+              "contractual_cashflow": "0.00",
+              "requirement": "1800.00",
+              "paid_on_time": "1800.00",
+              "paid_late": "0.00",
+              "total_paid": "1800.00",
+              "uncovered_requirement": "0.00",
+              "closing_cash": "34.80",
+              "outstanding_arrears": "0.00",
+              "payments": [
+                {
+                  "requirement_id": "need-4",
+                  "amount": "1800.00",
+                  "timing": "on_time"
+                }
+              ],
+              "receipt_details": []
+            }
+          ],
+          "unresolved": [],
+          "pending": [],
+          "calendar_unverified": [
+            "2027-02-25",
+            "2027-02-26",
+            "2027-07-29",
+            "2027-12-10",
+            "2028-07-28",
+            "2028-12-08"
+          ]
+        }
+      },
+      "second_minus_first": [
+        {
+          "date": "2026-12-15",
+          "due_gap_difference": "0.00",
+          "closing_cash_difference": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "due_gap_difference": "0.00",
+          "closing_cash_difference": "20.00"
+        },
+        {
+          "date": "2027-08-02",
+          "due_gap_difference": "15.20",
+          "closing_cash_difference": "-40.00"
+        },
+        {
+          "date": "2027-12-15",
+          "due_gap_difference": "0.00",
+          "closing_cash_difference": "18.80"
+        }
+      ],
+      "all_paid_on_time": [
+        "甲·卖二期"
+      ]
+    }
+  }
+}

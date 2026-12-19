@@ -1,10 +1,26 @@
 # 验证记录
 
-## 第七周 v0.6.0
+## v0.8.0 接续验证
 
-23个具名情景包括四类计划结论、未知收付顺序的两种分支，以及资金够但到账迟的反例。独立现值算式复算32个端点与边界点；另在毛款半分处验证入账取整。4,000元面值、20元费用、零额外折价时，边界两侧的净款分别为3,650.00元和3,649.99元。
+`python -X utf8 scripts/verify_continuation.py --with-quantlib` 对照 16 个方案、64 个付款节点和 6 个单券样本，检查四份表可复现。 QuantLib 版本 1.44。单元测试、前六周回归、第七周定价点和第八周原 84 项复跑通过。[口径、来源和运行方法](references/week8-9-continuation.md)。
 
-运行 `python scripts/verify_week7.py`，加 `--case "四千元另折价5%"` 可展开单例。[基准账](examples/results/week7-boundary-result.json)　[逐例结论](examples/results/week7-verification.json)
+## 第八周完善版 v0.7.1　2026年12月16日
+
+在原 43 项之上增加 41 项，合计 84 项。两券和三券各付款日的可行上限按原账本复算，再多支出 0.01 元，核对首次逾期是否在约束日。另查历史逾期、同日合并、资料不全、零上限、千分位模拟全价、无成交、精度和固定费用边界。[复核说明](references/week8-review.md) · [本版检查](examples/results/week8-verification.json)
+
+## 第八周 v0.7.0　2026年12月16日
+
+从根目录运行 `python scripts/verify_week8.py`。用整数分独立计算四个付款日的现金余额减未付欠款，并与两种方案逐日核对。乙在8月2日欠15.20元，12月13日补清，相隔133个自然日。两种方案期末均无欠款。
+
+复核覆盖分券本金、登记日过户先后、同日收付、迟到与未知到账、三券分笔扣费及无效出售指令。乙卖出全价98.87元时缺0.40元，提高到98.88元恰好足额。把额外期初现金从15.20元降至15.19元，8月仍差1分。[复核明细](examples/results/week8-verification.json) · [输入与计算口径](references/week8-portfolio.md)
+
+## 第七周 v0.6.1
+
+27个具名情景复算通过，独立现值算式核对了36个端点和边界点。另用QuantLib 1.44复算三组，两侧的收益率、净款和到期缺口均一致。[情景记录](examples/results/week7-verification.json)　[QuantLib逐项结果](examples/results/week7-quantlib.json)
+
+四笔账可以直接核对。每百元91.75元时净得3,650元；回款迟到且费用未知时，当天仍缺3,650元；已有7,850元时可以支付5,000元；同日支付3,000元与2,000元、可用4,350元时，按指定优先级分配，合计缺650元。逐笔分配经编号互换、顺序调换及事后补付复算。
+
+日常复算用 `python scripts/verify_week7.py`。外部对照用 `python scripts/quantlib_week7.py`，需要安装 `requirements-quantlib.txt` 中的依赖。
 
 ## 第六周 v0.5.1
 
@@ -109,3 +125,7 @@ GK25DDH2条款依据[发行公告](https://static.sse.com.cn/disclosure/bond/ann
 - 估值日处于付息周期起点，应计利息为0，净价等于全价。结果保存在[QuantLib输出](examples/quantlib-benchmark-result.json)。
 
 第三周沿用这份历史对照记录。真实券及非付息日对照按第九周计划开展。
+
+## 2026年12月13日资料复核
+
+12月15日应付3,000元。票息在付款前可用时，现金账实付3,000元、余1,350元；票息12月16日才可用时，实付2,500元、当日缺500元。复算入口见[12月13日资料复核与两组付款结果](references/week7-coupon-20261213.md)。

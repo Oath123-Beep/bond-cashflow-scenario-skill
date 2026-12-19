@@ -1,17 +1,56 @@
 # 固定利率债券组合的分期资金缺口与压力情景分析 Skill
 
-**第七周 v0.6.0　2026年12月6日**
+**第八周补充版 v0.8.0　2026 年 12 月 16 日**
 
-2027年2月26日应付5,000元。前一笔支出后还余1,350元，卖券至少要带来3,650元可用现金。假设卖出4,000元面值、费用20元，当日先收后付，在0%至8%的模型年收益率区间内，5.861938%仍能付清，5.861939%开始差1分。若成交时另让价5%，边界降至2.843596%与2.843597%之间。
+**8 月能付 1,190 元，为什么最多只能安排 1,166 元？** 甲 12 月需付 1,800 元，但当月票息只有 1,776 元，必须从 8 月留下 24 元。乙当日与全程上限都是 1,134.80 元。固定其他三笔时，只有 8 月支出高于 1,134.80 元且不超过 1,166 元，才会出现甲准时、乙逾期。[查看付款简报](examples/results/week8-payment-brief.txt) · [前八周复核及逐分反例](references/week8-review.md)
+
+先在解压后的项目根目录运行一条命令查看简报：`python -X utf8 scripts/payment_brief.py examples/week8-portfolio.json`。
+
+同样卖出4,000元面值，乙方案当下多收20元，到了8月却差15.20元。原因在于乙卖掉了一部分7月付息的债券，少收了75.20元利息。12月补清后，乙的现金余额又比甲多18.80元。
+
+| 同一张付款清单 | 甲卖 GK25DDH2 | 乙卖 GK25DDH1 |
+| --- | ---: | ---: |
+| 2027年2月26日付清5,000元后 | 250.00 | 270.00 |
+| 7月收到的票息 | 940.00 | 864.80 |
+| 8月2日应付1,150元时的缺口 | 0.00 | 15.20 |
+| 12月补付旧欠并支付当期支出后 | 16.00 | 34.80 |
+| 2028年7月／12月本金权益 | 50,000／96,000 | 46,000／100,000 |
+
+单位为人民币元。债券条款取自公开披露，账户持仓、支出、成交全价、费用及资金可用日为模拟输入。只要补足15.20元期初现金，或将一期卖出全价由每百元98.50元提高至98.88元，乙也能按期付清。详见[逐笔现金账、来源和复算方法](references/week8-portfolio.md)。
+
+在项目根目录用 Python 3.10 或以上运行，主案例只用标准库。
+
+```sh
+python scripts/input_review.py examples/week8-portfolio.json
+python scripts/input_review.py examples/week8-three-bonds.json
+python scripts/verify_week8.py
+```
+
+第一条比较两只真实条款债券。第二条增加一只虚构测试券，演示两笔出售各扣一次费用。第三条核对付款、权益、价格边界和异常输入。[两券结果](examples/results/week8-portfolio-result.json) · [三券结果](examples/results/week8-three-bonds-result.json) · [复核记录](examples/results/week8-verification.json)
+
+## 第八周补充：多期到账与同券核对
+
+多期 ALM 保留同一四笔付款，通过 `python -X utf8 scripts/portfolio_alm.py` 查八种情景的截止前可用金额、首个缺口、补付及期末欠款。[总览](examples/results/alm-overview.csv) · [付款对照](examples/results/alm-deadlines.csv) · [本息权益](examples/results/alm-rights.csv)。
+
+用 `python -X utf8 scripts/quantlib_real_bond.py` 核对 244356.SH 的真实合同条款及给定交收时间。分别计算应计、净价、全价、反算收益率和修正久期。[单券对照](examples/results/quantlib-compare.csv) · [口径、来源和运行方法](references/week8-9-continuation.md)。两种计算均用 2% 模拟收益率，不把登记推导当成当期公告。
+
+## 第七周的临界收益率与到账时间
+
+12月15日的3,000元支出至少需要500元票息在付款前可用。两组模拟到账日期分别产生0元和500元缺口。[12月13日资料复核与两组付款结果](references/week7-coupon-20261213.md)
+
+2月26日要付5,000元，账户里有1,350元。卖出4,000元面值、费用20元，若款项能赶上付款，每百元至少要卖到 **91.75元**。按91.74元卖，整笔就差0.40元。若净款3月1日才到，2月26日仍缺3,650元。
+
+在这个例子里，模型从2%起算。固定成交量和到账日，收益率再升约386个基点，付款余量耗尽。按两位小数模拟全价的手算和连续模型的数值边界见[计算说明](references/week7-boundary.md)。
 
 在项目根目录用 Python 3.10 或以上运行：
 
 ```sh
 python scripts/yield_boundary.py examples/week7-boundary.json
+python scripts/input_review.py examples/week7-payment-priority.json
 python scripts/verify_week7.py
 ```
 
-第一条计算选定付款日的边界；第二条复核四类结论。改变收益率区间、成交面值或到账日，可用同一个入口比较。[第七周方法与输入字段](references/week7-boundary.md)　[基准结果](examples/results/week7-boundary-result.json)
+三条命令分别计算最低售价与收益率边界、分配同日支出、复算第七周示例。若要用 QuantLib 独立折现，安装 `requirements-quantlib.txt` 中的版本，再运行 `python scripts/quantlib_week7.py`。[三组外部对照](examples/results/week7-quantlib.json)　[本期票息资料](references/week7-coupon.md)
 
 ## 第六周的出售方案
 

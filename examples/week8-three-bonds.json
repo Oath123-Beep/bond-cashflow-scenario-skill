@@ -1,0 +1,346 @@
+{
+  "portfolio_version": 1,
+  "account": "示例机构A",
+  "base": {
+    "schema_version": 3,
+    "currency": "CNY",
+    "as_of": "2026-10-27",
+    "analysis_through": "2027-12-15",
+    "initial_cash": "2500.00",
+    "initial_cash_basis": "includes_cashflows_on_or_before_as_of",
+    "same_day_order": "receipts_first",
+    "arrears_policy": "oldest_first",
+    "case_note": "第三只为虚构的流程测试券，面值1万元、年息2%。演示一张方案分两笔卖券、分别扣费，交易及资金日期均为模拟。",
+    "bonds": [
+      {
+        "id": "GK25DDH2-244356.SH",
+        "face_held": "100000.00",
+        "cashflows": [
+          {
+            "id": "coupon-2026",
+            "kind": "coupon",
+            "date": "2026-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2026-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_rule": "previous_trading_day",
+            "record_rule_source": "发行公告PDF第5页第十三项；付息日的前一个交易日登记"
+          },
+          {
+            "id": "coupon-2027",
+            "kind": "coupon",
+            "date": "2027-12-13",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2027-12-13",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2027-12-10",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "coupon-2028",
+            "kind": "coupon",
+            "date": "2028-12-11",
+            "amount_per_100": "1.85",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          },
+          {
+            "id": "principal-2028",
+            "kind": "principal",
+            "date": "2028-12-11",
+            "amount_per_100": "100",
+            "customer_available_date": {
+              "date": "2028-12-11",
+              "status": "scenario",
+              "source": "模拟客户资金可用日"
+            },
+            "record_date": {
+              "date": "2028-12-08",
+              "status": "scenario",
+              "source": "未来权益的模拟登记日，待公告与日历补充"
+            }
+          }
+        ],
+        "redemption_trading_rule": {
+          "kind": "sse_bullet_last_trade_on_record",
+          "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+        }
+      },
+      {
+        "id": "GK25DDH1-243450.SH",
+        "face_held": "50000.00",
+        "cashflows": [
+          {
+            "id": "coupon-2027",
+            "kind": "coupon",
+            "date": "2027-07-30",
+            "amount_per_100": "1.88",
+            "record_date": {
+              "date": "2027-07-29",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2027-07-30",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          },
+          {
+            "id": "coupon-2028",
+            "kind": "coupon",
+            "date": "2028-07-31",
+            "amount_per_100": "1.88",
+            "record_date": {
+              "date": "2028-07-28",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2028-07-31",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          },
+          {
+            "id": "principal-2028",
+            "kind": "principal",
+            "date": "2028-07-31",
+            "amount_per_100": "100",
+            "record_date": {
+              "date": "2028-07-28",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2028-07-31",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          }
+        ],
+        "redemption_trading_rule": {
+          "kind": "sse_bullet_last_trade_on_record",
+          "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+        }
+      },
+      {
+        "id": "SIM-3",
+        "face_held": "10000.00",
+        "cashflows": [
+          {
+            "id": "coupon-2027",
+            "kind": "coupon",
+            "date": "2027-06-15",
+            "amount_per_100": "2.00",
+            "record_date": {
+              "date": "2027-06-14",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2027-06-15",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          },
+          {
+            "id": "coupon-2028",
+            "kind": "coupon",
+            "date": "2028-06-15",
+            "amount_per_100": "2.00",
+            "record_date": {
+              "date": "2028-06-14",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2028-06-15",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          },
+          {
+            "id": "principal-2028",
+            "kind": "principal",
+            "date": "2028-06-15",
+            "amount_per_100": "100",
+            "record_date": {
+              "date": "2028-06-14",
+              "status": "scenario",
+              "source": "按前一交易日规则设定的模拟登记日"
+            },
+            "customer_available_date": {
+              "date": "2028-06-15",
+              "status": "scenario",
+              "source": "假设顺延后的支付日全额可用"
+            }
+          }
+        ],
+        "redemption_trading_rule": {
+          "kind": "sse_bullet_last_trade_on_record",
+          "source": "上证函〔2018〕1463号第一、二项；普通公司债券最后交易日为兑付登记日，具体日期沿用本例模拟登记日。"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "need-1",
+        "date": "2026-12-15",
+        "amount": "3000.00"
+      },
+      {
+        "id": "need-2",
+        "date": "2027-02-26",
+        "amount": "5000.00"
+      },
+      {
+        "id": "need-3",
+        "date": "2027-08-02",
+        "amount": "1150.00"
+      },
+      {
+        "id": "need-4",
+        "date": "2027-12-15",
+        "amount": "1800.00"
+      }
+    ],
+    "sales": []
+  },
+  "offers": {
+    "GK25DDH2-244356.SH": {
+      "available_face": "100000",
+      "inventory_source": "模拟交易时点可售面额，已扣冻结和挂单占用",
+      "fee_source": "假设每笔成交费用20元",
+      "sale": {
+        "bond_id": "GK25DDH2-244356.SH",
+        "trade_date": {
+          "date": "2027-02-25",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close",
+        "dirty_price_per_100": "98.00",
+        "fee": "20.00",
+        "price_source": "同一模拟交易时点的含息全价，元/百元面值",
+        "market": "SSE",
+        "account_id": "示例机构A"
+      }
+    },
+    "GK25DDH1-243450.SH": {
+      "available_face": "50000",
+      "inventory_source": "模拟交易时点可售面额，已扣冻结和挂单占用",
+      "fee_source": "假设每笔成交费用20元",
+      "sale": {
+        "bond_id": "GK25DDH1-243450.SH",
+        "trade_date": {
+          "date": "2027-02-25",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close",
+        "dirty_price_per_100": "98.50",
+        "fee": "20.00",
+        "price_source": "同一模拟交易时点的含息全价，元/百元面值",
+        "market": "SSE",
+        "account_id": "示例机构A"
+      }
+    },
+    "SIM-3": {
+      "available_face": "10000",
+      "inventory_source": "模拟交易时点可售面额，已扣冻结和挂单占用",
+      "fee_source": "假设每笔成交费用20元",
+      "sale": {
+        "bond_id": "SIM-3",
+        "trade_date": {
+          "date": "2027-02-25",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "settlement_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "customer_available_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "ownership_transfer_date": {
+          "date": "2027-02-26",
+          "status": "scenario",
+          "source": "模拟交易、登记或资金日期"
+        },
+        "transfer_timing": "before_close",
+        "dirty_price_per_100": "100.00",
+        "fee": "20.00",
+        "price_source": "同一模拟交易时点的含息全价，元/百元面值",
+        "market": "SSE",
+        "account_id": "示例机构A"
+      }
+    }
+  },
+  "plans": [
+    {
+      "name": "甲·卖二期和模拟券",
+      "sell_face": {
+        "GK25DDH2-244356.SH": "2000",
+        "SIM-3": "2000"
+      }
+    },
+    {
+      "name": "乙·卖一期",
+      "sell_face": {
+        "GK25DDH1-243450.SH": "4000"
+      }
+    }
+  ]
+}

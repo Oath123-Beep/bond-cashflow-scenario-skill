@@ -2,7 +2,7 @@
 from copy import deepcopy
 from evidence_extensions import review_applicability, observation_quality, conclusion_table
 from datetime import datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException, InvalidOperation
 import json
 from pathlib import Path
 import sys
@@ -267,9 +267,15 @@ def main(argv):
     if len(argv) != 1:
         print('Usage: python input_review.py INPUT.json',file=sys.stderr); return 2
     try:
-        payload = json.loads(Path(argv[0]).read_text(encoding='utf-8-sig'))
+        raw = Path(argv[0]).read_text(encoding='utf-8-sig')
+        payload = json.loads(raw)
+        if isinstance(payload, dict) and 'portfolio_version' in payload:
+            from portfolio_compare import analyze as analyze_portfolio
+            print(json.dumps(analyze_portfolio(payload), ensure_ascii=False, indent=2))
+            return 0
         if isinstance(payload,dict) and 'boundary' in payload and 'order_input' in payload:
             from yield_boundary import analyze as analyze_boundary
+            payload = json.loads(raw, parse_float=str)  # retain exact decimal endpoints
             print(json.dumps(analyze_boundary(payload),ensure_ascii=False,indent=2))
             return 0
         if isinstance(payload,dict) and 'order_version' in payload:
@@ -278,7 +284,7 @@ def main(argv):
             print(json.dumps(result,ensure_ascii=False,indent=2))
             return 0
         result = review(payload)
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, DecimalException) as exc:
         print(f'Input error: {exc}',file=sys.stderr); return 1
     print(json.dumps(result, ensure_ascii=False,indent=2))
     return 3 if result['calculation_status']=='blocked' else 0

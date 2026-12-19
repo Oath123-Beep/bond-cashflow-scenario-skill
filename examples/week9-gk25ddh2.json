@@ -1,0 +1,88 @@
+{
+  "source": {
+    "issuance": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_898I.pdf#page=5",
+    "annual_report": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243450_20260430_JCVN.pdf#page=14",
+    "trustee_report": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-06-25/244356_20260625_59I1.pdf#page=16",
+    "calendar": "https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml",
+    "QuantLib": "https://www.quantlib.org/download.shtml",
+    "verified": "2026-12-16"
+  },
+  "terms": {
+    "code": "244356.SH",
+    "name": "GK25DDH2",
+    "issuer": "国能大渡河流域水电开发有限公司",
+    "issue_date": "2025-12-11",
+    "coupon_per_100": "1.85",
+    "principal_per_100": "100.00",
+    "nominal_coupon_dates": [
+      "2026-12-11",
+      "2027-12-11",
+      "2028-12-11"
+    ],
+    "comparison_coupon_dates": [
+      "2026-12-11",
+      "2027-12-13",
+      "2028-12-11"
+    ],
+    "roll": "非交易日顺延，不另计息；2027、2028的对照日期用周末顺延假设，待当期公告与日历核实"
+  },
+  "coupon_boundary": {
+    "payment_date": "2026-12-11",
+    "record_date": "2026-12-10",
+    "date_basis": "发行公告一（十三）+2026年上交所交易日历推导；没有把推导日期记作当期公告",
+    "cutoff_basis": "登记日收市登记，不假设交收批次时刻或客户可用时刻"
+  },
+  "convention": {
+    "anchor_ytm_pct": "2.00",
+    "basis": "课程假设，并非可成交报价或估值观测；估值日等于给定交收日，未通过交易日推算交收",
+    "price_unit": "人民币元/每百元面值，不在定价时按分舍入",
+    "annual_compounding": true,
+    "no_leap_day_count": true,
+    "include_settlement_day_cashflows": false,
+    "accrual": "365天基数，按冻结日期，跳过闰日；登记截止后用净息应计（接近负一整期），这是对照口径，不等于市场应计报价"
+  },
+  "samples": [
+    {
+      "id": "ordinary",
+      "label": "普通非付息日",
+      "settlement": "2026-10-27",
+      "after_record_close": false
+    },
+    {
+      "id": "day-before",
+      "label": "登记前一交易日",
+      "settlement": "2026-12-09",
+      "after_record_close": false
+    },
+    {
+      "id": "record-before",
+      "label": "登记日截止前过户",
+      "settlement": "2026-12-10",
+      "after_record_close": false
+    },
+    {
+      "id": "record-after",
+      "label": "登记日截止后过户",
+      "settlement": "2026-12-10",
+      "after_record_close": true
+    },
+    {
+      "id": "coupon-day",
+      "label": "付息日交收",
+      "settlement": "2026-12-11",
+      "after_record_close": false
+    },
+    {
+      "id": "leap-after",
+      "label": "跨闰日应计复核",
+      "settlement": "2028-03-01",
+      "after_record_close": false
+    }
+  ],
+  "limitations": [
+    "只验证已披露真实券条款和双轨模型数值，不是实盘成交或市场估值。",
+    "2026 年当期独立付息公告、交收记录与客户到账时刻未取得；登记前后仅假设过户情景，不声称可以安排给定时刻成交。",
+    "付息顺延日期与休市安排中 2027、2028 部分为情景，实际应计日期应按结算路径和当期文件。",
+    "修正久期为基于同一现金流和复利的模型结果，不表达信用利差、买方报价或市场流动性。"
+  ]
+}

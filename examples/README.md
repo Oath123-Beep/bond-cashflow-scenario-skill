@@ -1,5 +1,11 @@
 # 示例说明
 
+## 第八周
+
+v0.7.1：[付款简报](results/week8-payment-brief.txt) · [如何读两种上限](../references/week8-review.md)。
+
+[两券案例](week8-portfolio.json)的两种方案分别出售二期和一期面值4,000元。[三券案例](week8-three-bonds.json)另加测试券 SIM-3，甲方案拆成两笔，每笔2,000元。运行 `python scripts/input_review.py examples/week8-portfolio.json`，核对[各付款日及后续本息](results/week8-portfolio-result.json)。[输入字段与来源](../references/week8-portfolio.md)
+
 ## 第七周
 
 [付款优先级示例](week7-payment-priority.json)中，4,350元用于两笔合计5,000元的支出。查[本期票息资料](week7-coupon-evidence.json)可区分合同日、推算登记日与实际到账。三组边界的[QuantLib对照](results/week7-quantlib.json)同时列出净款和到期缺口。

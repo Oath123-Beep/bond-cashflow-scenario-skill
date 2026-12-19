@@ -120,6 +120,13 @@ def ledger_v3(data, *, include_sale_proceeds=True):
     raw_bonds = data['bonds']
     if not isinstance(raw_bonds, list) or not raw_bonds:
         raise ValueError('bonds must be a nonempty list')
+
+    def record_pending(bond_id, item):
+        # Cashflow IDs are unique only within a bond. Preserve legacy single-bond output.
+        if len(raw_bonds) > 1:
+            item['bond_id'] = bond_id
+        pending.append(item)
+
     for b in raw_bonds:
         bid = b['id']
         unique(bid, set(bonds), 'bond')
@@ -228,7 +235,7 @@ def ledger_v3(data, *, include_sale_proceeds=True):
                                'transfer': transfer, 'timing': timing})
             sales_audit.append({'id': sid, 'bond_id': s['bond_id'], 'face': out(sold),
                                 'net_proceeds': None, 'pricing_status': 'not_in_this_view'})
-            pending.append({'id': sid, 'kind': 'sale', 'amount': None,
+            record_pending(s['bond_id'], {'id': sid, 'kind': 'sale', 'amount': None,
                             'reason': 'sale_proceeds_excluded_from_contractual_view'})
             unknowns.append(f'{sid}: sale proceeds are outside this contractual cash view')
             continue
@@ -258,9 +265,9 @@ def ledger_v3(data, *, include_sale_proceeds=True):
             unknowns.append(f'{sid}: ownership transfer unknown')
         if available is None:
             unknowns.append(f'{sid}: customer cash available date unknown; proceeds not credited')
-            pending.append({'id': sid, 'kind': 'sale', 'amount': out(net), 'reason': 'availability_unknown'})
+            record_pending(s['bond_id'], {'id': sid, 'kind': 'sale', 'amount': out(net), 'reason': 'availability_unknown'})
         elif available > end:
-            pending.append({'id': sid, 'kind': 'sale', 'amount': out(net),
+            record_pending(s['bond_id'], {'id': sid, 'kind': 'sale', 'amount': out(net),
                             'date': available.isoformat(), 'reason': 'outside_horizon'})
         else:
             event(available)['receipts'].append({'id': sid, 'kind': 'sale', 'amount': net,
@@ -309,10 +316,10 @@ def ledger_v3(data, *, include_sale_proceeds=True):
                 continue
             if not resolved or f['avail'] is None:
                 unknowns.append(f'{bid}/{f["id"]}: rights or cash availability unresolved; not credited')
-                pending.append({'id': f['id'], 'kind': f['kind'], 'amount_min': out(low_amount),
+                record_pending(bid, {'id': f['id'], 'kind': f['kind'], 'amount_min': out(low_amount),
                                 'amount_max': out(high_amount), 'reason': 'rights_or_availability_unknown'})
             elif f['avail'] > end:
-                pending.append({'id': f['id'], 'kind': f['kind'], 'amount': out(low_amount),
+                record_pending(bid, {'id': f['id'], 'kind': f['kind'], 'amount': out(low_amount),
                                 'date': f['avail'].isoformat(), 'reason': 'outside_horizon'})
             else:
                 event(f['avail'])['receipts'].append({'id': f['id'], 'bond_id': bid,
@@ -328,6 +335,11 @@ def ledger_v3(data, *, include_sale_proceeds=True):
         item = {'id': rid, 'due': d, 'amount': cash_input(r['amount'], 'requirement.amount'),
                 'paid_on_time': ZERO, 'paid_late': ZERO, 'remaining': ZERO,
                 'shortfall_when_due': ZERO, 'fully_paid_date': None}
+        if 'priority' in r:
+            priority = r['priority']
+            if type(priority) is not int or priority < 1:
+                raise ValueError('付款优先级须为正整数，1最先支付')
+            item['priority'] = priority
         event(d)['needs'].append(item)
     total_gap = total_receipts = total_paid = ZERO
     rows, first_gap = [], None
@@ -335,13 +347,16 @@ def ledger_v3(data, *, include_sale_proceeds=True):
         bucket = events[d]
         opening, day_paid, day_late = cash, ZERO, ZERO
         receipts = sum((r['amount'] for r in bucket['receipts']), ZERO)
-        new_needs = sorted(bucket['needs'], key=lambda r: r['id'])
+        new_needs = bucket['needs']
+        priorities = [r['priority'] for r in new_needs if 'priority' in r]
+        if priorities and (len(priorities) != len(new_needs) or len(set(priorities)) != len(priorities)):
+            raise ValueError(f'{d}：请为当日每笔支出填写互不重复的优先级')
         historical = list(obligations)
         allocations = []
 
         def settle(items, late):
             nonlocal cash, day_paid, day_late
-            for obligation in sorted(items, key=lambda r: (r['due'], r['id'])):
+            for obligation in sorted(items, key=lambda r: (r['due'], r.get('priority', 0), r['id'])):
                 payment = min(cash, obligation['remaining'])
                 if payment == 0:
                     continue
@@ -388,6 +403,9 @@ def ledger_v3(data, *, include_sale_proceeds=True):
                      'outstanding_arrears': out(sum((r['remaining'] for r in obligations), ZERO)),
                      'payments': allocations,
                      'receipt_details': [{**r, 'amount': out(r['amount'])} for r in bucket['receipts']]})
+        if len(new_needs) > 1 and day_gap:
+            rows[-1]['allocation_basis'] = ('用户指定的付款优先级' if priorities else
+                                             '同日总缺口已确定，逐笔分配暂按编号排列')
     outstanding = sum((r['remaining'] for r in obligations), ZERO)
     required_total = sum((r['amount'] for r in obligations), ZERO)
     if initial + total_receipts != total_paid + cash or required_total != total_paid + outstanding:
@@ -404,6 +422,8 @@ def ledger_v3(data, *, include_sale_proceeds=True):
                                   'shortfall_duration_calendar_days': ((closed or end) - r['due']).days if gap else 0,
                                   'duration_censored_at_horizon': bool(gap and closed is None),
                                   'same_day_late_payment': bool(gap and closed == r['due'])})
+        if 'priority' in r:
+            obligation_output[-1]['priority'] = r['priority']
     return {'mode': 'ledger_v3', 'schema_version': 3, 'version': '0.2.1',
             'status': 'incomplete' if unknowns else 'conditional_calculation',
             'coverage_status': 'indeterminate' if unknowns else ('shortfall' if total_gap else 'covered_in_scenario'),
