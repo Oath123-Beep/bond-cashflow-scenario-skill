@@ -3097,7 +3097,7 @@
             {
               "id": "wind-zero-trades",
               "publisher": "用户提供的Wind导出；沿用第二周核查",
-              "locator": "references/week2-rules-and-dates.md 第64至75行；原表244356(2).xlsx",
+              "locator": "历史样例，仅重放第四周字段检查。原表244356(2).xlsx，定稿行情见 references/inputs.md",
               "field": "2026-10-19至2026-10-30各日成交笔数",
               "raw_value": 0,
               "unit": "笔",

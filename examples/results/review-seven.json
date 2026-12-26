@@ -1,0 +1,168 @@
+{
+  "version": "0.6.2",
+  "reviewed": "2026-12-16",
+  "unit": "CNY",
+  "checks": 26,
+  "passed": [
+    "1. 只变截止日，分笔毛款最终到分",
+    "1. 闰年跳过2月29日",
+    "1. 已含息全价不再补加应计",
+    "2. 同一票息仅改变可用日",
+    "2. 2027日期保留情景",
+    "2. 到账日相同仍需截止时间",
+    "3. 登记日过户先后相差92.50",
+    "3. 过户待核，不单报一个数",
+    "3. 到期本金只记一次",
+    "4. 缺价保留已知资源，暂停完整结论",
+    "4. 过期报价不作已成交回款",
+    "5. 两期限变化不是同一平移",
+    "5. 六组事后敏感性，固定5000元出售面值",
+    "5. 迟到时价格改善不能补账",
+    "6. 4500元协商被拒",
+    "6. 零成交零费用，保持10万元持仓",
+    "6. 账户总费用0、20、40元的两位小数全价底线",
+    "7. 边界两侧差一分：费用20、折价0",
+    "7. 边界两侧差一分：费用20、折价5",
+    "7. 边界两侧差一分：费用40、折价0",
+    "7. 与存档的三组对标一致",
+    "7. 保留原报价，未成交不求收益率：receipts_first",
+    "7. 保留原报价，未成交不求收益率：unknown",
+    "7. 拒绝超精度非零尾数",
+    "7. 负净款超模型范围：upper_yield_pct",
+    "7. 负净款超模型范围：haircut_pct"
+  ],
+  "results": {
+    "w1": {
+      "basis": "示例起日含、截止日不含，非成交对账",
+      "price_paths": [
+        {
+          "cutoff": "2027-02-25",
+          "days": 76,
+          "accrued_per_100": "0.38520548",
+          "dirty_per_100": "97.78520548",
+          "sale_net": "3891.41"
+        },
+        {
+          "cutoff": "2027-02-26",
+          "days": 77,
+          "accrued_per_100": "0.39027397",
+          "dirty_per_100": "97.79027397",
+          "sale_net": "3891.61"
+        }
+      ],
+      "leap_window_accrual_days": 1
+    },
+    "w2": {
+      "early_gap": "0.00",
+      "late_gap": "500.00",
+      "same_day_gaps": {
+        "receipts_first": "0.00",
+        "requirements_first": "500.00"
+      },
+      "customer_evidence": "未提供账户凭证，不能确认真实收款；合同日2026-12-11不替代客户可用时点"
+    },
+    "w3": {
+      "derived_record": "2026-12-10",
+      "before_coupon": "1757.50",
+      "after_coupon": "1850.00",
+      "unknown_range": [
+        "1757.50",
+        "1850.00"
+      ],
+      "principal": "95000.00"
+    },
+    "w4": {
+      "known_resource_difference": "-650.00",
+      "full_report": "blocked",
+      "stale_quote": "expired_at_submission",
+      "cash_if_expired": null
+    },
+    "w5": {
+      "retrospective_only": true,
+      "model_parallel_shocks_bp": [
+        "-10.00",
+        "-17.05"
+      ],
+      "grid": [
+        {
+          "shock_bp": "0",
+          "haircut_pct": "0",
+          "net_sale": "4880.00",
+          "due_cash": "1230.00",
+          "due_gap": "0.00"
+        },
+        {
+          "shock_bp": "0",
+          "haircut_pct": "5",
+          "net_sale": "4635.00",
+          "due_cash": "985.00",
+          "due_gap": "0.00"
+        },
+        {
+          "shock_bp": "-10.00",
+          "haircut_pct": "0",
+          "net_sale": "4888.53",
+          "due_cash": "1238.53",
+          "due_gap": "0.00"
+        },
+        {
+          "shock_bp": "-10.00",
+          "haircut_pct": "5",
+          "net_sale": "4643.11",
+          "due_cash": "993.11",
+          "due_gap": "0.00"
+        },
+        {
+          "shock_bp": "-17.05",
+          "haircut_pct": "0",
+          "net_sale": "4894.56",
+          "due_cash": "1244.56",
+          "due_gap": "0.00"
+        },
+        {
+          "shock_bp": "-17.05",
+          "haircut_pct": "5",
+          "net_sale": "4648.83",
+          "due_cash": "998.83",
+          "due_gap": "0.00"
+        }
+      ],
+      "late_gap": "3650.00"
+    },
+    "w6": {
+      "notice": "上证发〔2026〕110号",
+      "article": 2,
+      "years": [
+        2027,
+        2028
+      ],
+      "exchange_fee": "0.00",
+      "actual_account_fee": null,
+      "negotiated_4500": "不符合",
+      "zero_fill_gap": "3650.00",
+      "minimum_dirty_by_scenario_fee": {
+        "0": "91.25",
+        "20": "91.75",
+        "40": "92.25"
+      }
+    },
+    "w7": {
+      "boundary_pairs_pct": [
+        [
+          "5.861938",
+          "5.861939"
+        ],
+        [
+          "2.843596",
+          "2.843597"
+        ],
+        [
+          "5.537934",
+          "5.537935"
+        ]
+      ],
+      "without_sale_due_gap": "3650.00",
+      "boundary_applicable_if_unfilled": false
+    }
+  }
+}

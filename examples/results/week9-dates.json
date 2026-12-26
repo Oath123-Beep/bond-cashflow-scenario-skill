@@ -1,0 +1,136 @@
+{
+  "code": "244356.SH",
+  "release": "0.9.4",
+  "old_cases": 6,
+  "distinct_cases": 8,
+  "basis": "每百元，2% 年复利，NoLeap。A 含观察日，B 截至下一交易日前一日。",
+  "dates": [
+    {
+      "date": "2026-10-23",
+      "following": "2026-10-26",
+      "model_days": 316,
+      "A_days": 317,
+      "B_days": 319,
+      "A": "1.606712328767",
+      "B": "1.616849315068",
+      "discriminates": true,
+      "model": {
+        "accrued": {
+          "decimal": "1.6016438356",
+          "quantlib": "1.6016438356",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.6872969407",
+          "quantlib": "99.6872969407",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "dirty": {
+          "decimal": "101.2889407764",
+          "quantlib": "101.2889407764",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "modified_duration": {
+          "decimal": "2.0392698713",
+          "quantlib": "2.0392698713",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "cross_yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000002",
+          "tolerance": "0.01"
+        }
+      }
+    },
+    {
+      "date": "2026-10-27",
+      "following": "2026-10-28",
+      "model_days": 320,
+      "A_days": 321,
+      "B_days": 321,
+      "A": "1.626986301370",
+      "B": "1.626986301370",
+      "discriminates": false,
+      "model": {
+        "accrued": {
+          "decimal": "1.6219178082",
+          "quantlib": "1.6219178082",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.6890065824",
+          "quantlib": "99.6890065824",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "dirty": {
+          "decimal": "101.3109243906",
+          "quantlib": "101.3109243906",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "modified_duration": {
+          "decimal": "2.0285258477",
+          "quantlib": "2.0285258477",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "cross_yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000001",
+          "tolerance": "0.01"
+        }
+      }
+    },
+    {
+      "date": "2026-10-30",
+      "following": "2026-11-02",
+      "model_days": 323,
+      "A_days": 324,
+      "B_days": 326,
+      "A": "1.642191780822",
+      "B": "1.652328767123",
+      "discriminates": true,
+      "model": {
+        "accrued": {
+          "decimal": "1.6371232877",
+          "quantlib": "1.6371232877",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.6902919448",
+          "quantlib": "99.6902919448",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "dirty": {
+          "decimal": "101.3274152324",
+          "quantlib": "101.3274152324",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "modified_duration": {
+          "decimal": "2.0204678299",
+          "quantlib": "2.0204678299",
+          "abs_diff": "0.000000000000",
+          "tolerance": "0.0001"
+        },
+        "cross_yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000003",
+          "tolerance": "0.01"
+        }
+      }
+    }
+  ],
+  "module_version": "0.9.0"
+}

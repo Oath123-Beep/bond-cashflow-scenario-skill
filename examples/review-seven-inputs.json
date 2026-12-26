@@ -1,0 +1,93 @@
+{
+  "bond": "GK25DDH2-244356.SH",
+  "reviewed_on": "2026-12-16",
+  "case_cutoff": "2026-10-27",
+  "accrual_sensitivity": {
+    "status": "单日起止差异演示；不是市场成交或实际交易路径判定",
+    "annual_coupon_pct": "1.85",
+    "face": "4000",
+    "clean_per_100": "97.40",
+    "total_fee": "20",
+    "start": "2026-12-11",
+    "cutoffs": [
+      "2027-02-25",
+      "2027-02-26"
+    ],
+    "interval": "[start, cutoff), excluding Feb 29"
+  },
+  "curve_comparison": {
+    "type": "独立事后压力幅度，不替换2026-10-27时点输入，不代表个券价格",
+    "tenors_years": [
+      1,
+      3
+    ],
+    "oct26_gov_pct": [
+      "1.1804",
+      "1.2583"
+    ],
+    "oct26_project_source": "week5-input.json / retrospective_curve",
+    "dec15_gov_pct": [
+      "1.0804",
+      "1.0878"
+    ],
+    "dec15_aaa_mt_pct": [
+      "1.4346",
+      "1.6106"
+    ],
+    "dec15_asof": "2026-12-15",
+    "dec15_checked": "2026-12-16",
+    "dec15_source": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=cn_ZH"
+  },
+  "real_receipt": {
+    "status": "未提供账户凭证，不能确认真实收款；合同日2026-12-11不替代客户可用时点",
+    "notice_url": null,
+    "announced_record_date": null,
+    "actual_registered_face": null,
+    "net_received": null,
+    "available_at": null,
+    "payment_cutoff": null,
+    "evidence_ref": null
+  },
+  "wind_or_broker": {
+    "status": "未补真实盘面或交割单",
+    "bond": null,
+    "account_alias": null,
+    "venue": null,
+    "settlement_method": null,
+    "quote_observed_at": null,
+    "quote_valid_until": null,
+    "price_basis": null,
+    "accrual_as_of": null,
+    "available_face": null,
+    "filled_face": null,
+    "fees": null,
+    "trade_date": null,
+    "settlement_date": null,
+    "ownership_transfer_at": null,
+    "customer_available_at": null,
+    "source_ref": null
+  },
+  "fee_rule": {
+    "issuer": "上海证券交易所",
+    "notice": "上证发〔2026〕110号",
+    "article": 2,
+    "published": "2026-11-22",
+    "source": "https://www.sse.com.cn/lawandrules/sselawsrules2025/charge/c/c_20261122_10838643.shtml",
+    "fee_guide": "https://www.sse.com.cn/lawandrules/sselawsrules2025/charge/c/c_20261127_10839274.shtml",
+    "checked": "2026-12-16",
+    "years": [
+      2027,
+      2028
+    ],
+    "scope": "债券现券交易经手费（上市公司可转债除外）",
+    "exchange_handling_fee_cny_for_case": "0.00",
+    "broker_actual_total_cny": null,
+    "account_total_scenario_cny": [
+      "0",
+      "20",
+      "40"
+    ],
+    "course_baseline_total_cny": "20",
+    "note": "实际账户收费须查券商约定或交割单；总费用已包含适用费用，不能再次叠加。"
+  }
+}
