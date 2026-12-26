@@ -1,45 +1,58 @@
 ---
 name: bond-cashflow-scenario
-description: 按固定利率债券条款、登记持仓和付款清单分析资金缺口。可比较两至三只债券的两种指定出售方案，核对本息归属、按期付款和补付，或反推单笔出售的最低全价与临界收益率。
+description: 按固定利率债券条款、登记持仓和付款清单分析资金缺口。可比较两至三只债券的两种指定出售方案，核对本息归属、按期付款和补付，或反推单笔出售的最低全价与临界收益率，复核应计天数与 QuantLib 定价。
 ---
 
 # 固定利率债券分期现金分析
 
-第八周补充版 v0.8.0，2026 年 12 月 16 日。按登记面值计算本息，按客户资金可用日安排付款。示例采用人民币固定票息债券，到期一次还本。
+第九周 v0.9.4　2026 年 12 月 26 日
 
-## 第八周补充：多期到账与同券核对
+分析新数据时，先核对券码、日期与单位。第四周旧字段仅供回放。把收盘全价、模型估值和模拟卖价分别列示，并注明日期。 [数据来源与复算方法](references/inputs.md)
+
+交易日和过户日按交易所日历核对，交收日另查结算路径。客户能用钱的日期单独输入。2028年的顺延日期按情景列示。表格中保留零成交与缺报的差别。
+
+
+核对个券全价时，先按代码确认文件和日期。成交量为零时保留全价，量额缺报单列，倒算净价与观察值分开。 [核验说明与命令](references/current.md)
+
+核对卖券价格时先查来源。拆单时按方案汇总成交面额，再查每笔到账和剩余本息。[成交核对与复算](references/order-checks.md)
+
+询问应计差异时，先看交收日和观察日，再列计息起点、天数、每百元应计、净价与全价。用[日期对照](references/week9.md)核对两个周五和一个周二。
+
+本周复算用 `python -X utf8 scripts/verify_week9.py`。[三日对照](examples/results/week9-dates.json)列出应计天数和模型值。核对历史表时，记录观察日期、字段位置、成交量、成交额和模型差异。
+
+## 多期到账与单券核对
 
 多期 ALM 保留同一四笔付款，通过 `python -X utf8 scripts/portfolio_alm.py` 查八种情景的截止前可用金额、首个缺口、补付及期末欠款。[总览](examples/results/alm-overview.csv) · [付款对照](examples/results/alm-deadlines.csv) · [本息权益](examples/results/alm-rights.csv)。
 
-用 `python -X utf8 scripts/quantlib_real_bond.py` 核对 244356.SH 的真实合同条款及给定交收时间。分别计算应计、净价、全价、反算收益率和修正久期。[单券对照](examples/results/quantlib-compare.csv) · [口径、来源和运行方法](references/week8-9-continuation.md)。两种计算均用 2% 模拟收益率，不把登记推导当成当期公告。
+用 `python -X utf8 scripts/quantlib_real_bond.py` 核对 244356.SH 的真实合同条款及给定交收时间。分别计算应计、净价、全价、反算收益率和修正久期。[单券对照](examples/results/quantlib-compare.csv) · [口径、来源和运行方法](references/week8-9-continuation.md)。两种计算均用 2% 模拟收益率，登记日期按条款和交易日推算。
 
 ## 组合中卖哪只债，下一笔付款会受什么影响
 
-问“某日最多能付多少”时，先运行 `python -X utf8 scripts/payment_brief.py examples/week8-portfolio.json`，用实际输入文件替换示例。逐日核对 payment_limits 的 through_date_limit、all_deadlines_limit 和 binding_date。前者只保证截至当日准时，后者还需照顾后续付款。其他支出固定，各日上限不能叠加；已有早期缺口或未知权益时不要宣称全程可行。[付款上限与复核](references/week8-review.md)
+问“某日最多能付多少”时，先运行 `python -X utf8 scripts/payment_brief.py examples/week8-portfolio.json`，用实际输入文件替换示例。逐日核对 payment_limits 的 through_date_limit、all_deadlines_limit 和 binding_date。前者只保证截至当日准时，后者还需照顾后续付款。单日上限以其余支出固定为前提。先前有欠款或权益待核时，列明受影响的付款日。[付款上限与复核](references/week8-review.md)
 
 以[两券示例](examples/week8-portfolio.json)为起点。共用持仓、现金、报价、同日顺序及付款清单，在 `plans` 里分别填写要卖的券和面值。两只券分开出售时逐笔扣费。运行 `python scripts/input_review.py examples/week8-portfolio.json`。第三只券及分笔示例见[三券案例](examples/week8-three-bonds.json)。
 
-先报首次不能按时付清的日期、金额和最少需补充的期初现金。说明是哪笔卖券净款或哪只券的票息造成差额，再列补付时间、期末未付和分券本金。若同日顺序待定，列出两条路径。资料缺失时报告已入账结果和待核字段。注意已补清的历史缺口，以及已登记但暂时不能支用的本息。[字段、资料来源和可复算对照](references/week8-portfolio.md)
+先报首次逾期的日期、缺口和最少需增补的期初现金。说明是哪笔卖券净款或哪只券的票息造成差额，再列补付时间、期末未付和分券本金。若同日顺序待定，列出两条路径。资料缺失时报告已入账结果和待核字段。将已补清的欠款和已登记待到账的本息分列。[字段、资料来源和可复算对照](references/week8-portfolio.md)
 
 ## 指定付款日能否付清
 
 读取[订单和付款清单](examples/week7-boundary.json)，运行 `python scripts/yield_boundary.py examples/week7-boundary.json`。先报付款日、应付金额、付款前已有资金和还差多少。需要出售时，先给最低净回款及每百元最低全价，再给起始模型收益率、能承受的变动及边界两侧的缺口。[计算口径](references/week7-boundary.md)
 
-指令被拒或未成交时，写明订单状态和按原持仓计算的缺口。到账日或费用待查时，先用已经确定的资源判断付款。附加价格单独核查。同日有多笔支出，可用 `requirements[].priority` 指定支付次序，1最先付；顺序待定时先报告总缺口。[同日两笔支出](examples/week7-payment-priority.json)
+指令被拒或未成交时，写明订单状态和按原持仓计算的缺口。到账日或费用待查时，先用已经确定的资源判断付款。附加价格单独核查。同日有多笔支出，可用 `requirements[].priority` 指定支付次序，1最先付。顺序待定时先报告总缺口。[同日两笔支出](examples/week7-payment-priority.json)
 
 当期付息公告用于核对登记与付息，客户资金流水用于核对可用日。取得新资料后，保留原观察日的案例，另存核验版本。[12月8日记录](references/week7-coupon.md) · [12月13日资料复核与两组付款结果](references/week7-coupon-20261213.md)
 
 ## 一笔出售能否支持付款
 
 1. 用户给出指定出售方案时，先确定付款日、账户、券码、申报方式与面额。读取[订单示例](examples/week6-order.json)和[数量与费用口径](references/week6-order.md)。本周规则用于上交所GK25DDH2。记录申报时的账户可售余额及快照后的新增占用。
-2. 将拟申报面值填入 `order.requested_face`，成交或假设成交面值填入 `review_input.ledger_input.sales[0].face`。有回报时同步核对原始数量、账户、方向及交收日。未成交填 `execution=unfilled`、成交面值填0；分析假设交易选 `scenario`。对方只接部分数量时保留原申报量。
+2. 将拟申报面值填入 `order.requested_face`，成交或假设成交面值填入 `review_input.ledger_input.sales[0].face`。有回报时同步核对原始数量、账户、方向及交收日。未成交填 `execution=unfilled`、成交面值填0。分析假设交易选 `scenario`。对方只接部分数量时保留原申报量。
 3. 在项目根目录运行 `python scripts/input_review.py INPUT.json`，其中 `order_version` 为1。从 `quantity_check`、`available_face` 和 `pending_checks` 查申报数量、可售余额及待核事项，另列费用依据。原单不合规时沿用无出售账本，另拟数量时单列情景。
-4. 对付款人报告付款日前可用净款、到期缺口、期末未付及登记面值。区分指令通过、成交证据和资金到账。若仅知同日收付，列出两种先后顺序；若费用未知，采用报告中给出的同日费用上限及其假设。
-5. 引用模拟结果时给出全价、费用、可用日及模拟账户条件。历史回报有冲突时复核原回报；用 `without_this_sale` 查看同一持仓在不出售时的付款情况。
+4. 对付款人报告付款日前可用净款、到期缺口、期末未付及登记面值。区分指令通过、成交证据和资金到账。若仅知同日收付，列出两种先后顺序。若费用未知，采用报告中给出的同日费用上限及其假设。
+5. 引用模拟结果时给出全价、费用、可用日及模拟账户条件。历史回报有冲突时复核原回报。用 `without_this_sale` 查看同一持仓在不出售时的付款情况。
 
 ### 报价过期和票息晚到账
 
-按 `order.submitted_at` 核对买方报价是否已经取得且仍然有效。报价已过期，列出重新询价事项及无出售缺口；若用户要比较原价，把 `scenario_cash_at_input_price` 标为假设按原价成交。分别标明申报状态、成交量和付款前可用净款。
+按 `order.submitted_at` 核对买方报价是否已经取得且仍然有效。报价已过期，列出重新询价事项及无出售缺口。若用户要比较原价，把 `scenario_cash_at_input_price` 标为假设按原价成交。分别标明申报状态、成交量和付款前可用净款。
 
 票息跨过支出日时，按 `cash.payment_history` 逐日列当日新增缺口和累计未付。多卖一档时，同时列当天增加的净款、按下一登记日持仓计算的票息及到期本金。[六周案例对照](references/week6-review.md)
 
@@ -47,7 +60,7 @@ description: 按固定利率债券条款、登记持仓和付款清单分析资�
 
 用户询问利率变化或让价后能否按期付款时，读取[第五周输入](examples/week5-input.json)，按[第五周方法](references/week5-method.md)核对本金、票息、登记权益、售价单位和资金日期。固定卖出面值和到账日，分别调整利率、折价，再比较两者同时变化的结果。检查回款迟到时，固定售价，只改客户资金可用日。
 
-运行 `python scripts/week5_stress.py INPUT.json`。输入保留 `review_input` 和 `model` 两部分。给出年收益率、固定利差（基点）、平移幅度（基点）和折价（%），两条比较轴均含零。基准使用模拟全价，日期顺序和转让权益明确后计算；需要事后公开曲线对照时填写 `retrospective_curve`。缺曲线时仍可比较主案例。
+运行 `python scripts/week5_stress.py INPUT.json`。输入保留 `review_input` 和 `model` 两部分。给出年收益率、固定利差（基点）、平移幅度（基点）和折价（%），两条比较轴均含零。基准使用模拟全价，日期顺序和转让权益明确后计算。需要事后公开曲线对照时填写 `retrospective_curve`。缺曲线时仍可比较主案例。
 
 报告同一付款日的出售净款、实付后余款和到期缺口，收款迟到时另报期末未付。逐项解释价格和回款变化，指出哪些日期与价格是模拟值。若全部组合缺口为零，要写出最低余款和能触发缺口的对照。国债曲线用于对照利率。核对实际交易时，查交易资格、有效报价和交割单。案例里的20元是模拟卖券费用。
 
@@ -64,22 +77,22 @@ python scripts/input_review.py INPUT.json
 ## 整理资料
 
 1. 明确研究问题、观察日、分析期限、期初持仓、现金及支出。未来现金覆盖从期初条件出发，持有期收益另需成本和期间收支。
-2. 分别记录每期登记日、持仓变更、交收日和客户资金可用日。未知日期填写null及unknown，模拟日期填写scenario；历史登记权益附持仓快照。
-3. 价格采用人民币每百元全价，记录kind、use和来源。历史价格作为情景输入时保留原类型；净价先与同日应计利息核对。
-4. 报价按报价方bid方向核对数量和有效时点；成交回报按客户视角sell核对方向、券码、价格、数量、交易日、市场、结算方式和结算日。日期冲突按回报原件核对，客户资金可用日独立提供。
-5. 来源索引保存原字段、原值、单位、位置和真实取得时间，以source_ref关联售价。已知适用范围填写scope，生效期间填写effective_from及effective_to；更正记录用supersedes关联旧资料。后取得资料列为后续观察。
+2. 分别记录每期登记日、持仓变更、交收日和客户资金可用日。未知日期填写null及unknown，模拟日期填写scenario。历史登记权益附持仓快照。
+3. 价格采用人民币每百元全价，记录kind、use和来源。历史价格作为情景输入时保留原类型。净价先与同日应计利息核对。
+4. 报价按报价方bid方向核对数量和有效时点。成交回报按客户视角sell核对方向、券码、价格、数量、交易日、市场、结算方式和结算日。日期冲突按回报原件核对，客户资金可用日独立提供。
+5. 来源索引保存原字段、原值、单位、位置和真实取得时间，以source_ref关联售价。已知适用范围填写scope，生效期间填写effective_from及effective_to。更正记录用supersedes关联旧资料。后取得资料列为后续观察。
 6. 出售状态使用allowed、prohibited或unknown，资格、持仓限制与交易路径可分项填写。比较解除限制后的结果时，说明counterfactual_assumption。
-7. 有行情质量记录时填写market_observation，保留数据日期、最近成交日、成交笔数与填充方式。成交笔数未知填null；零成交仍保留原价格字段。
+7. 处理学校全价表时先运行 scripts/wind_review.py，保留量额，成交笔数填 null。其他来源有行情质量记录时填写market_observation，保留数据日期、最近成交日、成交笔数与填充方式。成交笔数未知填null。零成交仍保留原价格字段。
 
 ## 解释结果
 
-先列付款日、可用金额和缺口，再从 conclusion_table 查依据与缺少的资料。表中的source_ids指向source_review中的资料；只有文字来源的输入保留相应标识。
+先列付款日、可用金额和缺口，再从 conclusion_table 查依据与缺少的资料。表中的source_ids指向source_review中的资料。只有文字来源的输入保留相应标识。
 
 - ledger_result给出完整方案，分别说明到期缺口、期末未付与后续补付。
-- partial_result单列期初现金和本息，保留出售面值及登记影响；完整覆盖待核对回款。期初资源或持仓依据存在冲突时，先处理这些冲突。
+- partial_result单列期初现金和本息，保留出售面值及登记影响。完整覆盖待核对回款。期初资源或持仓依据存在冲突时，先处理这些冲突。
 - price_evidence逐笔显示报价或回报对应情况、出售条件及行情质量。成交条件查交易回报，客户到账日查账户流水。
 - source_review保留资料元数据、原值对应和换算结果。原始Wind表及账户凭证保留本地，公开示例采用公开条款和合成交易参数。
-- information_priorities按问题排列补充顺序；分析付款能力时优先核对回款金额、权益和客户资金可用日。
+- information_priorities按问题排列补充顺序。分析付款能力时优先核对回款金额、权益和客户资金可用日。
 
 ## 复核
 

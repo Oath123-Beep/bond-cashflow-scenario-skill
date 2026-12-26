@@ -23,7 +23,17 @@ def execute(root, args):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp)/'project'
-        shutil.copytree(ROOT,copy,ignore=shutil.ignore_patterns('.git','__pycache__','*.pyc'))
+        # The archived v0.4 report counts its original 155 tests. Run later tests
+        # separately via unittest discovery at the current release root.
+        old={'test_cashflow.py','test_scenarios.py','test_week3.py','test_week4.py',
+             'test_week4_final.py','test_week4_refinements.py','test_week5.py'}
+        def history(folder,entries):
+            ignore=shutil.ignore_patterns('.git','__pycache__','*.pyc')(folder,entries)
+            if Path(folder)==ROOT/'tests':
+                if not old.issubset(entries):raise ValueError('缺少历史测试文件')
+                ignore.update(k for k in entries if k not in old)
+            return ignore
+        shutil.copytree(ROOT,copy,ignore=history)
         execute(copy,['scripts/verify_week4.py'])
         saved = ROOT/'examples/results'
         results = copy/'examples/results'
@@ -32,7 +42,7 @@ def main():
         for f in files:
             if read(saved/f) != read(results/f):
                 raise ValueError('历史结果发生变化：'+f)
-        current = json.loads(execute(copy,['scripts/week5_stress.py','examples/week5-input.json']))
+        current = json.loads(execute(copy,['scripts/legacy_command.py','scripts/week5_stress.py','examples/week5-input.json']))
         if current != read(saved/'week5-results.json'):
             raise ValueError('本周复算结果与交付记录不同')
         report = dict(version='0.4.0',tests=legacy['tests'],failures=legacy['failures'],
@@ -45,4 +55,3 @@ def main():
 
 if __name__=='__main__':
     main()
-

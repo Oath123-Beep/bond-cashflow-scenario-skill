@@ -116,12 +116,15 @@ class Week3Tests(unittest.TestCase):
         self.assertEqual(c.shift('2026-10-08',-1)['date'],'2026-09-30')
 
     def test_uncovered_year_and_cross_year_shift_remain_unknown(self):
-        c=TradingCalendar()
+        from market_calendar import DATA
+        c=TradingCalendar(DATA)
         for d in ('2027-02-26','2027-02-27','2028-12-11'):
             self.assertEqual(c.check(d)['state'],'unknown')
         self.assertIsNone(c.shift('2026-12-31',1)['date'])
         self.assertIsNone(c.shift('2026-01-01',-1)['date'])
 
+    from market_calendar import historical_calendar
+    @historical_calendar()
     def test_unknown_automatic_record_date_remains_uncredited(self):
         b=base();b['analysis_through']='2027-12-13';f=b['bonds'][0]['cashflows'][1]
         del f['record_date'];f['record_rule']='previous_trading_day';f['record_rule_source']='issuer rule'

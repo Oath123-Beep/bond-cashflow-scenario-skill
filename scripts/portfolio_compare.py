@@ -8,6 +8,7 @@ from pathlib import Path
 from compare_scenarios import compare
 from entitlement_ledger import cash_input, iso, number, out
 from order_review import quantity_rule
+from controls import check_plan, evidence
 
 ZERO = Decimal("0")
 VERSION = "0.7.1"
@@ -36,7 +37,7 @@ def check_offers(data):
     if len(held) != len(bonds) or set(data["offers"]) - held.keys():
         raise ValueError("债券编号重复或卖券条件与持仓不一致")
     for bid, offer in data["offers"].items():
-        require_keys(offer, {"available_face", "inventory_source", "fee_source", "sale"}, bid)
+        require_keys({k:v for k,v in offer.items() if k not in ("evidence","route")}, {"available_face", "inventory_source", "fee_source", "sale"}, bid)
         sale = offer["sale"]
         require_keys(sale, {"bond_id", "account_id", "market", "trade_date", "settlement_date",
                             "customer_available_date", "ownership_transfer_date", "transfer_timing",
@@ -62,6 +63,7 @@ def make_scenario(plan, data, held):
     quantities = plan["sell_face"]
     if not isinstance(quantities, dict) or not quantities:
         raise ValueError("每个方案至少指定一只出售债券及其面值")
+    check_plan(data,plan)
     sales = []
     for bid, amount in quantities.items():
         if bid not in data["offers"]:
@@ -70,8 +72,9 @@ def make_scenario(plan, data, held):
         face = cash_input(amount, "出售面值")
         if face > Decimal(str(offer["available_face"])):
             raise ValueError(f"{bid} 超出可售面值")
-        if quantity_rule("协商", face, held[bid]) != "符合":
-            raise ValueError(f"{bid} 协商申报面值须为正的1,000元整数倍")
+        route=offer.get('route','协商')
+        if face<=0 or quantity_rule(route,face,held[bid])!='符合':
+            raise ValueError(f'{bid} 不符合{route}常规申报面额，零券尾数另行核对')
         sales.append(dict(offer["sale"], id="sale-" + bid, face=out(face)))
     return {"name": plan["name"], "sales": sales}
 
@@ -155,6 +158,7 @@ def summary(result, base):
         })
     unknown = result["unknowns"]
     return {
+        **({"settlement_review":result["settlement_review"],"calendar_version":result["calendar_version"]} if "settlement_review" in result else {}),
         "coverage": result["coverage_status"], "payment_days": payments,
         "minimum_extra_opening_cash": None if unknown else buffer,
         "payment_limits": limits,
@@ -206,6 +210,7 @@ def analyze(data):
     order = base["same_day_order"]
     orders = ["receipts_first", "requirements_first"] if order == "unknown" else [order]
     return {
+        **({"evidence":evidence(data)} if any("evidence" in o for o in data["offers"].values()) else {}),
         "version": VERSION, "mode": "portfolio_comparison", "as_of": base["as_of"],
         "analysis_through": base["analysis_through"], "account": data["account"],
         "currency": base["currency"], "arrears_policy": base["arrears_policy"],

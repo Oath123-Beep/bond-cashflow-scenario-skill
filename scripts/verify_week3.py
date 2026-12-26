@@ -31,7 +31,7 @@ def run():
         ('week3-redemption-results.json', ['scripts/compare_redemption.py','examples/week3-redemption-cases.json']),
     ]
     for filename,args in commands:
-        p=subprocess.run([sys.executable,'-X','utf8',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
+        p=subprocess.run([sys.executable,'-X','utf8','scripts/legacy_command.py',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
         if p.returncode:
             raise RuntimeError(p.stderr)
         parsed=json.loads(p.stdout)

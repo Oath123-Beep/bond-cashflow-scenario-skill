@@ -7,7 +7,7 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import date
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-from market_calendar import TradingCalendar
+from market_calendar import TradingCalendar, UPDATED
 
 ZERO, CENT, HUNDRED = Decimal('0'), Decimal('0.01'), Decimal('100')
 
@@ -76,6 +76,9 @@ def unique(value, ids, name):
     return value
 
 
+class SettlementReview(ValueError):
+    """交收路径需要核对。"""
+
 def ledger_v3(data, *, include_sale_proceeds=True):
     if data.get('schema_version') != 3:
         raise ValueError('new ledger requires schema_version=3')
@@ -103,6 +106,8 @@ def ledger_v3(data, *, include_sale_proceeds=True):
         raise ValueError('analysis horizon inverted')
     cash = initial = cash_input(data['initial_cash'], 'initial_cash')
     calendar = TradingCalendar()
+    latest = calendar.data['coverage_end'] >= '2027-12-31'
+    paths=[]
     audit, unknowns, pending, rights, inventory, sales_audit = [], [], [], [], [], []
     events, bonds, redemption_windows = {}, {}, []
 
@@ -230,6 +235,15 @@ def ledger_v3(data, *, include_sale_proceeds=True):
             unknowns.append(f'{sid}: last trading date awaits principal registration date')
         market_check(trade, f'{sid}.trade_date', s['trade_date']['status'])
         market_check(transfer, f'{sid}.ownership_transfer_date', s['ownership_transfer_date']['status'])
+        if latest:
+            state = calendar.check(settle)['state'] if settle else 'unknown'
+            if state == 'closed':
+                raise SettlementReview(f'{sid} 交收日 {settle or "未填"} 超出开市日范围，需核对结算路径和交收凭证')
+            observed=all(s[k]['status']=='verified' for k in ('trade_date','settlement_date','customer_available_date','ownership_transfer_date'))
+            paths.append({'sale':sid,'status':'交收日期待核' if state=='unknown' else '日期有来源，待核账户凭证' if observed else '模拟交收',
+                          'session':state,
+                          'calendar':calendar.data['version'],'settlement_date':str(settle) if settle else None,
+                          'available_date':str(available) if available else None})
         if not include_sale_proceeds:
             b['sales'].append({'id': sid, 'face': sold, 'trade': trade,
                                'transfer': transfer, 'timing': timing})
@@ -424,7 +438,7 @@ def ledger_v3(data, *, include_sale_proceeds=True):
                                   'same_day_late_payment': bool(gap and closed == r['due'])})
         if 'priority' in r:
             obligation_output[-1]['priority'] = r['priority']
-    return {'mode': 'ledger_v3', 'schema_version': 3, 'version': '0.2.1',
+    return {**({'settlement_review':paths,'calendar_version':calendar.data['version']} if latest else {}),'mode': 'ledger_v3', 'schema_version': 3, 'version': '0.2.1',
             'status': 'incomplete' if unknowns else 'conditional_calculation',
             'coverage_status': 'indeterminate' if unknowns else ('shortfall' if total_gap else 'covered_in_scenario'),
             'as_of': start.isoformat(), 'analysis_through': end.isoformat(),

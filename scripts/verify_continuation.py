@@ -31,9 +31,10 @@ def tables(a,q):
     for c in a["scenarios"]:
         for plan in c["plans"]:
             name=[c["label"],plan["name"]]
-            fills=plan["orders"][0]
-            overview.append(name+[fills["requested_face"],fills["scenario_filled_face"],fills["net"],
-                                  (fills["cash_available"] or {}).get("date"),plan["first_gap"],plan["sum_due_gaps"],
+            orders=plan["orders"]
+            totals=[format(sum(D(o[k]) for o in orders),".2f") for k in ("requested_face","scenario_filled_face","net")]
+            dates=sorted({o["cash_available"]["date"] for o in orders if o["cash_available"]})
+            overview.append(name+totals+[" / ".join(dates),plan["first_gap"],plan["sum_due_gaps"],
                                   plan["peak_unpaid"],plan["unpaid_at_end"],plan["cash_at_end"],plan["opening_buffer"]])
             for r in plan["cash_path"]:
                 if D(r["due"]) or D(r["all_late_paid_today"]):
@@ -65,6 +66,8 @@ def tables(a,q):
     return {name:csv_text(cols,rows) for name,cols,rows in headers}
 
 
+from market_calendar import historical_calendar
+@historical_calendar()
 def verify(include_quantlib):
     base=load(EX/"week8-portfolio.json"); fx=load(EX/"week8-alm-config.json")
     checked=simulate(base,fx)

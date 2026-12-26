@@ -7,3 +7,10 @@ venv/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Local market review
+local-review*/
+*.xlsx
+逐日核验.csv
+样本统计.json
+相邻日残差.csv

@@ -18,6 +18,11 @@ def run():
     result=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
     (out/'week4-tests.txt').write_text(log.getvalue(),encoding='utf-8')
     if not result.wasSuccessful(): print(log.getvalue()); return 1
+    from market_calendar import historical_calendar
+    with historical_calendar():
+        return archived(out,result)
+
+def archived(out,result):
     cases=json.loads((ROOT/'examples/week4-cases.json').read_text(encoding='utf-8'))
     reviewed=[dict(id=c['id'],note=c['note'],result=review(c['input'])) for c in cases['cases']]
     (out/'week4-results.json').write_text(json.dumps(reviewed,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
@@ -30,17 +35,17 @@ def run():
     old=json.loads((out/'week3-verification.json').read_text(encoding='utf-8'))
     cli=[]
     for c in old['cli_runs']:
-        p=subprocess.run([sys.executable,'-X','utf8',*c['arguments']],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
+        p=subprocess.run([sys.executable,'-X','utf8','scripts/legacy_command.py',*c['arguments']],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
         expected=json.loads((ROOT/c['result_file']).read_text(encoding='utf-8'))
         equal=p.returncode==0 and json.loads(p.stdout)==expected
         if not equal: raise AssertionError(c['arguments'])
         cli.append(dict(arguments=c['arguments'],exit_code=p.returncode,unchanged=True))
-    p=subprocess.run([sys.executable,'-X','utf8','scripts/input_review.py','examples/week4-input.json'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
+    p=subprocess.run([sys.executable,'-X','utf8','scripts/legacy_command.py','scripts/input_review.py','examples/week4-input.json'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
     if p.returncode!=0 or json.loads(p.stdout)!=review(cases['cases'][0]['input']): raise AssertionError('new CLI')
     cli.append(dict(arguments=['scripts/input_review.py','examples/week4-input.json'],exit_code=p.returncode))
     for filename in ('week4-reviewed-input.json','week4-real-evidence.json','week4-record-input.json'):
         args=['scripts/input_review.py','examples/'+filename]
-        p=subprocess.run([sys.executable,'-X','utf8',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
+        p=subprocess.run([sys.executable,'-X','utf8','scripts/legacy_command.py',*args],cwd=ROOT,capture_output=True,text=True,encoding='utf-8')
         expected=review(json.loads((ROOT/'examples'/filename).read_text(encoding='utf-8')))
         if p.returncode!=0 or json.loads(p.stdout)!=expected: raise AssertionError(filename)
         cli.append(dict(arguments=args,exit_code=p.returncode))

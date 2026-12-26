@@ -8,6 +8,7 @@ from pathlib import Path
 from entitlement_ledger import ledger_v3, money, out, iso
 from portfolio_compare import analyze, check_offers, make_scenario, summary
 from order_review import quantity_rule
+from controls import move, fill, require, evidence
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 ZERO = D(0)
@@ -16,8 +17,20 @@ ZERO = D(0)
 def stressed(offer, bond, shock_bp, haircut_pct):
     # Anchor to supplied per-100 dirty quote, not to an invented market yield.
     settle = iso(offer["settlement_date"]["date"],"settle")
-    flows = [(D((iso(p["date"],"payment")-settle).days)/365,D(p["amount_per_100"]))
-             for p in bond["cashflows"] if iso(p["date"],"payment")>settle]
+    # Discount only rights transferred to this buyer. Keep nominal coupons fixed.
+    from market_calendar import TradingCalendar
+    transfer=offer["ownership_transfer_date"]["date"]
+    timing=offer["transfer_timing"]
+    flows=[]
+    for row in bond["cashflows"]:
+        pay=iso(row["date"],"payment")
+        if pay<=settle:
+            continue
+        rec=(TradingCalendar().shift(pay,-1) if row.get("record_rule") else row["record_date"])["date"]
+        if not rec or not transfer or (transfer==rec and timing=="unknown"):
+            raise ValueError("缺少压力定价所需的登记或过户先后信息")
+        if transfer<rec or (transfer==rec and timing=="before_close"):
+            flows.append((D((pay-settle).days)/365,D(row["amount_per_100"])))
     base_y = D("0.02")
     shock_y = base_y+D(shock_bp)/10000
     if not flows or shock_y <= -1 or not ZERO<=D(haircut_pct)<100:
@@ -80,7 +93,30 @@ def replay(inputs, calc):
 
 
 def simulate(fx, config):
-    legacy=analyze(fx)["timing"]["receipts_first"]["plans"]
+    initial_order=fx["base"]["same_day_order"]
+    if initial_order not in ("receipts_first","requirements_first"):
+        raise ValueError("请先为多期压力测试选定一种收付顺序。两种顺序的条件结果见组合入口。")
+    legacy=analyze(fx)["timing"][initial_order]["plans"]
+    if set(config)!={"cases","layout","assumptions"} or not config["cases"]:
+        raise ValueError("请核对 cases、layout、assumptions")
+    allowed={"id","label","shock_bp","haircut_pct","coupon_lag","filled_face","same_day_order","sale_lag","sale_early","coupon_early","fill_total","fill_ratio","fill_by_plan"}
+    for case in config["cases"]:
+        extra=set(case)-allowed
+        if extra or not case.get("id") or not case.get("label"):
+            raise ValueError(f"请核对情景编号和字段 {sorted(extra)}")
+        for attr in ["sale","coupon"]:
+            require(not {attr+"_early",attr+"_lag"}<=case.keys(),"提前与延迟须分成两组")
+        for field in ["sale_lag","sale_early"]:
+            if field in case:iso(case[field],field)
+        for field in ["coupon_lag","coupon_early"]:
+            if field in case:
+                require(isinstance(case[field],dict) and set(case[field])=={"bond","cashflow","available"},"请核对票息字段")
+        if "fill_by_plan" in case:
+            require(isinstance(case["fill_by_plan"],dict) and set(case["fill_by_plan"])=={s["name"] for s in fx["plans"]},"逐方案核对成交量")
+        if "filled_face" in case and (case["filled_face"] is None or isinstance(case["filled_face"],bool)):
+            raise ValueError("filled_face 须为金额，零成交填 0")
+        if case["id"]=="base" and set(case)-{"id","label"}:
+            raise ValueError("base 沿用基础输入，额外情景请另取编号")
     held=check_offers(fx)
     outcomes=[]
     if len(config["cases"]) != len({c["id"] for c in config["cases"]}):
@@ -90,24 +126,29 @@ def simulate(fx, config):
         for spec in fx["plans"]:
             original=make_scenario(spec,fx,held)
             model=deepcopy(fx["base"])
-            model["same_day_order"]=c.get("same_day_order","receipts_first")
+            model["same_day_order"]=c.get("same_day_order",initial_order)
             if model["same_day_order"] not in ("receipts_first","requirements_first") or model["arrears_policy"]!="oldest_first":
                 raise ValueError("日级对照须写明收付先后，欠款先到期先补付")
             bonds={b["id"]:b for b in model["bonds"]}
-            if c.get("coupon_lag"):
-                lag=c["coupon_lag"]
+            allocations=fill(spec,c)
+            if "coupon_lag" in c or "coupon_early" in c:
+                lag=c.get("coupon_lag",c.get("coupon_early"))
+                require(lag["bond"] in bonds,"未找到票息所属债券")
                 b=bonds[lag["bond"]]
-                f=next(x for x in b["cashflows"] if x["id"]==lag["cashflow"])
+                f=next((x for x in b["cashflows"] if x["id"]==lag["cashflow"] and x["kind"]=="coupon"),None)
+                if f is None: raise ValueError("coupon_lag 未定位到票息")
+                move(f["customer_available_date"],lag["available"],"coupon_lag" in c)
                 f["customer_available_date"]={"date":lag["available"],"status":"scenario","source":c["label"]}
             sales=[]
             orders=[]
             for sale in original["sales"]:
                 req=D(sale["face"])
-                face=req if "filled_face" not in c else D(c["filled_face"])
-                if not ZERO<=face<=req or (face and quantity_rule("协商",face,held[sale["bond_id"]])!="符合"):
+                face=allocations[sale["bond_id"]]
+                if not ZERO<=face<=req or (face and quantity_rule(fx["offers"][sale["bond_id"]].get("route","协商"),face,held[sale["bond_id"]])!="符合"):
                     raise ValueError("成交面额超出原指令或不符合本例整数步长")
-                if c.get("sale_lag"):
-                    sale["customer_available_date"]={"date":c["sale_lag"],"status":"scenario","source":c["label"]}
+                if face and ("sale_lag" in c or "sale_early" in c):
+                    revised=move(sale["customer_available_date"],c.get("sale_lag",c.get("sale_early")),"sale_lag" in c)
+                    sale["customer_available_date"]={"date":revised,"status":"scenario","source":c["label"]}
                 if "shock_bp" in c or "haircut_pct" in c:
                     with localcontext() as context:
                         context.prec=36
@@ -161,6 +202,11 @@ def simulate(fx, config):
                                    "obligations":calc["obligations"],"rights":base["entitlements"],
                                    "remaining_positions":base["positions"],"calendar_unverified":base["calendar_unverified"],
                                    "opening_buffer":base["minimum_extra_opening_cash"],"reconciled":True})
+        if any(k in c for k in ("fill_total","fill_ratio","fill_by_plan")):
+            for record in entry["plans"]:
+                record["total_filled_face"]=out(sum(D(x["scenario_filled_face"]) for x in record["orders"]))
+        if any("evidence" in o for o in fx["offers"].values()):
+            entry["evidence"]=evidence(fx)
         outcomes.append(entry)
     return {"version":"0.8.0","mode":"portfolio_multiperiod_alm","unit":"CNY",
             "as_of":fx["base"]["as_of"],"through":fx["base"]["analysis_through"],"layout":config["layout"],
