@@ -1,24 +1,31 @@
 ---
 name: bond-cashflow-scenario
-description: 按固定利率债券条款、登记持仓和付款清单分析资金缺口。可比较两至三只债券的两种指定出售方案，核对本息归属、按期付款和补付，或反推单笔出售的最低全价与临界收益率，复核应计天数与 QuantLib 定价。
+description: 用中文描述固定利率债券持仓和付款需求，核对日期、报价、交易费用与资金成本。可求按期付款的最低出售面额、按总面额枚举出售组合、比较逐档净款与期末资产，核对本息归属、按期付款和补付，或反推单笔出售的最低全价与临界收益率，复核应计天数与 QuantLib 定价。
 ---
 
 # 固定利率债券分期现金分析
 
-第九周 v0.9.4　2026 年 12 月 26 日
+第十周 v1.4.1　2026 年 12 月 26 日
 
 分析新数据时，先核对券码、日期与单位。第四周旧字段仅供回放。把收盘全价、模型估值和模拟卖价分别列示，并注明日期。 [数据来源与复算方法](references/inputs.md)
 
+运行 `python scripts/readiness.py` 查看[委托日期、部分成交与资金成本](examples/results/readiness.json)。若买量不足，先计算付款日缺口，再比较预留现金、借款或增加出售量。
+
 交易日和过户日按交易所日历核对，交收日另查结算路径。客户能用钱的日期单独输入。2028年的顺延日期按情景列示。表格中保留零成交与缺报的差别。
 
+问“最少卖多少”时，使用 `scripts/request_cash.py`，提供组合文件与 `--policy` 买盘文件。先展示假设，用户确认后再加 `--confirm`。报告最低面额、各券分配和净回款。无解时列出最低增补额和首次短缺日。问“合计卖出4000元”时保持总额不变，只比较分配。受买量或日期限制的方案逐条说明原因，保留其余方案。
 
-核对个券全价时，先按代码确认文件和日期。成交量为零时保留全价，量额缺报单列，倒算净价与观察值分开。 [核验说明与命令](references/current.md)
 
-核对卖券价格时先查来源。拆单时按方案汇总成交面额，再查每笔到账和剩余本息。[成交核对与复算](references/order-checks.md)
+先确认支出截止时间、可用现金、可售面额、报价和资金到账顺序。报告首缺日、首笔缺口、全程最低增补额、补清日和期末欠款。每个数字注明所用报价。资料不足时先列已知现金和缺少的条件。
 
-询问应计差异时，先看交收日和观察日，再列计息起点、天数、每百元应计、净价与全价。用[日期对照](references/week9.md)核对两个周五和一个周二。
+- 比较价格与付款边界，用 `python scripts/reconcile.py`。甲卖二期，乙卖一期。原全价下乙差15.20元，两档买价下差19.20元。[条件与公式](references/final.md)
+- 按总面额枚举，运行 `python scripts/decision.py --portfolio examples/updated-portfolio.json --policy examples/market-cost.json --total 4000`。先读 excluded，再读 plans。全部超出买量时列出原因，回到持有情景。
+- 使用中文输入时，按[句式和参数](references/application.md)先预览后确认。只在用户选择课程案例时载入示例持仓。使用两档报价时加 --policy。优先采用已核对的组合和付款表。
+- 核对日行情时读取[全价、量额与日期](references/current.md)。实际回报、模拟报价和历史收盘价分栏记录。2027年交易日按休市通知复核，2028年按假设处理。
 
-本周复算用 `python -X utf8 scripts/verify_week9.py`。[三日对照](examples/results/week9-dates.json)列出应计天数和模型值。核对历史表时，记录观察日期、字段位置、成交量、成交额和模型差异。
+询问应计差异时，先看交收日和观察日，再列计息起点、天数、每百元应计、净价与全价。用[日期对照](references/week9.md)核对两个周五和一个周二。询问哪种卖券方案能按期支付时，先报首缺日和金额，再解释哪期票息改变了结果。两笔金额同时变化时，按[两券案例](references/week10.md)重算每个时点。
+
+本周复算用 `python -X utf8 scripts/verify_week10.py`。运行 `python -X utf8 scripts/week10.py` 查看[付款结果](examples/results/week10-decision.json)。加 `--pricing` 查看[两券定价](examples/results/week10-pricing.json)。
 
 ## 多期到账与单券核对
 
@@ -44,7 +51,7 @@ description: 按固定利率债券条款、登记持仓和付款清单分析资�
 
 ## 一笔出售能否支持付款
 
-1. 用户给出指定出售方案时，先确定付款日、账户、券码、申报方式与面额。读取[订单示例](examples/week6-order.json)和[数量与费用口径](references/week6-order.md)。本周规则用于上交所GK25DDH2。记录申报时的账户可售余额及快照后的新增占用。
+1. 用户给出指定出售方案时，先确定付款日、账户、券码、申报方式与面额。读取[订单示例](examples/week6-order.json)和[数量与费用口径](references/week6-order.md)。第六周规则用于上交所GK25DDH2。记录申报时的账户可售余额及快照后的新增占用。
 2. 将拟申报面值填入 `order.requested_face`，成交或假设成交面值填入 `review_input.ledger_input.sales[0].face`。有回报时同步核对原始数量、账户、方向及交收日。未成交填 `execution=unfilled`、成交面值填0。分析假设交易选 `scenario`。对方只接部分数量时保留原申报量。
 3. 在项目根目录运行 `python scripts/input_review.py INPUT.json`，其中 `order_version` 为1。从 `quantity_check`、`available_face` 和 `pending_checks` 查申报数量、可售余额及待核事项，另列费用依据。原单不合规时沿用无出售账本，另拟数量时单列情景。
 4. 对付款人报告付款日前可用净款、到期缺口、期末未付及登记面值。区分指令通过、成交证据和资金到账。若仅知同日收付，列出两种先后顺序。若费用未知，采用报告中给出的同日费用上限及其假设。
@@ -97,3 +104,5 @@ python scripts/input_review.py INPUT.json
 ## 复核
 
 用 `python scripts/verify_week8.py` 核对组合现金账、分券权益和付款边界。用 `python scripts/verify_week7.py` 复核收益率边界，用 `python scripts/verify_week6.py` 复算前六周。详见[核验记录](VALIDATION.md)、[个券条款](references/bond-case-gk25ddh2.md)及[十周计划](ROADMAP.md)。
+
+要核对期初现金或两券的相对折让，按[扩展检验](extension/README.md)确定单位。逐券计费，分档成交的同一只券只收一次固定费用。报告排序变化时，同时列出两种方案各自的资金缺口。

@@ -1,6 +1,6 @@
 {
-  "release": "0.9.4",
-  "previous": "0.8.0",
+  "release": "1.4.1",
+  "previous": "0.9.4",
   "date": "2026-12-26",
   "modules": {
     "week8_portfolio": "0.7.1",
