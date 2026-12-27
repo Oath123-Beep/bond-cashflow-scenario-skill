@@ -18,6 +18,7 @@ def review():
                 'next_record_derived':cal.shift(newday,-1)['date'],'next_2028':cal.check('2028-07-31')['state']}
 def book():
     data=json.loads((EX/'week8-portfolio.json').read_text(encoding='utf8'))
+    data['base']['case_note']='2026年10月27日收盘建仓情景。二期首次登记与2027年交易日事后核对，成交和客户可用时间均为模拟。'
     record=review()
     for b in data['base']['bonds']:
         for r in b['cashflows']:
@@ -37,4 +38,3 @@ def book():
     return data
 if __name__=='__main__':
     print(json.dumps(review(),ensure_ascii=False,indent=2))
-

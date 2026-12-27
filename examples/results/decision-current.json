@@ -1,0 +1,950 @@
+{
+  "notice": {
+    "source": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-12-03/244356_20261203_MENN.pdf",
+    "published": "2026-12-03",
+    "record": "2026-12-10",
+    "interest_day": "2026-12-11",
+    "per_1000_before_tax": "18.50",
+    "customer_time": "待核实",
+    "calendar": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml",
+    "next_payment_derived": "2027-12-13",
+    "next_record_derived": "2027-12-10",
+    "next_2028": "unknown"
+  },
+  "inputs": "模拟持仓与两档买价，R007按观察日固定，2027交易日按公告复核",
+  "rule": "最低增补升序，同额按扣资金成本后净资产降序、合计成本升序",
+  "plans": [
+    {
+      "name": "组合1",
+      "trades": {
+        "GK25DDH2-244356.SH": {
+          "source": "模拟二期盘口",
+          "mid": "98.00",
+          "bid": "97.95",
+          "face": "4000.00",
+          "vwap": "97.9",
+          "gross": "3916.00",
+          "reference": "3920.00",
+          "spread": "2.00",
+          "depth": "2.00"
+        }
+      },
+      "spread": "2.00",
+      "depth": "2.00",
+      "fees": "20.00",
+      "net": "3896.00",
+      "reference_gross": "3920.00",
+      "cost": "24.00",
+      "scope": "含买卖价差和逐档折让",
+      "first_gap": null,
+      "buffer": "0.00",
+      "prior_buffer": "0.00",
+      "funding": {
+        "interest": "0.00",
+        "intraday_fee": "0.00",
+        "intraday_days": 0,
+        "additional_yuan_days": "0.00",
+        "area": "0.00",
+        "annual_pct": "1.3886",
+        "day_basis": 365
+      },
+      "net_assets": "146197.46",
+      "after_financing": "146197.46",
+      "events": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2026",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "4350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "key": "due/need-1",
+          "change": "-3000.00",
+          "gap": "0.00",
+          "cash": "1350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/sale-GK25DDH2-244356.SH",
+          "change": "3896.00",
+          "gap": "0.00",
+          "cash": "5246.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "due/need-2",
+          "change": "-5000.00",
+          "gap": "0.00",
+          "cash": "246.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-07-30",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/coupon-2027",
+          "change": "940.00",
+          "gap": "0.00",
+          "cash": "1186.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-08-02",
+          "time": null,
+          "key": "due/need-3",
+          "change": "-1150.00",
+          "gap": "0.00",
+          "cash": "36.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-13",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2027",
+          "change": "1776.00",
+          "gap": "0.00",
+          "cash": "1812.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-15",
+          "time": null,
+          "key": "due/need-4",
+          "change": "-1800.00",
+          "gap": "0.00",
+          "cash": "12.00",
+          "unpaid": "0.00"
+        }
+      ],
+      "calendar_unverified": true,
+      "unchecked_dates": [
+        "2028-07-28",
+        "2028-12-08"
+      ],
+      "settlement_review": [
+        {
+          "sale": "sale-GK25DDH2-244356.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        }
+      ],
+      "calendar_version": "SSE-2026-2027-20261223",
+      "closing_cash": "12.00",
+      "outstanding": "0.00",
+      "valuation": {
+        "status": "按剩余权益估值",
+        "pv_by_bond": {
+          "GK25DDH1-243450.SH": "50311.03",
+          "GK25DDH2-244356.SH": "95874.43"
+        },
+        "pv": "146185.46",
+        "modified_duration": "0.849387",
+        "dv01": "12.416806",
+        "net_assets": "146197.46"
+      },
+      "sell": {
+        "GK25DDH2-244356.SH": "4000"
+      }
+    },
+    {
+      "name": "组合2",
+      "trades": {
+        "GK25DDH1-243450.SH": {
+          "source": "模拟一期盘口",
+          "mid": "98.50",
+          "bid": "98.45",
+          "face": "1000.00",
+          "vwap": "98.45",
+          "gross": "984.50",
+          "reference": "985.00",
+          "spread": "0.50",
+          "depth": "0.00"
+        },
+        "GK25DDH2-244356.SH": {
+          "source": "模拟二期盘口",
+          "mid": "98.00",
+          "bid": "97.95",
+          "face": "3000.00",
+          "vwap": "97.916666666666666666666666666667",
+          "gross": "2937.50",
+          "reference": "2940.00",
+          "spread": "1.50",
+          "depth": "1.00"
+        }
+      },
+      "spread": "2.00",
+      "depth": "1.00",
+      "fees": "40.00",
+      "net": "3882.00",
+      "reference_gross": "3925.00",
+      "cost": "43.00",
+      "scope": "含买卖价差和逐档折让",
+      "first_gap": "2027-12-15",
+      "buffer": "2.30",
+      "prior_buffer": "0.00",
+      "funding": {
+        "interest": "0.00",
+        "intraday_fee": "0.00",
+        "intraday_days": 0,
+        "additional_yuan_days": "0.00",
+        "area": "0.00",
+        "annual_pct": "1.3886",
+        "day_basis": 365
+      },
+      "net_assets": "146175.63",
+      "after_financing": "146175.63",
+      "events": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2026",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "4350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "key": "due/need-1",
+          "change": "-3000.00",
+          "gap": "0.00",
+          "cash": "1350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/sale-GK25DDH1-243450.SH",
+          "change": "964.50",
+          "gap": "0.00",
+          "cash": "2314.50",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/sale-GK25DDH2-244356.SH",
+          "change": "2917.50",
+          "gap": "0.00",
+          "cash": "5232.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "due/need-2",
+          "change": "-5000.00",
+          "gap": "0.00",
+          "cash": "232.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-07-30",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/coupon-2027",
+          "change": "921.20",
+          "gap": "0.00",
+          "cash": "1153.20",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-08-02",
+          "time": null,
+          "key": "due/need-3",
+          "change": "-1150.00",
+          "gap": "0.00",
+          "cash": "3.20",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-13",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2027",
+          "change": "1794.50",
+          "gap": "0.00",
+          "cash": "1797.70",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-15",
+          "time": null,
+          "key": "due/need-4",
+          "change": "-1800.00",
+          "gap": "2.30",
+          "cash": "0.00",
+          "unpaid": "2.30"
+        }
+      ],
+      "calendar_unverified": true,
+      "unchecked_dates": [
+        "2028-07-28",
+        "2028-12-08"
+      ],
+      "settlement_review": [
+        {
+          "sale": "sale-GK25DDH1-243450.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        },
+        {
+          "sale": "sale-GK25DDH2-244356.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        }
+      ],
+      "calendar_version": "SSE-2026-2027-20261223",
+      "closing_cash": "0.00",
+      "outstanding": "2.30",
+      "valuation": {
+        "status": "按剩余权益估值",
+        "pv_by_bond": {
+          "GK25DDH1-243450.SH": "49304.81",
+          "GK25DDH2-244356.SH": "96873.12"
+        },
+        "pv": "146177.93",
+        "modified_duration": "0.851840",
+        "dv01": "12.452020",
+        "net_assets": "146175.63"
+      },
+      "sell": {
+        "GK25DDH1-243450.SH": "1000",
+        "GK25DDH2-244356.SH": "3000"
+      }
+    },
+    {
+      "name": "组合3",
+      "trades": {
+        "GK25DDH1-243450.SH": {
+          "source": "模拟一期盘口",
+          "mid": "98.50",
+          "bid": "98.45",
+          "face": "2000.00",
+          "vwap": "98.45",
+          "gross": "1969.00",
+          "reference": "1970.00",
+          "spread": "1.00",
+          "depth": "0.00"
+        },
+        "GK25DDH2-244356.SH": {
+          "source": "模拟二期盘口",
+          "mid": "98.00",
+          "bid": "97.95",
+          "face": "2000.00",
+          "vwap": "97.95",
+          "gross": "1959.00",
+          "reference": "1960.00",
+          "spread": "1.00",
+          "depth": "0.00"
+        }
+      },
+      "spread": "2.00",
+      "depth": "0.00",
+      "fees": "40.00",
+      "net": "3888.00",
+      "reference_gross": "3930.00",
+      "cost": "42.05",
+      "scope": "含买卖价差和逐档折让",
+      "first_gap": "2027-08-02",
+      "buffer": "9.60",
+      "prior_buffer": "7.60",
+      "funding": {
+        "interest": "0.05",
+        "intraday_fee": "0.00",
+        "intraday_days": 0,
+        "additional_yuan_days": "0.00",
+        "area": "1276.80",
+        "annual_pct": "1.3886",
+        "day_basis": 365
+      },
+      "net_assets": "146173.80",
+      "after_financing": "146173.75",
+      "events": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2026",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "4350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "key": "due/need-1",
+          "change": "-3000.00",
+          "gap": "0.00",
+          "cash": "1350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/sale-GK25DDH1-243450.SH",
+          "change": "1949.00",
+          "gap": "0.00",
+          "cash": "3299.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/sale-GK25DDH2-244356.SH",
+          "change": "1939.00",
+          "gap": "0.00",
+          "cash": "5238.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "due/need-2",
+          "change": "-5000.00",
+          "gap": "0.00",
+          "cash": "238.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-07-30",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/coupon-2027",
+          "change": "902.40",
+          "gap": "0.00",
+          "cash": "1140.40",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-08-02",
+          "time": null,
+          "key": "due/need-3",
+          "change": "-1150.00",
+          "gap": "9.60",
+          "cash": "0.00",
+          "unpaid": "9.60"
+        },
+        {
+          "date": "2027-12-13",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2027",
+          "change": "1813.00",
+          "gap": "0.00",
+          "cash": "1803.40",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-15",
+          "time": null,
+          "key": "due/need-4",
+          "change": "-1800.00",
+          "gap": "0.00",
+          "cash": "3.40",
+          "unpaid": "0.00"
+        }
+      ],
+      "calendar_unverified": true,
+      "unchecked_dates": [
+        "2028-07-28",
+        "2028-12-08"
+      ],
+      "settlement_review": [
+        {
+          "sale": "sale-GK25DDH1-243450.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        },
+        {
+          "sale": "sale-GK25DDH2-244356.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        }
+      ],
+      "calendar_version": "SSE-2026-2027-20261223",
+      "closing_cash": "3.40",
+      "outstanding": "0.00",
+      "valuation": {
+        "status": "按剩余权益估值",
+        "pv_by_bond": {
+          "GK25DDH1-243450.SH": "48298.59",
+          "GK25DDH2-244356.SH": "97871.81"
+        },
+        "pv": "146170.40",
+        "modified_duration": "0.854293",
+        "dv01": "12.487234",
+        "net_assets": "146173.80"
+      },
+      "sell": {
+        "GK25DDH1-243450.SH": "2000",
+        "GK25DDH2-244356.SH": "2000"
+      }
+    },
+    {
+      "name": "组合5",
+      "trades": {
+        "GK25DDH1-243450.SH": {
+          "source": "模拟一期盘口",
+          "mid": "98.50",
+          "bid": "98.45",
+          "face": "4000.00",
+          "vwap": "98.4",
+          "gross": "3936.00",
+          "reference": "3940.00",
+          "spread": "2.00",
+          "depth": "2.00"
+        }
+      },
+      "spread": "2.00",
+      "depth": "2.00",
+      "fees": "20.00",
+      "net": "3916.00",
+      "reference_gross": "3940.00",
+      "cost": "24.10",
+      "scope": "含买卖价差和逐档折让",
+      "first_gap": "2027-08-02",
+      "buffer": "19.20",
+      "prior_buffer": "15.20",
+      "funding": {
+        "interest": "0.10",
+        "intraday_fee": "0.00",
+        "intraday_days": 0,
+        "additional_yuan_days": "0.00",
+        "area": "2553.60",
+        "annual_pct": "1.3886",
+        "day_basis": 365
+      },
+      "net_assets": "146186.14",
+      "after_financing": "146186.04",
+      "events": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2026",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "4350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "key": "due/need-1",
+          "change": "-3000.00",
+          "gap": "0.00",
+          "cash": "1350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/sale-GK25DDH1-243450.SH",
+          "change": "3916.00",
+          "gap": "0.00",
+          "cash": "5266.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "due/need-2",
+          "change": "-5000.00",
+          "gap": "0.00",
+          "cash": "266.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-07-30",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/coupon-2027",
+          "change": "864.80",
+          "gap": "0.00",
+          "cash": "1130.80",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-08-02",
+          "time": null,
+          "key": "due/need-3",
+          "change": "-1150.00",
+          "gap": "19.20",
+          "cash": "0.00",
+          "unpaid": "19.20"
+        },
+        {
+          "date": "2027-12-13",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2027",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "1830.80",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-15",
+          "time": null,
+          "key": "due/need-4",
+          "change": "-1800.00",
+          "gap": "0.00",
+          "cash": "30.80",
+          "unpaid": "0.00"
+        }
+      ],
+      "calendar_unverified": true,
+      "unchecked_dates": [
+        "2028-07-28",
+        "2028-12-08"
+      ],
+      "settlement_review": [
+        {
+          "sale": "sale-GK25DDH1-243450.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        }
+      ],
+      "calendar_version": "SSE-2026-2027-20261223",
+      "closing_cash": "30.80",
+      "outstanding": "0.00",
+      "valuation": {
+        "status": "按剩余权益估值",
+        "pv_by_bond": {
+          "GK25DDH1-243450.SH": "46286.15",
+          "GK25DDH2-244356.SH": "99869.19"
+        },
+        "pv": "146155.34",
+        "modified_duration": "0.859200",
+        "dv01": "12.557662",
+        "net_assets": "146186.14"
+      },
+      "sell": {
+        "GK25DDH1-243450.SH": "4000"
+      }
+    },
+    {
+      "name": "组合4",
+      "trades": {
+        "GK25DDH1-243450.SH": {
+          "source": "模拟一期盘口",
+          "mid": "98.50",
+          "bid": "98.45",
+          "face": "3000.00",
+          "vwap": "98.416666666666666666666666666667",
+          "gross": "2952.50",
+          "reference": "2955.00",
+          "spread": "1.50",
+          "depth": "1.00"
+        },
+        "GK25DDH2-244356.SH": {
+          "source": "模拟二期盘口",
+          "mid": "98.00",
+          "bid": "97.95",
+          "face": "1000.00",
+          "vwap": "97.95",
+          "gross": "979.50",
+          "reference": "980.00",
+          "spread": "0.50",
+          "depth": "0.00"
+        }
+      },
+      "spread": "2.00",
+      "depth": "1.00",
+      "fees": "40.00",
+      "net": "3892.00",
+      "reference_gross": "3935.00",
+      "cost": "43.12",
+      "scope": "含买卖价差和逐档折让",
+      "first_gap": "2027-08-02",
+      "buffer": "24.40",
+      "prior_buffer": "21.40",
+      "funding": {
+        "interest": "0.12",
+        "intraday_fee": "0.00",
+        "intraday_days": 0,
+        "additional_yuan_days": "0.00",
+        "area": "3245.20",
+        "annual_pct": "1.3886",
+        "day_basis": 365
+      },
+      "net_assets": "146169.97",
+      "after_financing": "146169.85",
+      "events": [
+        {
+          "date": "2026-12-11",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2026",
+          "change": "1850.00",
+          "gap": "0.00",
+          "cash": "4350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": null,
+          "key": "due/need-1",
+          "change": "-3000.00",
+          "gap": "0.00",
+          "cash": "1350.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/sale-GK25DDH1-243450.SH",
+          "change": "2932.50",
+          "gap": "0.00",
+          "cash": "4282.50",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/sale-GK25DDH2-244356.SH",
+          "change": "959.50",
+          "gap": "0.00",
+          "cash": "5242.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": null,
+          "key": "due/need-2",
+          "change": "-5000.00",
+          "gap": "0.00",
+          "cash": "242.00",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-07-30",
+          "time": null,
+          "key": "GK25DDH1-243450.SH/coupon-2027",
+          "change": "883.60",
+          "gap": "0.00",
+          "cash": "1125.60",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-08-02",
+          "time": null,
+          "key": "due/need-3",
+          "change": "-1150.00",
+          "gap": "24.40",
+          "cash": "0.00",
+          "unpaid": "24.40"
+        },
+        {
+          "date": "2027-12-13",
+          "time": null,
+          "key": "GK25DDH2-244356.SH/coupon-2027",
+          "change": "1831.50",
+          "gap": "0.00",
+          "cash": "1807.10",
+          "unpaid": "0.00"
+        },
+        {
+          "date": "2027-12-15",
+          "time": null,
+          "key": "due/need-4",
+          "change": "-1800.00",
+          "gap": "0.00",
+          "cash": "7.10",
+          "unpaid": "0.00"
+        }
+      ],
+      "calendar_unverified": true,
+      "unchecked_dates": [
+        "2028-07-28",
+        "2028-12-08"
+      ],
+      "settlement_review": [
+        {
+          "sale": "sale-GK25DDH1-243450.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        },
+        {
+          "sale": "sale-GK25DDH2-244356.SH",
+          "status": "模拟交收",
+          "session": "scheduled_open",
+          "calendar": "SSE-2026-2027-20261223",
+          "settlement_date": "2027-02-26",
+          "available_date": "2027-02-26"
+        }
+      ],
+      "calendar_version": "SSE-2026-2027-20261223",
+      "closing_cash": "7.10",
+      "outstanding": "0.00",
+      "valuation": {
+        "status": "按剩余权益估值",
+        "pv_by_bond": {
+          "GK25DDH1-243450.SH": "47292.37",
+          "GK25DDH2-244356.SH": "98870.50"
+        },
+        "pv": "146162.87",
+        "modified_duration": "0.856746",
+        "dv01": "12.522448",
+        "net_assets": "146169.97"
+      },
+      "sell": {
+        "GK25DDH1-243450.SH": "3000",
+        "GK25DDH2-244356.SH": "1000"
+      }
+    }
+  ],
+  "paths": {
+    "原全价": [
+      {
+        "name": "甲·卖二期",
+        "first_gap": null,
+        "buffer": "0.00",
+        "net": "3900.00"
+      },
+      {
+        "name": "乙·卖一期",
+        "first_gap": "2027-08-02",
+        "buffer": "15.20",
+        "net": "3920.00"
+      }
+    ],
+    "两档报价": [
+      {
+        "name": "甲·卖二期",
+        "first_gap": null,
+        "buffer": "0.00",
+        "net": "3896.00"
+      },
+      {
+        "name": "乙·卖一期",
+        "first_gap": "2027-08-02",
+        "buffer": "19.20",
+        "net": "3916.00"
+      }
+    ],
+    "费用4.80元": [
+      {
+        "name": "甲·卖二期",
+        "first_gap": null,
+        "buffer": "0.00",
+        "net": "3915.20"
+      },
+      {
+        "name": "乙·卖一期",
+        "first_gap": null,
+        "buffer": "0.00",
+        "net": "3935.20"
+      }
+    ]
+  },
+  "shocks_by_bond_1_and_2_bp": [
+    [
+      0,
+      0,
+      "甲·卖二期",
+      "3900.00",
+      "0.00",
+      null
+    ],
+    [
+      0,
+      0,
+      "乙·卖一期",
+      "3920.00",
+      "15.20",
+      "2027-08-02"
+    ],
+    [
+      50,
+      0,
+      "甲·卖二期",
+      "3900.00",
+      "0.00",
+      null
+    ],
+    [
+      50,
+      0,
+      "乙·卖一期",
+      "3892.95",
+      "42.25",
+      "2027-08-02"
+    ],
+    [
+      0,
+      50,
+      "甲·卖二期",
+      "3866.15",
+      "17.85",
+      "2027-12-15"
+    ],
+    [
+      0,
+      50,
+      "乙·卖一期",
+      "3920.00",
+      "15.20",
+      "2027-08-02"
+    ],
+    [
+      50,
+      50,
+      "甲·卖二期",
+      "3866.15",
+      "17.85",
+      "2027-12-15"
+    ],
+    [
+      50,
+      50,
+      "乙·卖一期",
+      "3892.95",
+      "42.25",
+      "2027-08-02"
+    ],
+    [
+      -50,
+      50,
+      "甲·卖二期",
+      "3866.15",
+      "17.85",
+      "2027-12-15"
+    ],
+    [
+      -50,
+      50,
+      "乙·卖一期",
+      "3947.37",
+      "0.00",
+      null
+    ]
+  ],
+  "same_issuer_late_7_days": [
+    "1760.00",
+    "1815.20"
+  ]
+}

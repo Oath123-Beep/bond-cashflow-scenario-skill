@@ -1,0 +1,51 @@
+{
+  "issuer": "国能大渡河流域水电开发有限公司",
+  "status": "发行条款取自公告。登记日按条款推导，2027、2028 年只作周末顺延，支付与客户到账另行核验。",
+  "sources": {
+    "一期发行结果": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-07-30/243450_20250730_1M6R.pdf#page=1",
+    "一期发行公告": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-07-28/243450_20250728_HTOK.pdf#page=5",
+    "公司债券受托管理事务报告（2025年度）": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-06-25/243450_20260625_OPPL.pdf#page=16",
+    "issuance": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2025-12-08/244356_20251208_898I.pdf#page=5",
+    "annual_report": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-04-30/243450_20260430_JCVN.pdf#page=14",
+    "trustee_report": "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-06-25/244356_20260625_59I1.pdf#page=16",
+    "calendar": "https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml",
+    "QuantLib": "https://www.quantlib.org/download.shtml",
+    "verified": "2026-12-16"
+  },
+  "bonds": [
+    {
+      "code": "243450.SH",
+      "issue": "2025-07-30",
+      "nominal": [
+        "2026-07-30",
+        "2027-07-30",
+        "2028-07-30"
+      ],
+      "payments": [
+        "2026-07-30",
+        "2027-07-30",
+        "2028-07-31"
+      ],
+      "coupon": "1.88",
+      "record": "2027-07-29",
+      "target": "2027-07-30"
+    },
+    {
+      "code": "244356.SH",
+      "issue": "2025-12-11",
+      "nominal": [
+        "2026-12-11",
+        "2027-12-11",
+        "2028-12-11"
+      ],
+      "payments": [
+        "2026-12-11",
+        "2027-12-13",
+        "2028-12-11"
+      ],
+      "coupon": "1.85",
+      "record": "2026-12-10",
+      "target": "2026-12-11"
+    }
+  ]
+}

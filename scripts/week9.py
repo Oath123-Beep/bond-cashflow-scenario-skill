@@ -34,7 +34,7 @@ def run(book=None):
                          A=f(a*unit),B=f(b*unit),discriminates=a!=b,model=row['metrics']))
     check([r['A_days'] for r in rows]==[317,321,324] and [r['B_days'] for r in rows]==[319,321,326],'日历')
     check(rows[1]['model']==old['samples'][0]['metrics'],'共同观察日')
-    report=dict(code='244356.SH',release='0.9.4',module_version='0.9.0',old_cases=6,distinct_cases=8,
+    report=dict(code='244356.SH',release='1.4.1',module_version='0.9.0',old_cases=6,distinct_cases=8,
                 basis='每百元，2% 年复利，NoLeap。A 含观察日，B 截至下一交易日前一日。',dates=rows)
     if book:
         from wind_review import audit

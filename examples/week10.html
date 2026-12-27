@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卖券多收20元，为什么反而晚付款？</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vh 5vw;background:#f4f5f0;color:#173849;font:16px/1.65 "Microsoft YaHei",system-ui;max-width:1190px;font-variant-numeric:tabular-nums}
+header{border-top:5px solid #164253;padding-top:16px;letter-spacing:.12em;font-size:14px}h1{font-size:clamp(25px,4vw,42px);margin:13px 0;line-height:1.25}h2{font-size:21px;margin:10px 0}p{margin:10px 0}section,.row{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0}article{background:white;flex:1 1 280px;border-top:4px solid #087669;padding:14px 22px}article+article{border-color:#b56b28}
+input,button{font:inherit;color:inherit;border:1px solid #98abb0;background:#fff;border-radius:5px;padding:6px 12px}button{cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{background:#184456;color:white}input{width:140px;margin:0 0 0 8px}nav{display:flex;gap:8px;flex-wrap:wrap}strong{display:block;font-size:26px;color:#087669}article+article strong{color:#a15517}output{display:block;background:#14384b;color:white;padding:14px 18px;font-size:19px}small,footer{color:#456070;font-size:14px}details{margin-top:12px;padding:12px 0;border-top:1px solid #bac9ca}summary{cursor:pointer;font-weight:bold}table{width:100%;font-size:15px;text-align:right;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #c7d4d5}td:first-child,th:first-child{text-align:left}
+</style><main>
+<header>固定收益研究　/　分期资金缺口　　10 · 10</header>
+<h1>卖券多收20元，为什么反而晚付款？</h1>
+<p>两种方案都卖出4,000元面值。乙多收20元，却少收75.20元的7月票息。调整最后两笔付款，看看哪种方案能准时付清。</p>
+<nav id="cases"></nav>
+<div class="row"><label>8月2日付款（元）<input id="x" type="number" value="1150" min="0" max="99999999" step=".01"></label><label>12月15日付款（元）<input id="y" type="number" value="1800" min="0" max="99999999" step=".01"></label></div>
+<output id="status" aria-live="polite"></output>
+<section><article><small>甲　卖出二期 · 保留7月票息</small><h2>250 ＋ 940 ＝ 1,190 元</h2>12月再收 1,776 元，合计 2,966 元<strong id="a"></strong><p id="aa"></p></article>
+<article><small>乙　卖出一期 · 保留12月票息</small><h2>270 ＋ 864.80 ＝ 1,134.80 元</h2>12月再收 1,850 元，合计 2,984.80 元<strong id="b"></strong><p id="bb"></p></article></section>
+<details open><summary>哪一天决定需要补多少钱？</summary>
+<p>期初现金2,500元，2026年12月收到二期票息1,850元后支付3,000元。假设2027年2月26日先收到卖券净款3,900元或3,920元，再支付5,000元。此后只需比较8月余额和全年余额。两者中最大的短缺，就是使全部付款准时所需增补的期初现金。</p>
+<p>基准案例中，乙8月2日欠15.20元，到12月13日票息可用时补清，相隔133天。乙年末余34.80元，仍比甲多18.80元。</p></details>
+<details><summary>压力情景 · 固定原付款 1,150 元和 1,800 元</summary>
+<table><tr><th>情景</th><th>甲需增补（元）</th><th>乙需增补（元）</th></tr><tr><td>原全价</td><td>0.00</td><td>15.20</td></tr><tr><td>收益率上升50个基点</td><td>17.85</td><td>42.25</td></tr><tr><td>全价折让5%</td><td>180.00</td><td>212.20</td></tr><tr><td>两项叠加</td><td>212.16</td><td>237.90</td></tr><tr><td>卖券款延至3月1日</td><td>3,650.00</td><td>3,650.00</td></tr></table></details>
+<details><summary>两只债券的条款与定价</summary><p>一期 243450.SH 年息1.88%，名义付息日7月30日。二期 244356.SH 年息1.85%，名义付息日12月11日。两券由同一家公司发行，付息月份错开，信用风险仍集中。</p>
+<p>2026年10月27日按2%年复利和ACT/365F折现，每百元一期全价100.239235元、二期101.305626元。2028年一期末笔款项按7月31日支付，顺延不加息。未来卖出全价另设为一期98.50元、二期98元，每笔费用20元。</p></details>
+<footer>课程案例 · 持仓、支出、成交与资金可用时间均为模拟。未来支付日按周末顺延。资料与复算见项目说明书第十三部分。</footer></main>
+<script>
+const el=id=>document.getElementById(id), fmt=c=>(c/100).toFixed(2);
+const cases=[[1150,1800],[1100,1850],[1150,1820],[1100,1870]];
+function calculate(x,y,aug,total){
+ const late=Math.max(0,x-aug),end=total-x-y;
+ return [Math.max(late,-end,0),late,end]
+}
+function show(){
+ let x=el('x'),y=el('y'),ok=[x,y].every(e=>e.value!==''&&e.validity.valid);
+ let u=Math.round(x.valueAsNumber*100),v=Math.round(y.valueAsNumber*100);
+ [...el('cases').children].forEach((b,i)=>b.setAttribute('aria-pressed',ok&&u===cases[i][0]*100&&v===cases[i][1]*100));
+ if(!ok){el('status').textContent='请填写非负金额，最多两位小数，上限为99,999,999元。';for(let s of ['a','aa','b','bb'])el(s).textContent='';return}
+ function render(id,r){
+  let [need,late,end]=r;
+  el(id).textContent=need?'需增补 '+fmt(need)+' 元':'全部准时';
+  el(id+id).textContent=(late?'8月欠 '+fmt(late)+' 元':'8月准时')+'，'+(end<0?'期末仍欠 '+fmt(-end):'期末余 '+fmt(end))+' 元。';
+  return !need
+ }
+ const a=render('a',calculate(u,v,119000,296600)),b=render('b',calculate(u,v,113480,298480));
+ el('status').textContent=(a?(b?'两种方案都能准时付款':'只有甲能准时付款'):(b?'只有乙能准时付款':'两种方案都需增补资金'))+'　｜　两笔共 '+fmt(u+v)+' 元';
+}
+cases.forEach(([x,y],i)=>{let b=document.createElement('button');b.textContent=(i?'对照 '+i:'基准')+'　'+x+' / '+y;b.onclick=()=>{el('x').value=x;el('y').value=y;show()};el('cases').append(b)});
+el('x').oninput=el('y').oninput=show;show()
+</script></html>

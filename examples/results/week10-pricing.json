@@ -1,0 +1,507 @@
+{
+  "quantlib": "1.44",
+  "yield_pct": 2,
+  "nominal_coupon_basis": "NoLeap",
+  "samples": [
+    {
+      "code": "243450.SH",
+      "settlement": "2026-10-27",
+      "after_record_close": false,
+      "accrued_days": 89,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2027-07-30",
+          "1.88",
+          276
+        ],
+        [
+          "2028-07-31",
+          "1.88",
+          643
+        ],
+        [
+          "2028-07-31",
+          "100",
+          643
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "100.2392348614",
+          "quantlib": "100.2392348614",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "0.4584109589",
+          "quantlib": "0.4584109589",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.7808239025",
+          "quantlib": "99.7808239025",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "1.7088884430",
+          "quantlib": "1.7088884430",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000003",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2027-07-28",
+      "after_record_close": false,
+      "accrued_days": 363,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2027-07-30",
+          "1.88",
+          2
+        ],
+        [
+          "2028-07-31",
+          "1.88",
+          369
+        ],
+        [
+          "2028-07-31",
+          "100",
+          369
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "101.7404753317",
+          "quantlib": "101.7404753317",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "1.8696986301",
+          "quantlib": "1.8696986301",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.8707767016",
+          "quantlib": "99.8707767016",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "0.9729228239",
+          "quantlib": "0.9729228239",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000002",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2027-07-29",
+      "after_record_close": false,
+      "accrued_days": 364,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2027-07-30",
+          "1.88",
+          1
+        ],
+        [
+          "2028-07-31",
+          "1.88",
+          368
+        ],
+        [
+          "2028-07-31",
+          "100",
+          368
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "101.7459952861",
+          "quantlib": "101.7459952861",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "1.8748493151",
+          "quantlib": "1.8748493151",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.8711459711",
+          "quantlib": "99.8711459711",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "0.9702368180",
+          "quantlib": "0.9702368180",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000005",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2027-07-29",
+      "after_record_close": true,
+      "accrued_days": 364,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2028-07-31",
+          "1.88",
+          368
+        ],
+        [
+          "2028-07-31",
+          "100",
+          368
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "99.8660972805",
+          "quantlib": "99.8660972805",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "-0.0051506849",
+          "quantlib": "-0.0051506849",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.8712479654",
+          "quantlib": "99.8712479654",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "0.9884501746",
+          "quantlib": "0.9884501746",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000003",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2027-07-30",
+      "after_record_close": false,
+      "accrued_days": 0,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2028-07-31",
+          "1.88",
+          367
+        ],
+        [
+          "2028-07-31",
+          "100",
+          367
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "99.8715155401",
+          "quantlib": "99.8715155401",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "0.0000000000",
+          "quantlib": "0.0000000000",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.8715155401",
+          "quantlib": "99.8715155401",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "0.9857641687",
+          "quantlib": "0.9857641687",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000006",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2028-03-01",
+      "after_record_close": false,
+      "accrued_days": 214,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2028-07-31",
+          "1.88",
+          152
+        ],
+        [
+          "2028-07-31",
+          "100",
+          152
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "101.0432938071",
+          "quantlib": "101.0432938071",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "1.1022465753",
+          "quantlib": "1.1022465753",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.9410472318",
+          "quantlib": "99.9410472318",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "0.4082728982",
+          "quantlib": "0.4082728982",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000003",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "243450.SH",
+      "settlement": "2026-10-27",
+      "after_record_close": false,
+      "accrued_days": 89,
+      "discount": "NoLeap",
+      "cashflows": [
+        [
+          "2027-07-30",
+          "1.88",
+          276
+        ],
+        [
+          "2028-07-31",
+          "1.88",
+          642
+        ],
+        [
+          "2028-07-31",
+          "100",
+          642
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "100.2445728818",
+          "quantlib": "100.2445728818",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "0.4584109589",
+          "quantlib": "0.4584109589",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.7861619229",
+          "quantlib": "99.7861619229",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "1.7062530320",
+          "quantlib": "1.7062530320",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000003",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "244356.SH",
+      "settlement": "2026-10-27",
+      "after_record_close": false,
+      "accrued_days": 320,
+      "discount": "ACT/365F",
+      "cashflows": [
+        [
+          "2026-12-11",
+          "1.85",
+          45
+        ],
+        [
+          "2027-12-13",
+          "1.85",
+          412
+        ],
+        [
+          "2028-12-11",
+          "1.85",
+          776
+        ],
+        [
+          "2028-12-11",
+          "100",
+          776
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "101.3056263100",
+          "quantlib": "101.3056263100",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "1.6219178082",
+          "quantlib": "1.6219178082",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.6837085018",
+          "quantlib": "99.6837085018",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "2.0311121775",
+          "quantlib": "2.0311121775",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000004",
+          "limit": "0.01"
+        }
+      }
+    },
+    {
+      "code": "244356.SH",
+      "settlement": "2026-10-27",
+      "after_record_close": false,
+      "accrued_days": 320,
+      "discount": "NoLeap",
+      "cashflows": [
+        [
+          "2026-12-11",
+          "1.85",
+          45
+        ],
+        [
+          "2027-12-13",
+          "1.85",
+          412
+        ],
+        [
+          "2028-12-11",
+          "1.85",
+          775
+        ],
+        [
+          "2028-12-11",
+          "100",
+          775
+        ]
+      ],
+      "metrics": {
+        "dirty": {
+          "decimal": "101.3109243906",
+          "quantlib": "101.3109243906",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "accrued": {
+          "decimal": "1.6219178082",
+          "quantlib": "1.6219178082",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "clean": {
+          "decimal": "99.6890065824",
+          "quantlib": "99.6890065824",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "duration_years": {
+          "decimal": "2.0285258477",
+          "quantlib": "2.0285258477",
+          "abs_diff": "0.000000000000",
+          "limit": "0.0001"
+        },
+        "yield_bp": {
+          "decimal": "200.0000000000",
+          "quantlib": "200.0000000000",
+          "abs_diff": "0.000000000001",
+          "limit": "0.01"
+        }
+      }
+    }
+  ],
+  "registration_delta": "1.8798980056"
+}

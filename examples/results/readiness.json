@@ -1,0 +1,202 @@
+{
+  "fills": [
+    {
+      "plan": "甲·卖二期",
+      "face": 0,
+      "net": "0.00",
+      "fees": "0.00",
+      "depth": "0.00",
+      "first_gap": "2027-02-26",
+      "buffer": "3860.00",
+      "net_assets": "146370.23"
+    },
+    {
+      "plan": "甲·卖二期",
+      "face": 2000,
+      "net": "1939.00",
+      "fees": "20.00",
+      "depth": "0.00",
+      "first_gap": "2027-02-26",
+      "buffer": "1921.00",
+      "net_assets": "146274.84"
+    },
+    {
+      "plan": "甲·卖二期",
+      "face": 4000,
+      "net": "3896.00",
+      "fees": "20.00",
+      "depth": "2.00",
+      "first_gap": null,
+      "buffer": "0.00",
+      "net_assets": "146197.46"
+    },
+    {
+      "plan": "乙·卖一期",
+      "face": 0,
+      "net": "0.00",
+      "fees": "0.00",
+      "depth": "0.00",
+      "first_gap": "2027-02-26",
+      "buffer": "3860.00",
+      "net_assets": "146370.23"
+    },
+    {
+      "plan": "乙·卖一期",
+      "face": 2000,
+      "net": "1949.00",
+      "fees": "20.00",
+      "depth": "0.00",
+      "first_gap": "2027-02-26",
+      "buffer": "1948.60",
+      "net_assets": "146269.18"
+    },
+    {
+      "plan": "乙·卖一期",
+      "face": 4000,
+      "net": "3916.00",
+      "fees": "20.00",
+      "depth": "2.00",
+      "first_gap": "2027-08-02",
+      "buffer": "19.20",
+      "net_assets": "146186.14"
+    }
+  ],
+  "dates": [
+    {
+      "due": "2027-02-26",
+      "failed": 0,
+      "lag": 1,
+      "before_cutoff": true,
+      "start": "2027-02-25",
+      "trade": "2027-02-25",
+      "available": "2027-02-26"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 1,
+      "lag": 1,
+      "before_cutoff": true,
+      "start": "2027-02-24",
+      "trade": "2027-02-25",
+      "available": "2027-02-26"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 3,
+      "lag": 1,
+      "before_cutoff": true,
+      "start": "2027-02-22",
+      "trade": "2027-02-25",
+      "available": "2027-02-26"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 5,
+      "lag": 1,
+      "before_cutoff": true,
+      "start": "2027-02-18",
+      "trade": "2027-02-25",
+      "available": "2027-02-26"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 10,
+      "lag": 1,
+      "before_cutoff": true,
+      "start": "2027-02-03",
+      "trade": "2027-02-25",
+      "available": "2027-02-26"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 0,
+      "lag": 1,
+      "before_cutoff": false,
+      "start": "2027-02-24",
+      "trade": "2027-02-24",
+      "available": "2027-02-25"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 1,
+      "lag": 1,
+      "before_cutoff": false,
+      "start": "2027-02-23",
+      "trade": "2027-02-24",
+      "available": "2027-02-25"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 3,
+      "lag": 1,
+      "before_cutoff": false,
+      "start": "2027-02-19",
+      "trade": "2027-02-24",
+      "available": "2027-02-25"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 5,
+      "lag": 1,
+      "before_cutoff": false,
+      "start": "2027-02-17",
+      "trade": "2027-02-24",
+      "available": "2027-02-25"
+    },
+    {
+      "due": "2027-02-26",
+      "failed": 10,
+      "lag": 1,
+      "before_cutoff": false,
+      "start": "2027-02-02",
+      "trade": "2027-02-24",
+      "available": "2027-02-25"
+    }
+  ],
+  "split": {
+    "net": "3888.00",
+    "fees": "40.00",
+    "depth": "0.00",
+    "first_gap": "2027-08-02",
+    "buffer": "9.60",
+    "net_assets": "146173.80"
+  },
+  "reserve": {
+    "net": "3888.00",
+    "fees": "40.00",
+    "depth": "0.00",
+    "first_gap": null,
+    "buffer": "0.00",
+    "net_assets": "146183.40"
+  },
+  "sell_more": {
+    "net": "4871.50",
+    "fees": "40.00",
+    "depth": "1.00",
+    "first_gap": null,
+    "buffer": "0.00",
+    "net_assets": "146132.28"
+  },
+  "reserve_days": 279,
+  "reserve_adjusted": "146173.80",
+  "interest": [
+    {
+      "rate": "1.3886",
+      "reserve_cost": "0.10",
+      "credit_cost": "0.05"
+    },
+    {
+      "rate": "3",
+      "reserve_cost": "0.22",
+      "credit_cost": "0.10"
+    },
+    {
+      "rate": "5",
+      "reserve_cost": "0.37",
+      "credit_cost": "0.17"
+    }
+  ],
+  "incremental_net": "983.50",
+  "asset_difference": "41.52",
+  "assumptions": "每券一次协商出售，二期买量2000元。预留现金从观察日算到8月付款日，借款按未付积数计单利。期末净资产差额另列。"
+}

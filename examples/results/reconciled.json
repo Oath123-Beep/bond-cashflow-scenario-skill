@@ -1,0 +1,174 @@
+{
+  "units": "元；固定出售4000元面额，按每只实际卖出的券收20元；对照组全部持有",
+  "comparison": {
+    "原全价": {
+      "甲·卖二期": {
+        "base": {
+          "net": "3900.00",
+          "first_gap": null,
+          "buffer": "0.00",
+          "closing_cash": "16.00",
+          "outstanding": "0.00"
+        },
+        "august_cap": "1190.00",
+        "joint_cap": "2966.00",
+        "august_with_december_1800": "1166.00",
+        "fixed_fee_cap": "36.00",
+        "reversed_1100_1870": {
+          "net": "3900.00",
+          "first_gap": "2027-12-15",
+          "buffer": "4.00",
+          "closing_cash": "0.00",
+          "outstanding": "4.00"
+        },
+        "grid_checks": 44
+      },
+      "乙·卖一期": {
+        "base": {
+          "net": "3920.00",
+          "first_gap": "2027-08-02",
+          "buffer": "15.20",
+          "closing_cash": "34.80",
+          "outstanding": "0.00"
+        },
+        "august_cap": "1134.80",
+        "joint_cap": "2984.80",
+        "august_with_december_1800": "1134.80",
+        "fixed_fee_cap": "4.80",
+        "reversed_1100_1870": {
+          "net": "3920.00",
+          "first_gap": null,
+          "buffer": "0.00",
+          "closing_cash": "14.80",
+          "outstanding": "0.00"
+        },
+        "grid_checks": 44
+      }
+    },
+    "两档买价": {
+      "甲·卖二期": {
+        "base": {
+          "net": "3896.00",
+          "first_gap": null,
+          "buffer": "0.00",
+          "closing_cash": "12.00",
+          "outstanding": "0.00"
+        },
+        "august_cap": "1186.00",
+        "joint_cap": "2962.00",
+        "august_with_december_1800": "1162.00",
+        "fixed_fee_cap": "32.00",
+        "reversed_1100_1870": {
+          "net": "3896.00",
+          "first_gap": "2027-12-15",
+          "buffer": "8.00",
+          "closing_cash": "0.00",
+          "outstanding": "8.00"
+        },
+        "grid_checks": 44
+      },
+      "乙·卖一期": {
+        "base": {
+          "net": "3916.00",
+          "first_gap": "2027-08-02",
+          "buffer": "19.20",
+          "closing_cash": "30.80",
+          "outstanding": "0.00"
+        },
+        "august_cap": "1130.80",
+        "joint_cap": "2980.80",
+        "august_with_december_1800": "1130.80",
+        "fixed_fee_cap": "0.80",
+        "reversed_1100_1870": {
+          "net": "3916.00",
+          "first_gap": null,
+          "buffer": "0.00",
+          "closing_cash": "10.80",
+          "outstanding": "0.00"
+        },
+        "grid_checks": 44
+      }
+    }
+  },
+  "unchanged_after_date_review": true,
+  "thin_book": {
+    "sold_by_rank": [
+      {
+        "GK25DDH1-243450.SH": "2000",
+        "GK25DDH2-244356.SH": "2000",
+        "buffer": "9.60"
+      },
+      {
+        "GK25DDH1-243450.SH": "4000",
+        "buffer": "19.20"
+      },
+      {
+        "GK25DDH1-243450.SH": "3000",
+        "GK25DDH2-244356.SH": "1000",
+        "buffer": "24.40"
+      }
+    ],
+    "excluded": [
+      {
+        "name": "组合1",
+        "sell_face": {
+          "GK25DDH2-244356.SH": "4000"
+        },
+        "reasons": [
+          "GK25DDH2-244356.SH 需4000元，买方只接2000元"
+        ]
+      },
+      {
+        "name": "组合2",
+        "sell_face": {
+          "GK25DDH1-243450.SH": "1000",
+          "GK25DDH2-244356.SH": "3000"
+        },
+        "reasons": [
+          "GK25DDH2-244356.SH 需3000元，买方只接2000元"
+        ]
+      }
+    ]
+  },
+  "no_sale": {
+    "net": "0.00",
+    "first_gap": "2027-02-26",
+    "buffer": "3860.00",
+    "closing_cash": "0.00",
+    "outstanding": "3810.00"
+  },
+  "requirements_first": [
+    {
+      "net": "3896.00",
+      "first_gap": "2027-02-26",
+      "buffer": "3650.00",
+      "closing_cash": "12.00",
+      "outstanding": "0.00"
+    },
+    {
+      "net": "3916.00",
+      "first_gap": "2027-02-26",
+      "buffer": "3650.00",
+      "closing_cash": "30.80",
+      "outstanding": "0.00"
+    }
+  ],
+  "relative_shock_from_2pct_mid_only": [
+    {
+      "status": "存在边界",
+      "last_ok_bp": "23.55",
+      "first_miss_bp": "23.56",
+      "model_yield_pct": "2.2355",
+      "date": "2027-12-15",
+      "short": "0.01"
+    },
+    {
+      "status": "存在边界",
+      "last_ok_bp": "-27.83",
+      "first_miss_bp": "-27.82",
+      "model_yield_pct": "1.7217",
+      "date": "2027-08-02",
+      "short": "0.01"
+    }
+  ]
+}
